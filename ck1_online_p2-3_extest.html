@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!-- CẢNH BÁO:
+1. Đề không có Phần I (0 câu): bỏ qua Phần I. Điểm tối đa = 10×1.0 (Phần II) + 11×0.5 (Phần III) = 15.5.
+2. Phần III, câu GPS (đáp án 37,4): lời giải dùng B(-3;-1;3), C(-2;8;9), D(-7;2;-3) nhưng đề ghi B(3;1;3), C(2;8;9), D(7;2;3). Với toạ độ trong đề thì M(1;2;3) không thỏa BM=5. Đáp án 37,4 khớp lời giải; cần kiểm tra lại đề.
+3. Hình / bảng biến thiên được nhắc tới nhưng KHÔNG có trong file .tex: Phần II (y=x³-3x+1), Phần III (câu Ông An, câu thùng giấy "như hình vẽ", câu bồn nước).
+4. Bản này chưa nhúng lời giải chi tiết (\loigiai) để giữ file gọn; đáp án đúng vẫn hiển thị sau khi nộp.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐỀ ÔN TẬP – CK1 ONLINE P2-3</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script>
+/* Cấu hình MathJax + macro */
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
+macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1]}}};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" onerror="document.getElementById('mjwarn').classList.remove('d-none')"></script>
+<style>
+body{background:#fff;color:#1b2a41;font-size:1.05rem}
+h1{color:#0d6efd;font-size:1.6rem}
+.bar{position:sticky;top:0;z-index:20;background:#e7f1ff;border-bottom:2px solid #0d6efd}
+.q{margin-bottom:14px;border-left:5px solid #0d6efd;break-inside:avoid}
+.q.c-ok{border-left-color:#198754}.q.c-bad{border-left-color:#dc3545}.q.c-mid{border-left-color:#ffc107}
+.stmt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed #cfd8e6}
+.stmt .st{flex:1 1 260px}
+.opt.ok{background:#198754!important;color:#fff!important;border-color:#198754!important}
+.opt.bad{background:#dc3545!important;color:#fff!important;border-color:#dc3545!important;text-decoration:line-through}
+.mark{font-size:.9rem;font-weight:600}
+.fb{margin-top:6px;font-weight:600}
+.after{display:none}body.submitted .after{display:inline-block}body.submitted .before{display:none}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0d6efd;color:#fff;padding:10px 18px;border-radius:8px;z-index:50;display:none;max-width:90%}
+@media print{.noprint,.bar,#toast{display:none!important}body{color:#000}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="container py-3" style="max-width:900px">
+  <h1 id="title" class="text-center">ĐỀ ÔN TẬP – CK1 ONLINE P2-3</h1>
+  <div id="mjwarn" class="alert alert-warning d-none small">Chưa tải được MathJax, công thức có thể hiển thị dưới dạng mã.</div>
+  <div class="row g-2 mb-3">
+    <div class="col-12 col-md-6"><input id="name" class="form-control" placeholder="Họ và tên" aria-label="Họ và tên" maxlength="60"></div>
+    <div class="col-6 col-md-3"><input id="cls" class="form-control" placeholder="Lớp" aria-label="Lớp" maxlength="20"></div>
+    <div class="col-6 col-md-3"><div class="form-control bg-light">Mã đề: <b id="code"></b></div></div>
+  </div>
+  <div class="bar noprint p-2 mb-3 rounded d-flex flex-wrap gap-2 align-items-center">
+    <span>Đã làm: <b id="cnt">0</b> / <b id="tot">0</b></span>
+    <button id="bSubmit" class="btn btn-primary btn-sm ms-auto before">NỘP BÀI</button>
+    <button id="bRedo" class="btn btn-outline-primary btn-sm after">LÀM LẠI BÀI</button>
+    <button id="bPrint" class="btn btn-outline-secondary btn-sm after">IN KẾT QUẢ PDF</button>
+  </div>
+  <div id="res"></div>
+  <div id="exam"></div>
+</div>
+<div id="toast" role="status"></div>
+<div class="modal fade" id="mdl" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Bạn đã nộp bài trước đó</h5></div>
+  <div class="modal-body">Bạn muốn xem lại bài đã nộp hay làm đề mới?</div>
+  <div class="modal-footer"><button id="mReview" class="btn btn-primary">XEM LẠI BÀI ĐÃ NỘP</button><button id="mNew" class="btn btn-outline-primary">LÀM ĐỀ MỚI</button></div>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== CẤU HÌNH ===== */
+const GAS_URL="DAN_LINK_APPS_SCRIPT_VAO_DAY"; // ĐỔI LINK TẠI ĐÂY
+const SHEET_NAME="Sheet1";                    // ĐỔI TÊN SHEET TẠI ĐÂY
+const SLUG="ck1_online_p2_3";
+const STORE_KEY="exam_"+SLUG+"_autosave",PROFILE_KEY="exam_"+SLUG+"_profile",PENDING_KEY="exam_"+SLUG+"_pending";
+const MIN_PERCENT_TO_SUBMIT=0.5;
+
+/* ===== DỮ LIỆU ĐỀ ===== */
+const R=String.raw;
+const T=(text,s)=>({text,statements:s.map(([t,c])=>({text:t,correct:!!c}))});
+const N=(text,answer,show)=>({text,answer,show});
+const DATA={title:"CK1 ONLINE P2-3",part1:[],
+part2:[
+T(R`Một ra đa đặt tại gốc tọa độ $O$ của hệ $Oxyz$ quan sát một drone bay thẳng đều từ $A(100;150;40)$ đến $B(550;750;40)$ trong $30$ phút, đơn vị trên mỗi trục tọa độ là mét.`,[
+[R`Khoảng cách $AB=750$ m`,1],[R`Tốc độ của drone là $30$ mét/phút.`,0],[R`Ba điểm $O$, $A$, $B$ cùng nằm trên một đường thẳng.`,0],
+[R`Nếu từ $B$ drone bay thẳng về phía ra đa $O$ thì sau $37,24$ phút drone sẽ đến $O$ (làm tròn đến hàng phần trăm của phút).`,1]]),
+T(R`Tại một công ty sản xuất đồ chơi A, công ty phải chi $50000$ USD để thiết lập dây chuyền ban đầu. Sau đó, mỗi sản phẩm đồ chơi A tốn thêm $5$ USD tiền nguyên liệu và nhân công. Gọi $x\ (x\ge 1)$ là số sản phẩm A đã sản xuất, $T(x)$ (USD) là tổng chi phí và $M(x)=\frac{T(x)}{x}$ là chi phí trung bình cho mỗi sản phẩm.`,[
+[R`Hàm số $M(x)=\frac{50000+5x}{x}=5+\frac{50000}{x}$, tập xác định $D=[1;+\infty)$.`,1],[R`Hàm số $M(x)$ đồng biến trên $[1;+\infty)$.`,0],
+[R`Trên $[1;+\infty)$, hàm số $M(x)$ đạt giá trị lớn nhất bằng $50005$ USD tại $x=1$.`,1],[R`Khi $x$ đủ lớn thì chi phí trung bình xấp xỉ $5$ USD/sản phẩm.`,1]]),
+T(R`Cho hàm số $y=f(x)=x^3-3x^2+4$.`,[
+[R`Hàm số $y=f(x)$ nghịch biến trên khoảng $(0;2)$.`,1],[R`Giới hạn $\lim_{x\to+\infty}f(x)=+\infty$.`,1],
+[R`Gọi A, B lần lượt là hai điểm cực trị của đồ thị hàm số $y=f(x)$. Khi đó độ dài AB bằng $\sqrt{5}$.`,0],[R`Đồ thị hàm số $y=\frac{x+1}{f(x)}$ có đúng hai đường tiệm cận đứng.`,0]]),
+T(R`Trong không gian $Oxyz$, cho tam giác $ABC$ biết $A(1;-2;3)$, $B(3;2;5)$, $C(5;-3;-14)$.`,[
+[R`Trung điểm của đoạn thẳng $AB$ là $I(2;0;4)$.`,1],[R`Trọng tâm của tam giác $ABC$ là $G(3;-1;-2)$.`,1],[R`Độ dài đoạn thẳng $BC$ bằng 20.`,0],
+[R`Góc $B$ có số đo (đơn vị: độ, làm tròn đến hàng phần trăm) bằng $56,07^\circ$.`,1]]),
+T(R`Cho hàm số $f(x)=x^3-12x-8$.`,[
+[R`Hàm số $f(x)$ đồng biến trên khoảng $(-2;2)$.`,0],[R`Giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[-3;3]$ là $-24$.`,1],
+[R`Giá trị lớn nhất của hàm số $f(x)$ là 8.`,0],[R`Giá trị cực đại của hàm số $f(x)$ là $-2$.`,0]]),
+T(R`Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ có $A(4;6;-5)$, $B(5;7;-4)$, $C(5;6;-4)$ và $D'(2;0;2)$.`,[
+[R`Toạ độ của điểm $D$ là $(4;5;5)$.`,0],[R`$\overrightarrow{AB}=(1;1;-9)$.`,0],[R`$\overrightarrow{A'C}=(3;5;-6)$.`,1],[R`$\overrightarrow{OA}=4i+6j-5k$.`,1]]),
+T(R`Cho hàm số $y=\frac{ax^2+bx+3}{cx-1},\ c\ne 0$.`,[
+[R`Với $a=1,b=-2,c=1$, thì $y'=\frac{x^2-2x-3}{(x-1)^2}$.`,0],[R`Với $a=1,b=5,c=1$, thì đồ thị hàm số có tiệm cận xiên có phương trình $y=x+6$.`,1],
+[R`Với $a=1,b=5,c=1$, thì hàm số nghịch biến trên $(-4;-2)$.`,0],
+[R`Đồ thị hàm số qua $M(-1;3)$ và có tiệm cận xiên là đường thẳng $d:y=2x+1$ khi đó $ac-b<2$, $c$ là số nguyên.`,0]]),
+T(R`Cho hàm số $y=\frac{x-1}{x+2}$.`,[
+[R`Hàm số có tập xác định là $D=\mathbb{R}\setminus\{1\}$.`,0],[R`Đồ thị hàm số có đường tiệm cận ngang là $y=1$.`,1],[R`Tâm đối xứng của đồ thị hàm số là $(1;-2)$.`,0],
+[R`Nếu điểm $M(m;n)$ thuộc đồ thị của hàm số thì điểm $M'(-4-m;\,2-n)$ cũng thuộc đồ thị của hàm số.`,1]]),
+T(R`Cho hàm số $y=x^3-3x+1$.`,[
+[R`Hàm số nghịch biến trên khoảng $(-1;1)$.`,1],[R`Điểm cực đại của hàm số là $x=1$.`,0],[R`Giá trị nhỏ nhất của hàm số trên đoạn $[2;5]$ là $111$.`,0],
+[R`Gọi $A,B$ lần lượt là điểm cực đại và điểm cực tiểu của đồ thị hàm số. Khi đó, diện tích tam giác $ABC$ là $3$ với $C(1;2)$.`,1]]),
+T(R`Trong không gian $Oxyz$, cho hình hộp $ABCD.A'B'C'D'$ biết $D(1;2;3)$, $C(-3;4;-1)$, $A'(2;0;-2)$.`,[
+[R`$\overrightarrow{CD}=(4;-2;4)$.`,1],[R`Góc giữa hai vectơ $(\overrightarrow{CD};\overrightarrow{CA'})$ lớn hơn $60^\circ$.`,0],[R`Độ dài cạnh $DA'=\sqrt{30}$.`,1],[R`Tọa độ điểm $B'(-2;2;-6)$.`,1]])
+],
+part3:[
+N(R`Một khách sạn có 60 phòng. Người ta ước lượng được rằng nếu đặt ra mức giá cho một phòng là $x$ (nghìn đồng/ngày) thì mỗi ngày sẽ cho thuê được số phòng là $f(x)=60-\frac{x}{20}$ với $x\in[0;1200]$. Khách sạn cần đưa ra mức giá $x$ là bao nhiêu nghìn đồng để doanh thu hàng ngày lớn nhất?`,600,"600"),
+N(R`Hai chiếc khinh khí cầu bay lên từ cùng một điểm trong không gian. Sau một khoảng thời gian, chiếc thứ nhất nằm cách điểm xuất phát 2km về phía Nam và 3km về phía Đông, đồng thời cách mặt đất 0,5 km; chiếc thứ hai nằm cách điểm xuất phát 1km về phía Bắc và 1km về phía Tây. Đồng thời cách mặt đất 0,8km. Cùng thời điểm đó, một người đứng trên mặt đất và nhìn thấy cả hai khinh khí cầu nói trên. Biết rằng, so với các vị trí quan sát khác trên mặt đất, vị trí người đó đứng có tổng khoảng cách đến hai khinh khí cầu là nhỏ nhất. Hỏi khoảng cách nhỏ nhất đó bằng bao nhiêu kilomet? (Làm tròn đến hàng phần mười).`,5.2,"5,2"),
+N(R`Trong không gian $Oxyz$, cho hai véc tơ $\overrightarrow{u}=(1;1;-2)$ và $\overrightarrow{v}=(2;m;-1)$. Gọi $S$ là tập hợp các giá trị $m$ để hai véctơ $\overrightarrow{u}$ và $\overrightarrow{v}$ tạo với nhau một góc $60^\circ$. Tổng các phần tử của $S$ là bao nhiêu?`,16,"16"),
+N(R`Người ta bơm xăng vào bình xăng của một xe máy Honda Lead. Biết rằng thể tích $V$ (lít) của lượng xăng trong bình được tính theo thời gian bơm xăng $t$ (phút) cho bởi công thức $V(t)=4(3t^2-2t^3)+1$ với $0\le t\le 1$. Gọi $V'(t)$ là tốc độ tăng thể tích tại thời điểm $t$ với $0\le t\le 1$. Xăng chảy vào bình vào thời điểm ở giây thứ bao nhiêu thì tốc độ tăng thể tích là lớn nhất?`,30,"30"),
+N(R`Hệ thống định vị toàn cầu GPS (Global Positioning System) là một hệ thống cho phép xác định vị trí của một vật thể trong không gian. Trong cùng một thời điểm, vị trí của một điểm M trong không gian sẽ được xác định bởi bốn vệ tinh cho trước nhờ các bộ thu phát tín hiệu đặt trên các vệ tinh. Giả sử trong không gian với hệ tọa độ $Oxyz$, có bốn vệ tinh đặt tại các điểm có tọa độ lần lượt là $A(0;4;5)$, $B(3;1;3)$, $C(2;8;9)$, $D(7;2;3)$ đang tiến hành theo dõi vật thể $M$ (coi là một chất điểm). Tại một thời điểm, cả bốn vệ tinh đồng thời phát tín hiệu về điểm $M$ và ngay lập tức nhận lại tín hiệu phản hồi sau những khoảng thời gian lần lượt là $t_A=0,2ms$, $t_B=\frac{1}{3}ms$, $t_C=0,6ms$, $t_D=\frac{2}{3}ms$. Biết rằng vận tốc của sóng điện từ bằng vận tốc ánh sáng $c=3\cdot10^8 m/s$. Tính khoảng cách từ $M$ đến $O$ biết một đơn vị độ dài trên các trục bằng $10km$ trên thực tế (đơn vị: km, kết quả làm tròn đến hàng phần chục).`,37.4,"37,4"),
+N(R`Một tháp trung tâm kiểm soát không lưu ở sân bay cao $123m$ sử dụng ra-đa có phạm vi theo dõi $500km$ được đặt trên đỉnh tháp. Một máy bay tại vị trí $A$ cách mặt đất $9,8km$, cách $250km$ về phía tây và $300km$ về phía nam so với tháp trung tâm kiểm soát không lưu. Tính khoảng cách từ máy bay đến ra-đa (đơn vị: $km$, làm tròn kết quả đến hàng đơn vị).`,391,"391"),
+N(R`Một doanh nghiệp sản xuất và phân phối độc quyền một loại sản phẩm. Trung bình mỗi ngày bán được $50$ sản phẩm với giá bán $950$ nghìn đồng/sản phẩm. Qua nghiên cứu thị trường, người ta thấy rằng nếu giảm giá bán $1$ nghìn đồng/ sản phẩm thì bán được thêm $1$ sản phẩm mỗi ngày. Giả sử khi sản xuất và bán hết $x$ sản phẩm đó $(0<x\le 280)$, tổng số tiền doanh nghiệp thu được (đơn vị: chục nghìn đồng) là $R(x)$ và tổng chi phí (đơn vị: chục nghìn đồng) là $C(x)=0,1x^2+44x+50$. Mức thuế thu phụ trên một đơn vị sản phẩm bán được là $t$ (chục nghìn đồng) $(0<x<50)$. Với mức thuế thu phụ trên một đơn vị sản phẩm sao cho nhà nước nhận được tổng tiền thuế thu phụ lớn nhất và doanh nghiệp cũng được lợi nhuận lớn nhất theo mức thuế thu phụ đó, tính tổng tiền thuế thu phụ lớn nhất đó (đơn vị: triệu đồng).`,19.6,"19,6"),
+N(R`Số dân của một xã tại Tỉnh Quảng Trị sau $t$ năm kể từ năm $2026$ được tính bởi công thức $f(t)=\frac{260t+100}{t+5}$ ($f(t)$ được tính bằng nghìn người). Đạo hàm $f'(t)$ của hàm số $f(t)$ biểu thị tốc độ tăng dân số của thị trấn (tính bằng nghìn người/năm). Hỏi vào năm nào thì tốc độ tăng dân số là $0,48$ nghìn người/năm?`,2071,"2071"),
+N(R`Ông An có 24 phòng trọ cho thuê để ở với giá 500 000đ/tháng thì không có phòng nào bỏ trống. Nếu tăng lên mỗi phòng 100 000đ/tháng thì có một phòng bỏ trống. Số phòng bỏ trống này có thể cho thuê làm kho với giá cố định 450 000đ phòng/ tháng. Hàng tháng ông An thuê ông Bình quản lí mỗi phòng cho thuê để ở với giá 50 000đ phòng/tháng và 40 000đ phòng/tháng đối với phòng cho thuê làm kho. Hỏi ông An phải cho thuê mỗi phòng là giá bao nhiêu để được lợi nhuận cao nhất (đơn vị nghìn đồng).`,1700,"1700"),
+N(R`Để sản xuất những thùng giấy có dạng khối hộp chữ nhật đựng những gói mỳ tôm, vừa tiện lợi vừa thân thiện với môi trường và chịu được sức nặng, người thiết kế tuân thủ theo quy tắc: Ba đường chéo của ba mặt hộp chữ nhật bao gồm hai mặt bên và một mặt đáy là ba cạnh của một tam giác cho trước gọi là “tam giác chuẩn”, từ đó tìm các đỉnh còn lại của khối hộp chữ nhật rồi đưa vào sản xuất hàng loạt. Trong không gian $Oxyz$, giả sử “tam giác chuẩn” đó là $\Delta A'BD$ và khối hộp cần sản xuất là $ABCD.A'B'C'D'$ có $A'(1;3;7),\,B(5;-5;7),\,D(1;-5;1)$, khi đó $A(a;b;c)$, với $c$ là số nguyên. Tính $2a+3b+c$.`,-6,"−6"),
+N(R`Một công ty sản xuất mỗi bồn chứa nước dạng khối trụ không nắp bằng nguyên liệu là một quả cầu nhựa đặc ruột bán kính $33\,cm$. Để đảm bảo kĩ thuật và độ bền thì bồn nước có bề dày thành bồn và đáy là $4\,cm$. Tính thể tích lớn nhất của bồn nước (phần chứa được nước) tính theo đơn vị mét khối, làm tròn đến hàng phần chục.`,0.7,"0,7")
+]};
+
+/* ===== TIỆN ÍCH ===== */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parseNum(s){if(s==null)return null;const t=String(s).trim().replace(',','.');return /^[+-]?\d+(\.\d+)?$/.test(t)?Number(t.replace(/^\+/,'')):null}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+const EX=$('exam'),RES=$('res'),NAME=$('name'),CLS=$('cls');
+const MAX2=DATA.part2.length,MAX3=DATA.part3.length*0.5,MAX=MAX2+MAX3;
+const TOTAL=DATA.part2.length*4+DATA.part3.length;
+let st=null,tickN=0,busy=false;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4500)}
+function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([EX,RES]).catch(()=>{})}
+const same=(v,a)=>v!==null&&Math.abs(v-a)<1e-9;
+
+/* ===== TRẠNG THÁI ===== */
+function newState(){return{code:String(100000+Math.floor(Math.random()*900000)),name:NAME.value.trim(),cls:CLS.value.trim(),ans2:{},ans3:{},elapsedSec:0,submitted:false}}
+function save(){if(!st)return;if(!st.submitted){st.name=NAME.value.trim();st.cls=CLS.value.trim()}ls.set(STORE_KEY,st);ls.set(PROFILE_KEY,{name:st.name,cls:st.cls})}
+function count(){let d=0;Object.values(st.ans2).forEach(o=>d+=Object.keys(o).length);Object.values(st.ans3).forEach(v=>{if(String(v).trim())d++});return d}
+function updateCount(){$('cnt').textContent=count();$('tot').textContent=TOTAL}
+
+/* ===== DỰNG ĐỀ (trộn theo mã đề) ===== */
+function build(){
+  const rnd=mulberry32(+st.code);
+  const o2=shuffle(DATA.part2.map((_,i)=>i),rnd),o3=shuffle(DATA.part3.map((_,i)=>i),rnd);
+  let h='<h4 class="text-primary mt-3">PHẦN II. Trắc nghiệm đúng sai</h4>';
+  o2.forEach((i,k)=>{const q=DATA.part2[i];
+    h+=`<div class="card q" id="c2_${i}"><div class="card-body"><b>Câu ${k+1}.</b> ${q.text}`;
+    q.statements.forEach((s,j)=>{const L='abcd'[j];
+      h+=`<div class="stmt" id="s_${i}_${j}"><span class="st"><b>${L})</b> ${s.text}</span><span>`+
+      [['T','Đúng'],['F','Sai']].map(([v,t])=>`<input type="radio" class="btn-check" name="r_${i}_${j}" id="r_${i}_${j}_${v}" value="${v}" autocomplete="off" aria-label="Câu ${k+1}, ý ${L}, ${t}"><label class="btn btn-sm btn-outline-primary opt" data-v="${v}" for="r_${i}_${j}_${v}">${t}</label>`).join(' ')+
+      `</span><span class="mark w-100"></span></div>`});
+    h+='</div></div>'});
+  h+='<h4 class="text-primary mt-4">PHẦN III. Trả lời ngắn</h4>';
+  o3.forEach((i,k)=>{const q=DATA.part3[i];
+    h+=`<div class="card q" id="c3_${i}"><div class="card-body"><b>Câu ${k+1}.</b> ${q.text}<div class="mt-2"><input class="form-control ans3" id="a3_${i}" data-i="${i}" inputmode="decimal" autocomplete="off" aria-label="Câu ${k+1}, trả lời ngắn" placeholder="Nhập đáp số"><div class="fb"></div></div></div></div>`});
+  EX.innerHTML=h;
+  Object.entries(st.ans2).forEach(([i,o])=>Object.entries(o).forEach(([j,v])=>{const e=$(`r_${i}_${j}_${v?'T':'F'}`);if(e)e.checked=true}));
+  Object.entries(st.ans3).forEach(([i,v])=>{const e=$('a3_'+i);if(e)e.value=v});
+  $('code').textContent=st.code;NAME.value=st.name||'';CLS.value=st.cls||'';NAME.disabled=CLS.disabled=false;
+  document.body.classList.remove('submitted');RES.innerHTML='';
+  updateCount();typeset();
+}
+EX.addEventListener('change',e=>{const t=e.target;if(st.submitted)return;
+  if(t.type==='radio'){const m=t.name.match(/^r_(\d+)_(\d)$/);(st.ans2[m[1]]=st.ans2[m[1]]||{})[m[2]]=t.value==='T'}
+  save();updateCount()});
+EX.addEventListener('input',e=>{const t=e.target;if(st.submitted||!t.classList.contains('ans3'))return;st.ans3[t.dataset.i]=t.value;save();updateCount()});
+[NAME,CLS].forEach(el=>el.addEventListener('input',save));
+
+/* ===== CHẤM ĐIỂM ===== */
+function grade(){let p2=0,p3=0;
+  DATA.part2.forEach((q,i)=>{const a=st.ans2[i]||{};let n=0;q.statements.forEach((s,j)=>{if(a[j]===s.correct)n++});p2+=[0,.1,.25,.5,1][n]});
+  DATA.part3.forEach((q,i)=>{if(same(parseNum(st.ans3[i]),q.answer))p3+=.5});
+  p2=Math.round(p2*100)/100;p3=Math.round(p3*100)/100;
+  return{p1:0,p2,p3,total:Math.round((p2+p3)*100)/100}}
+function mark(){
+  DATA.part2.forEach((q,i)=>{const a=st.ans2[i]||{};let n=0;
+    q.statements.forEach((s,j)=>{const row=$(`s_${i}_${j}`),ok=a[j]===s.correct;if(ok)n++;
+      row.querySelectorAll('label.opt').forEach(l=>{if(a[j]===(l.dataset.v==='T'))l.classList.add(ok?'ok':'bad')});
+      row.querySelector('.mark').innerHTML=`<span class="${ok?'text-success':'text-danger'}">${ok?'✓ Đúng':'✗ Sai'} – Đáp án: ${s.correct?'Đúng':'Sai'}${a[j]===undefined?' (chưa trả lời)':''}</span>`});
+    $('c2_'+i).classList.add(n===4?'c-ok':n===0?'c-bad':'c-mid')});
+  DATA.part3.forEach((q,i)=>{const inp=$('a3_'+i),ok=same(parseNum(st.ans3[i]),q.answer);
+    inp.classList.add(ok?'is-valid':'is-invalid');inp.disabled=true;
+    inp.parentNode.querySelector('.fb').innerHTML=ok?'<span class="text-success">✓ Đúng</span>':`<span class="text-danger">✗ Sai.</span> Đáp án đúng: <b>${q.show}</b>`;
+    $('c3_'+i).classList.add(ok?'c-ok':'c-bad')});
+  EX.querySelectorAll('input[type=radio]').forEach(r=>r.disabled=true);
+}
+function showResult(){const r=st.result;
+  RES.innerHTML=`<div class="alert alert-primary"><h5>Kết quả</h5>Họ tên: <b>${esc(st.name)}</b> – Lớp: ${esc(st.cls)} – Mã đề: ${esc(st.code)}<br>Phần II: ${r.p2} / ${MAX2} &nbsp;|&nbsp; Phần III: ${r.p3} / ${MAX3}<br><b>Tổng điểm: ${r.total} / ${MAX}</b> &nbsp;|&nbsp; Hoàn thành: ${r.percent}% &nbsp;|&nbsp; Thời gian làm bài: ${r.minutes} phút</div>`;
+  document.body.classList.add('submitted');NAME.disabled=CLS.disabled=true;mark();typeset();window.scrollTo(0,0)}
+
+/* ===== NỘP BÀI ===== */
+$('bSubmit').onclick=()=>{
+  const need=Math.ceil(TOTAL*MIN_PERCENT_TO_SUBMIT),d=count();
+  if(d<need)return toast(`Cần làm ít nhất ${need} / ${TOTAL} mục mới được nộp bài.`);
+  if(!NAME.value.trim()){NAME.focus();return toast('Vui lòng nhập Họ và tên.')}
+  if(!confirm('Bạn có chắc chắn muốn nộp bài?'))return;
+  st.name=NAME.value.trim();st.cls=CLS.value.trim();
+  const g=grade();st.submitted=true;
+  st.result={...g,percent:Math.round(d/TOTAL*100),minutes:Math.round(st.elapsedSec/60),submitTime:new Date().toISOString()};
+  save();showResult();
+  if(!GAS_URL.startsWith('DAN_LINK')){
+    const r=st.result,q=ls.get(PENDING_KEY)||[];
+    q.push({tries:0,payload:{submission_id:st.code+'_'+r.submitTime,student_name:st.name,class_name:st.cls,exam_code:st.code,part1_score:r.p1,part2_score:r.p2,part3_score:r.p3,total_score:r.total,submit_time:r.submitTime,duration_minutes:r.minutes,percent:r.percent,sheetName:SHEET_NAME}});
+    ls.set(PENDING_KEY,q);flush(true)}
+};
+/* ===== GỬI GOOGLE SHEET (hàng đợi, thử lại) ===== */
+async function flush(announce){
+  if(busy||GAS_URL.startsWith('DAN_LINK'))return;
+  const q=ls.get(PENDING_KEY)||[];if(!q.length)return;
+  busy=true;const rest=[];
+  for(const p of q){try{
+    const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p.payload)});
+    const j=await r.json();if(j.status!=='success')throw 0}
+  catch(e){p.tries=(p.tries||0)+1;if(p.tries<10)rest.push(p)}}
+  ls.set(PENDING_KEY,rest);busy=false;
+  if(announce)toast(rest.length?'Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng.':'Đã gửi điểm.');
+}
+window.addEventListener('online',()=>flush());
+
+/* ===== LÀM LẠI / IN ===== */
+function newExam(){st=newState();save();build();window.scrollTo(0,0)}
+$('bRedo').onclick=()=>{if(confirm('Làm lại bài? Bài cũ và kết quả sẽ bị xóa, đề sẽ được trộn lại với mã đề mới.'))newExam()};
+$('bPrint').onclick=()=>window.print();
+
+/* ===== BỘ ĐẾM (chỉ tính khi tab hiển thị) + LƯU 10 GIÂY + GỬI LẠI 30 GIÂY ===== */
+setInterval(()=>{tickN++;
+  if(st&&!st.submitted&&document.visibilityState==='visible')st.elapsedSec++;
+  if(tickN%10===0)save();
+  if(tickN%30===0)flush()},1000);
+document.addEventListener('visibilitychange',save);
+window.addEventListener('pagehide',save);
+
+/* ===== KHỞI TẠO / KHÔI PHỤC ===== */
+(function init(){
+  const pf=ls.get(PROFILE_KEY)||{};NAME.value=pf.name||'';CLS.value=pf.cls||'';
+  const s=ls.get(STORE_KEY);
+  if(s&&s.code){st=s;build();
+    if(st.submitted){
+      const m=new bootstrap.Modal($('mdl'),{backdrop:'static',keyboard:false});m.show();
+      $('mReview').onclick=()=>{m.hide();showResult()};
+      $('mNew').onclick=()=>{m.hide();newExam()};
+    }else toast('Đã khôi phục bài làm trước đó.');
+  }else newExam();
+  flush();
+})();
+</script>
+</body>
+</html>
