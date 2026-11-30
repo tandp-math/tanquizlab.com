@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- CẢNH BÁO: File .tex chỉ có PHẦN II (2 câu) và PHẦN III (7 câu), KHÔNG có PHẦN I nên phần I được ẩn. Điểm tối đa = 2×1.0 + 7×0.5 = 5.5. Câu III.4: đáp án 0,9 là kết quả làm tròn của cos = 3√10/10 ≈ 0,949 (theo đúng đề gốc). Hình TikZ (câu III.6, III.7) nằm trong lời giải nên đặt ở solfig. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ĐỀ ÔN TẬP – vto_lms</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script>
+/* Cấu hình MathJax + macro từ file .tex */
+window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
+macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1],abs:['\\left|#1\\right|',1]}}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+body{background:#fff;font-size:1.05rem}
+h1{color:#0d6efd}
+.q{border-left:6px solid #dee2e6}
+.c-ok{border-left-color:#198754}.c-bad{border-left-color:#dc3545}.c-part{border-left-color:#ffc107}
+label.ok{color:#146c43;font-weight:600}
+label.bad{color:#b02a37;text-decoration:line-through}
+.st{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:.4rem 0;border-bottom:1px dashed #dee2e6}
+.st .t{flex:1 1 60%}.st .a{white-space:nowrap}
+.svg-container{text-align:center;margin:.5rem 0}
+.svg-container svg{max-width:100%;height:auto;width:260px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:2000;max-width:92%;display:none}
+@media print{
+ .noprint{display:none!important}
+ body{color:#000;background:#fff;font-size:11pt}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .q,.svg-container,svg{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="sticky-top bg-white border-bottom shadow-sm noprint p-2">
+ <div class="container d-flex flex-wrap gap-2 align-items-center">
+  <span class="fw-bold me-auto">Đã làm: <span id="cnt">0 / 0</span></span>
+  <button id="bSubmit" class="btn btn-primary btn-sm">NỘP BÀI</button>
+  <button id="bRedo" class="btn btn-outline-secondary btn-sm" hidden>LÀM LẠI BÀI</button>
+  <button id="bPrint" class="btn btn-outline-primary btn-sm" hidden>IN KẾT QUẢ PDF</button>
+ </div>
+</div>
+
+<div class="container py-3" style="max-width:900px">
+ <h1 class="h3 text-center my-3">ĐỀ ÔN TẬP – vto_lms</h1>
+ <div class="row g-2 mb-2">
+  <div class="col-md-5"><label class="form-label mb-0" for="nm">Họ và tên</label><input id="nm" class="form-control" maxlength="60" autocomplete="name"></div>
+  <div class="col-md-4"><label class="form-label mb-0" for="cl">Lớp</label><input id="cl" class="form-control" maxlength="30"></div>
+  <div class="col-md-3"><label class="form-label mb-0">Mã đề</label><div id="code" class="form-control bg-light"></div></div>
+ </div>
+ <div id="mjwarn" class="small text-danger" hidden>Chưa tải được MathJax, công thức có thể hiển thị dưới dạng mã.</div>
+ <div id="res" class="mt-3"></div>
+ <div id="exam"></div>
+</div>
+
+<div id="toast" class="alert alert-info shadow noprint"></div>
+
+<!-- Hộp thoại khi mở lại bài đã nộp -->
+<div class="modal fade noprint" id="mdl" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+ <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-header"><h5 class="modal-title">Bạn đã nộp bài này</h5></div>
+  <div class="modal-body">Bạn muốn xem lại bài đã nộp hay làm đề mới?</div>
+  <div class="modal-footer">
+   <button id="mReview" class="btn btn-primary">XEM LẠI BÀI ĐÃ NỘP</button>
+   <button id="mNew" class="btn btn-outline-secondary">LÀM ĐỀ MỚI</button>
+  </div>
+ </div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== CẤU HÌNH ===== */
+const GAS_URL="https://script.google.com/macros/s/AKfycbzu2C4imQwpklFcscwTEsYfXX9DOKZVNYcBkXhVV8SNR_z4vVNI3brssmh1uYyPasnG9w/exec"; // ĐỔI LINK TẠI ĐÂY
+const SHEET_NAME="Sheet1";                    // ĐỔI TÊN SHEET TẠI ĐÂY
+const SLUG="vto_lms";
+const STORE_KEY="exam_"+SLUG+"_autosave", PROFILE_KEY="exam_"+SLUG+"_profile", PENDING_KEY="exam_"+SLUG+"_pending";
+const MIN_PERCENT_TO_SUBMIT=0.5;
+
+/* ===== DỮ LIỆU ĐỀ ===== */
+const R=String.raw;
+const SVG6=R`<svg viewBox="-140 -157 297 250" role="img" aria-label="Tam giác đều HDB tâm O"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M0 -120L-103.9 60L103.9 60Z"/><path d="M0 -120L0 60"/><path d="M0 0L-103.9 60M0 0L103.9 60"/></g><g fill="currentColor" font-size="15" font-style="italic" font-family="serif"><text x="0" y="-128" text-anchor="middle">H</text><text x="-110" y="78" text-anchor="end">D</text><text x="110" y="78">B</text><text x="6" y="-6">O</text><text x="0" y="78" text-anchor="middle">I</text></g></svg>`;
+const SVG7=R`<svg viewBox="-34 -188 222 213" role="img" aria-label="Hình vuông ABCD tâm O"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M0 0H160V-160H0Z"/><path d="M0 -160L160 0M160 -160L0 0"/></g><g fill="currentColor" font-size="15" font-style="italic" font-family="serif"><text x="-16" y="16">A</text><text x="164" y="16">B</text><text x="164" y="-166">C</text><text x="-16" y="-166">D</text><text x="86" y="-84">O</text></g></svg>`;
+const DATA={
+ title:"vto_lms",
+ part1:[],
+ part2:[
+ {text:R`Trong mặt phẳng $(Oxy)$, cho $\vec{a}=-3 \vec{i}+9 \vec{j}$ và $\vec{b}=-3 \vec{i}-8 \vec{j}$.`,statements:[
+  {text:R`Tọa độ của vectơ $\vec{a}$ là $(-3; 9)$`,correct:true,sol:R`Tọa độ của vectơ $\vec{a}$ là $(-3; 9)$.`},
+  {text:R`$2 \vec{a}=(-6; 19)$`,correct:false,sol:R`Ta có $\vec{a}=(-3; 9)$, suy ra $2 \vec{a}=(-6; 18)$.`},
+  {text:R`Hai vectơ $\vec{a}$ và $\vec{b}$ cùng phương`,correct:false,sol:R`Ta có $\vec{a}=(-3; 9)$ và $\vec{b}=(-3; -8)$. Ta thấy $\dfrac{-3}{-3} \ne \dfrac{9}{-8}$ nên hai vectơ không cùng phương.`},
+  {text:R`$\left| 5 \vec{a}-9\vec{b} \right|=3 \sqrt{1537}$`,correct:true,sol:R`Ta có $\vec{a}=(-3; 9)$ suy ra $5 \vec{a}=(-15; 45)$.<br>$\vec{b}=(-3; -8)$ suy ra $-9 \vec{b}=(27; 72)$.<br>$5 \vec{a}-9\vec{b}=(12; 117)$.<br>Vậy $\left| 5 \vec{a}-9\vec{b} \right|=\sqrt{(12)^2+(117)^2}=3 \sqrt{1537}$.`}]},
+ {text:R`Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ với ba điểm $A(-9;-8)$, $B(2;-8)$ và $C(-3;2)$.`,statements:[
+  {text:R`Toạ độ vectơ $\vec{BA}=(-11;0)$`,correct:true,sol:R`Toạ độ vectơ $\vec{BA}=(-11;0)$.`},
+  {text:R`Toạ độ trọng tâm của tam giác $ABC$ là $\left(- \dfrac{10}{3};\dfrac{14}{3}\right)$`,correct:false,sol:R`Gọi $G(x;y)$ là trọng tâm của tam giác $ABC$. Ta có<br>$\heva{&x=\dfrac{-9+2-3}{3}\\&y=\dfrac{-8-8+2}{3}} \Leftrightarrow \heva{&x=- \dfrac{10}{3} \\ &y=- \dfrac{14}{3}}$.<br>Vậy $G(- \dfrac{10}{3};- \dfrac{14}{3})$.`},
+  {text:R`Chu vi của tam giác $ABC$ bằng $22 + 10 \sqrt{5} + 4 \sqrt{34}$`,correct:false,sol:R`Ta có<br>$AB=\abs{\vec{AB}}=\sqrt{(2+9)^2+(-8+8)^2}=11$<br>$AC=\abs{\vec{AC}}=\sqrt{(-3+9)^2+(2+8)^2}=2 \sqrt{34}$<br>$BC=\abs{\vec{BC}}=\sqrt{(-3-2)^2+(2+8)^2}=5 \sqrt{5}$.<br>Suy ra chu vi tam giác $ABC$ là<br>$P_{\triangle ABC} = AB+AC+BC=11+2 \sqrt{34}+5 \sqrt{5}$.`},
+  {text:R`Với điểm $D(x;y)$ thì tứ giác $ABCD$ là hình bình hành. Giá trị $x+y=-12$`,correct:true,sol:R`Tứ giác $ABCD$ là hình bình hành khi $\vec{AD}=\vec{BC}$. Ta có $\vec{AD}=(x+9;y+8)$ và $\vec{BC}=(-5;10)$.<br>Suy ra $\vec{AD}=\vec{BC} \Leftrightarrow \heva{&x+9=-5\\&y+8=10} \Leftrightarrow \heva{&x=-14\\&y=2} \Rightarrow D(-14;2)$.<br>Vậy $x+y=-14+2=-12$.`}]}
+ ],
+ part3:[
+ {text:R`Trong mặt phẳng $(Oxy)$, cho hai vectơ $\vec{u}=(m;-3)$ và $\vec{v}=(1;m-4)$. Giá trị lớn nhất của $m$ để hai vectơ cùng phương là bao nhiêu?`,answer:3,show:"3",
+  solution:R`Hai vectơ $\vec{u}$ và $\vec{v}$ cùng phương khi và chỉ khi<br>$\vec{u}=k\vec{v}, k \ne 0 \Leftrightarrow \heva{& m=-3k\\& 1=k(m-4)}\Leftrightarrow \heva{& k=-\dfrac{m}{3} \\& 1=k(m-4)}$.<br>Ta có phương trình $1=-\dfrac{m}{3} (m-4) \Leftrightarrow m^2-4 m+3=0$, giải phương trình ta được $m=1$ và $m=3$.<br>Vậy giá trị lớn nhất của $m$ để hai vectơ cùng phương là $3$.`},
+ {text:R`Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ với ba điểm $A(-7;-4)$, $B(-7;3)$ và $C(-10;8)$. Hỏi chu vi của tam giác $ABC$ bằng bao nhiêu? (kết quả làm tròn đến hàng phần chục).`,answer:25.2,show:"25,2",
+  solution:R`Ta có<br>$AB=\abs{\vec{AB}}=\sqrt{(-7+7)^2+(3+4)^2}=7$.<br>$AC=\abs{\vec{AC}}=\sqrt{(-10+7)^2+(8+4)^2}=3 \sqrt{17}$.<br>$BC=\abs{\vec{BC}}=\sqrt{(-10+7)^2+(8-3)^2}=\sqrt{34}$.<br>Suy ra chu vi tam giác $ABC$ là<br>$P_{\triangle ABC} = AB+AC+BC=7+3 \sqrt{17}+\sqrt{34} \approx 25{,}2$.`},
+ {text:R`Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ với ba điểm $A(-7;-5)$, $B(-1;-4)$ và $C(2;-9)$. Hỏi độ dài đường trung tuyến kẻ từ đỉnh $B$ của tam giác $ABC$ bằng bao nhiêu? (Kết quả làm tròn đến hàng phần chục).`,answer:3.4,show:"3,4",
+  solution:R`Gọi $M(x;y)$ là trung điểm của $AC$ ta có<br>$\heva{&x=\dfrac{-7+2}{2}\\&y=\dfrac{-5-9}{2}} \Leftrightarrow \heva{&x=- \dfrac{5}{2}\\&y=-7}\Rightarrow M(- \dfrac{5}{2};-7)$.<br>Suy ra độ dài đường trung tuyến $BM$ là<br>$BM=\abs{\vec{BM}}=\sqrt{\left(- \dfrac{5}{2}+1\right)^2+\left(-7+4\right)^2}=\dfrac{3 \sqrt{5}}{2} \approx 3{,}4$.`},
+ {text:R`Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ với ba điểm $A(-5;5)$, $B(-1;0)$ và $C(-1;-7)$. Hỏi $\cos \widehat{ACB}$ bằng bao nhiêu? (Kết quả làm tròn đến hàng phần chục)`,answer:0.9,show:"0,9",
+  solution:R`Dễ thấy $\widehat{ACB}=\left(\vec{CA},\vec{CB}\right)$.<br>Ta có $\vec{CA}=(-4;12)$ và $\vec{CB}=(0;7)$.<br>$\abs{\vec{CA}}=\sqrt{(-4)^2+(12)^2}=4 \sqrt{10}$.<br>$\abs{\vec{CB}}=\sqrt{(0)^2+(7)^2}=7$.<br>$\vec{CA}\cdot\vec{CB}=-4\cdot(0)+12\cdot(7)=84$.<br>Suy ra<br>$\cos \widehat{ACB}=\cos \left(\vec{CA},\vec{CB}\right)=\dfrac{\vec{CA}\cdot \vec{CB}}{\abs{\vec{CA}}\cdot \abs{\vec{CB}}}=\dfrac{84}{4 \sqrt{10}\cdot 7}=\dfrac{3 \sqrt{10}}{10}\approx 0{,}9$.`},
+ {text:R`Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(1;4)$, $B(-2;-5)$ và $C(1;-3)$. Khi đó $\vec{AC}\cdot\vec{BC}$ bằng bao nhiêu?`,answer:-14,show:"-14",
+  solution:R`Ta có $\vec{AC}=(0;-7)$ và $\vec{BC}=(3;2)$.<br>Suy ra $\vec{AC}\cdot\vec{BC}=0\cdot(3)+(-7)\cdot(2)=-14$.`},
+ {text:R`Cho tam giác đều $HDB$ có tâm $O$, $I$ là trung điểm của $DB$. Số đo góc $\left( \overrightarrow{OD} ,\overrightarrow{OB} \right)$ bằng bao nhiêu độ?`,answer:120,show:"120",
+  solution:R`Ta có<br>$\left( \overrightarrow{OD} ,\overrightarrow{OB} \right)=\widehat{DOB}=120^\circ$.`,solfig:SVG6},
+ {text:R`Cho hình vuông $ABCD$ có tâm $O$ cạnh bằng $4$. Tích $\overrightarrow{OA} \cdot \overrightarrow{OD}$ bằng bao nhiêu?`,answer:0,show:"0",
+  solution:R`Ta có<br>Đường chéo của hình vuông là $4 \sqrt{2}$.<br>$\overrightarrow{OA} \cdot \overrightarrow{OD}=\left| \overrightarrow{OA} \right| \cdot \left| \overrightarrow{OD} \right| \cdot \cos \left( \overrightarrow{OA}, \overrightarrow{OD} \right)=OA \cdot OD \cdot \cos \widehat{AOD}$<br>$=2 \sqrt{2} \cdot 2 \sqrt{2} \cdot \cos 90^\circ =0$.`,solfig:SVG7}
+ ]
+};
+
+/* ===== TIỆN ÍCH ===== */
+const $=s=>document.querySelector(s), L='ABCD';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parseNum(s){if(s==null)return null;const t=String(s).trim().replace(',','.');return /^[+-]?\d+(\.\d+)?$/.test(t)?Number(t):null}
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const rm=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const rn=()=>String(Math.floor(100000+Math.random()*900000));
+const f2=x=>(Math.round(x*100)/100).toFixed(2);
+const idx=a=>a.map((_,i)=>i);
+let S,V,last=Date.now(),tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',4500)}
+function typeset(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(()=>{})}
+const MAX=()=>DATA.part1.length*.25+DATA.part2.length+DATA.part3.length*.5;
+
+/* ===== TRỘN ĐỀ THEO MÃ ĐỀ (seed) ===== */
+function view(code){const r=mulberry32(+code);
+ const p1=shuffle(idx(DATA.part1),r).map(q=>{const o=DATA.part1[q];
+  const fix=o.options.some(x=>/^(Cả|Tất cả|Không có)/.test(x.text));
+  return{q,perm:fix?idx(o.options):shuffle(idx(o.options),r)}});
+ return{p1,p2:shuffle(idx(DATA.part2),r),p3:shuffle(idx(DATA.part3),r)}}
+
+/* ===== DỰNG GIAO DIỆN ===== */
+function render(){let h='';
+ const head=(t,s)=>`<h2 class="h5 text-primary mt-4">${t}</h2><p class="text-muted small">${s}</p>`;
+ const fig=f=>f?`<div class="svg-container">${f}</div>`:'';
+ if(V.p1.length){h+=head('PHẦN I. Trắc nghiệm nhiều lựa chọn','Mỗi câu 0,25 điểm.');
+  V.p1.forEach((v,k)=>{const o=DATA.part1[v.q];
+   h+=`<div class="card q mb-3" id="c1_${v.q}"><div class="card-body"><b>Câu ${k+1}.</b> ${o.text}${fig(o.fig)}<div class="row mt-2">${v.perm.map((p,j)=>`<div class="col-md-6"><div class="form-check"><input class="form-check-input" type="radio" name="p1_${v.q}" id="p1_${v.q}_${j}" value="${j}"><label class="form-check-label" for="p1_${v.q}_${j}"><b>${L[j]}.</b> ${o.options[p].text}</label></div></div>`).join('')}</div><div class="sol" data-k="1_${v.q}"></div></div></div>`})}
+ if(V.p2.length){h+=head('PHẦN II. Trắc nghiệm đúng sai','Mỗi câu có 4 ý a), b), c), d); chọn ĐÚNG hoặc SAI cho từng ý. Đúng 1 ý: 0,1; 2 ý: 0,25; 3 ý: 0,5; 4 ý: 1,0 điểm.');
+  V.p2.forEach((q,k)=>{const o=DATA.part2[q];
+   h+=`<div class="card q mb-3" id="c2_${q}"><div class="card-body"><b>Câu ${k+1}.</b> ${o.text}${fig(o.fig)}${o.statements.map((s,i)=>`<div class="st" id="r2_${q}_${i}"><div class="t"><b>${'abcd'[i]})</b> ${s.text}</div><div class="a"><label class="me-3"><input type="radio" name="p2_${q}_${i}" value="1" aria-label="Câu ${k+1}, ý ${'abcd'[i]}, Đúng"> ĐÚNG</label><label data-v="0"><input type="radio" name="p2_${q}_${i}" value="0" aria-label="Câu ${k+1}, ý ${'abcd'[i]}, Sai"> SAI</label> <span class="cor small"></span></div></div>`).join('').replace(/<label class="me-3">/g,'<label class="me-3" data-v="1">')}<div class="sol" data-k="2_${q}"></div></div></div>`})}
+ if(V.p3.length){h+=head('PHẦN III. Trả lời ngắn','Mỗi câu 0,5 điểm. Có thể nhập dấu phẩy hoặc dấu chấm thập phân.');
+  V.p3.forEach((q,k)=>{const o=DATA.part3[q];
+   h+=`<div class="card q mb-3" id="c3_${q}"><div class="card-body"><b>Câu ${k+1}.</b> ${o.text}${fig(o.fig)}<div class="mt-2" style="max-width:260px"><input id="in3_${q}" data-q3="${q}" class="form-control" inputmode="decimal" autocomplete="off" aria-label="Đáp án câu ${k+1}"><div class="small mt-1" id="fb3_${q}"></div></div><div class="sol" data-k="3_${q}"></div></div></div>`})}
+ $('#exam').innerHTML=h}
+
+/* ===== TRẠNG THÁI ===== */
+function tick(){const n=Date.now();if(!S.submitted&&document.visibilityState==='visible')S.elapsedSec+=Math.min((n-last)/1000,15);last=n}
+function save(){if(!S)return;tick();S.name=$('#nm').value;S.class=$('#cl').value;sv(STORE_KEY,S);sv(PROFILE_KEY,{name:S.name,class:S.class})}
+function counts(){let d=Object.keys(S.ans1).length;const t=V.p1.length+4*V.p2.length+V.p3.length;
+ V.p2.forEach(q=>d+=Object.keys(S.ans2[q]||{}).length);V.p3.forEach(q=>{if((S.ans3[q]||'').trim())d++});return{d,t}}
+function upd(){const c=counts();$('#cnt').textContent=c.d+' / '+c.t}
+function ui(){$('#bRedo').hidden=$('#bPrint').hidden=!S.submitted;$('#bSubmit').disabled=S.submitted}
+
+/* ===== CHẤM ĐIỂM ===== */
+function grade(){let p1=0,p2=0,p3=0;
+ V.p1.forEach(v=>{const a=S.ans1[v.q];if(a!=null&&DATA.part1[v.q].options[v.perm[a]].correct)p1+=.25});
+ V.p2.forEach(q=>{let n=0;DATA.part2[q].statements.forEach((s,i)=>{if((S.ans2[q]||{})[i]===s.correct)n++});p2+=[0,.1,.25,.5,1][n]});
+ V.p3.forEach(q=>{const o=DATA.part3[q],a=parseNum(S.ans3[q]);if(a!==null&&Math.abs(a-o.answer)<(o.tol||1e-9))p3+=.5});
+ return{p1,p2,p3,total:p1+p2+p3}}
+
+/* ===== HIỂN THỊ KẾT QUẢ + LỜI GIẢI (chỉ sau khi nộp) ===== */
+function cardCls(id,c){$('#'+id).classList.add('c-'+c)}
+function sol(k,html){if(html)$(`.sol[data-k="${k}"]`).innerHTML=`<div class="alert alert-light border mt-2 mb-0"><b>Lời giải:</b><br>${html}</div>`}
+function mark(){document.body.classList.add('submitted');
+ document.querySelectorAll('#exam input').forEach(i=>i.disabled=true);
+ V.p1.forEach(v=>{const o=DATA.part1[v.q],c=v.perm.findIndex(p=>o.options[p].correct),a=S.ans1[v.q];
+  v.perm.forEach((p,j)=>{const lb=$(`label[for=p1_${v.q}_${j}]`);
+   if(j===c){lb.classList.add('ok');lb.insertAdjacentText('beforeend',' ✓')}
+   else if(a==j){lb.classList.add('bad');lb.insertAdjacentText('beforeend',' ✗')}});
+  cardCls('c1_'+v.q,a==c?'ok':'bad');sol('1_'+v.q,o.solution&&o.solution.replace(/\{\{ANS\}\}/g,L[c]))});
+ V.p2.forEach(q=>{const o=DATA.part2[q];let n=0,sh='';
+  o.statements.forEach((s,i)=>{const a=(S.ans2[q]||{})[i];if(a===s.correct)n++;
+   const row=$(`#r2_${q}_${i}`);
+   row.querySelectorAll('label').forEach(lb=>{const v=lb.dataset.v==='1';if(a===v){const ok=v===s.correct;lb.classList.add(ok?'ok':'bad');lb.insertAdjacentText('beforeend',ok?' ✓':' ✗')}});
+   row.querySelector('.cor').textContent=s.correct?'(Đúng)':'(Sai)';
+   sh+=`<div class="mb-1"><b>${'abcd'[i]}) ${s.correct?'(Đúng)':'(Sai)'}</b> ${s.sol||''}</div>`});
+  cardCls('c2_'+q,n==4?'ok':n==0?'bad':'part');
+  sol('2_'+q,sh+(o.solfig?`<div class="svg-container">${o.solfig}</div>`:''))});
+ V.p3.forEach(q=>{const o=DATA.part3[q],a=parseNum(S.ans3[q]),ok=a!==null&&Math.abs(a-o.answer)<(o.tol||1e-9);
+  $('#in3_'+q).classList.add(ok?'is-valid':'is-invalid');
+  $('#fb3_'+q).innerHTML=ok?'<b class="text-success">✓ Đúng</b>':`<b class="text-danger">✗ Sai.</b> Đáp án đúng: <b>${o.show}</b>`;
+  cardCls('c3_'+q,ok?'ok':'bad');
+  sol('3_'+q,(o.solution||'')+(o.solfig?`<div class="svg-container">${o.solfig}</div>`:''))});
+ typeset()}
+function showResult(){const r=S.result;
+ $('#res').innerHTML=`<div class="alert alert-primary"><h2 class="h5">Kết quả</h2><div><b>${esc(S.name)}</b> – Lớp ${esc(S.class)} – Mã đề ${esc(S.code)}</div><div>Phần I: ${f2(r.p1)} | Phần II: ${f2(r.p2)} | Phần III: ${f2(r.p3)}</div><div class="fs-5"><b>Tổng điểm: ${f2(r.total)} / ${f2(r.max)}</b></div><div>Hoàn thành: ${r.percent}% – Thời gian làm bài: ${r.durationMin} phút</div></div>`}
+
+/* ===== MỞ / KHÔI PHỤC / LÀM MỚI ===== */
+function open_(s){S=s;V=view(S.code);render();$('#nm').value=S.name||'';$('#cl').value=S.class||'';$('#code').textContent=S.code;$('#res').innerHTML='';document.body.classList.remove('submitted');
+ for(const q in S.ans1){const e=$(`#p1_${q}_${S.ans1[q]}`);if(e)e.checked=true}
+ for(const q in S.ans2)for(const i in S.ans2[q]){const e=$(`input[name="p2_${q}_${i}"][value="${S.ans2[q][i]?1:0}"]`);if(e)e.checked=true}
+ for(const q in S.ans3){const e=$('#in3_'+q);if(e)e.value=S.ans3[q]}
+ last=Date.now();upd();
+ if(S.submitted){mark();showResult();$('#nm').disabled=$('#cl').disabled=true}else $('#nm').disabled=$('#cl').disabled=false;
+ ui();typeset();save()}
+function newExam(){const p=ld(PROFILE_KEY)||{};open_({code:rn(),name:p.name||'',class:p.class||'',ans1:{},ans2:{},ans3:{},elapsedSec:0,submitted:false})}
+
+/* ===== NỘP BÀI & GỬI GOOGLE SHEET ===== */
+function submit(){if(S.submitted)return;save();const c=counts();
+ if(c.d/c.t<MIN_PERCENT_TO_SUBMIT)return toast(`Cần làm ít nhất ${MIN_PERCENT_TO_SUBMIT*100}% số mục (hiện ${c.d}/${c.t}).`);
+ if(!S.name.trim())return toast('Vui lòng nhập Họ và tên.');
+ if(!confirm('Bạn có chắc chắn muốn nộp bài?'))return;
+ tick();const g=grade();S.submitted=true;
+ S.result={...g,max:MAX(),percent:Math.round(100*c.d/c.t),submitAt:new Date().toISOString(),durationMin:Math.round(S.elapsedSec/60)};
+ sv(STORE_KEY,S);mark();showResult();ui();$('#nm').disabled=$('#cl').disabled=true;
+ const r=S.result;
+ sv(PENDING_KEY,{tries:0,p:{submission_id:S.code+'_'+r.submitAt,student_name:S.name,class_name:S.class,exam_code:S.code,part1_score:r.p1,part2_score:r.p2,part3_score:r.p3,total_score:r.total,submit_time:r.submitAt,duration_minutes:r.durationMin,percent:r.percent,sheetName:SHEET_NAME}});
+ flush();scrollTo({top:0,behavior:'smooth'})}
+async function flush(){const q=ld(PENDING_KEY);if(!q||GAS_URL.startsWith('DAN_LINK'))return;
+ try{const res=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q.p)});
+  const j=await res.json();if(j.status!=='success')throw 0;rm(PENDING_KEY);toast('Đã gửi điểm thành công.')}
+ catch(e){q.tries++;if(q.tries<=10){sv(PENDING_KEY,q);toast('Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng.')}else rm(PENDING_KEY)}}
+
+/* ===== SỰ KIỆN ===== */
+$('#exam').addEventListener('input',e=>{const t=e.target;if(S.submitted)return;
+ if(t.type==='radio'){const m=t.name.split('_');
+  if(m[0]==='p1')S.ans1[m[1]]=+t.value;else(S.ans2[m[1]]=S.ans2[m[1]]||{})[m[2]]=t.value==='1'}
+ else if(t.dataset.q3!=null)S.ans3[t.dataset.q3]=t.value;
+ save();upd()});
+$('#nm').addEventListener('input',()=>S&&!S.submitted&&save());
+$('#cl').addEventListener('input',()=>S&&!S.submitted&&save());
+$('#bSubmit').onclick=submit;
+$('#bPrint').onclick=()=>window.print();
+$('#bRedo').onclick=()=>{if(confirm('Làm lại bài? Bài cũ sẽ bị xóa và đề được trộn lại với mã đề mới.')){newExam();scrollTo(0,0)}};
+document.addEventListener('visibilitychange',save);
+addEventListener('pagehide',save);
+setInterval(save,10000);
+setInterval(flush,30000);
+addEventListener('online',flush);
+addEventListener('load',()=>{if(!(window.MathJax&&MathJax.typesetPromise))$('#mjwarn').hidden=false;else typeset()});
+
+/* ===== KHỞI ĐỘNG ===== */
+(function init(){const s=ld(STORE_KEY);flush();
+ if(s&&s.code&&s.ans1&&s.ans2&&s.ans3){
+  if(s.submitted){open_(s);const m=new bootstrap.Modal($('#mdl'),{backdrop:'static',keyboard:false});m.show();
+   $('#mReview').onclick=()=>m.hide();
+   $('#mNew').onclick=()=>{m.hide();newExam()};return}
+  open_(s);toast('Đã khôi phục bài làm trước đó.')}
+ else newExam()})();
+</script>
+</body>
+</html>
