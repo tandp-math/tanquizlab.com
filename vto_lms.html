@@ -11,7 +11,11 @@
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
 macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1],abs:['\\left|#1\\right|',1]}}};
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+<script>
+/* MathJax dự phòng: jsdelivr lỗi thì thử cdnjs, cả hai lỗi mới hiện cảnh báo */
+function mjFallback(){if(mjFallback.tried)return;mjFallback.tried=true;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js';s.onload=function(){if(window.MathJax&&MathJax.typesetPromise)typeset();else document.getElementById('mjwarn').hidden=false};s.onerror=function(){document.getElementById('mjwarn').hidden=false};document.head.appendChild(s)}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
 <style>
 body{background:#fff;font-size:1.05rem}
 h1{color:#0d6efd}
@@ -49,7 +53,7 @@ label.bad{color:#b02a37;text-decoration:line-through}
   <div class="col-md-4"><label class="form-label mb-0" for="cl">Lớp</label><input id="cl" class="form-control" maxlength="30"></div>
   <div class="col-md-3"><label class="form-label mb-0">Mã đề</label><div id="code" class="form-control bg-light"></div></div>
  </div>
- <div id="mjwarn" class="small text-danger" hidden>Chưa tải được MathJax, công thức có thể hiển thị dưới dạng mã.</div>
+ <div id="mjwarn" class="small text-danger" hidden>Chưa tải được công thức (MathJax) từ cả hai máy chủ, công thức có thể hiển thị dưới dạng mã. Hãy kiểm tra mạng rồi tải lại trang.</div>
  <div id="res" class="mt-3"></div>
  <div id="exam"></div>
 </div>
@@ -192,8 +196,23 @@ function mark(){document.body.classList.add('submitted');
   cardCls('c3_'+q,ok?'ok':'bad');
   sol('3_'+q,(o.solution||'')+(o.solfig?`<div class="svg-container">${o.solfig}</div>`:''))});
  typeset()}
+function sendStatusHtml(){
+  const v=S.sendStatus;
+  if(v==='sent') return '<div id="sendStatus" class="mt-2 text-success">✓ Đã lưu điểm vào hệ thống.</div>';
+  if(v==='failed') return '<div id="sendStatus" class="mt-2 text-warning">⚠ Không gửi được điểm sau nhiều lần thử (mất mạng hoặc máy chủ bận). Bài làm vẫn lưu trên trình duyệt — bấm để thử lại. <button class="btn btn-sm btn-outline-warning ms-2" onclick="retrySend()">Gửi lại ngay</button></div>';
+  return '<div id="sendStatus" class="mt-2">⏳ Đang gửi điểm…</div>';
+}
+function setSendStatus(v){
+  const st0=ld(STORE_KEY); if(st0){st0.sendStatus=v;sv(STORE_KEY,st0);}
+  if(S)S.sendStatus=v;
+  const el=document.getElementById('sendStatus'); if(!el)return;
+  if(v==='sent'){el.className='mt-2 text-success';el.textContent='✓ Đã lưu điểm vào hệ thống.';}
+  else if(v==='failed'){el.className='mt-2 text-warning';el.innerHTML='⚠ Không gửi được điểm sau nhiều lần thử (mất mạng hoặc máy chủ bận). Bài làm vẫn lưu trên trình duyệt — bấm để thử lại. <button class="btn btn-sm btn-outline-warning ms-2" onclick="retrySend()">Gửi lại ngay</button>';}
+  else{el.className='mt-2';el.textContent='⏳ Đang gửi điểm…';}
+}
+function retrySend(){const q=ld(PENDING_KEY); if(q){q.tries=0;sv(PENDING_KEY,q);} setSendStatus('sending'); flush();}
 function showResult(){const r=S.result;
- $('#res').innerHTML=`<div class="alert alert-primary"><h2 class="h5">Kết quả</h2><div><b>${esc(S.name)}</b> – Lớp ${esc(S.class)} – Mã đề ${esc(S.code)}</div><div>Phần I: ${f2(r.p1)} | Phần II: ${f2(r.p2)} | Phần III: ${f2(r.p3)}</div><div class="fs-5"><b>Tổng điểm: ${f2(r.total)} / ${f2(r.max)}</b></div><div>Hoàn thành: ${r.percent}% – Thời gian làm bài: ${r.durationMin} phút</div></div>`}
+ $('#res').innerHTML=`<div class="alert alert-primary"><h2 class="h5">Kết quả</h2><div><b>${esc(S.name)}</b> – Lớp ${esc(S.class)} – Mã đề ${esc(S.code)}</div><div>Phần I: ${f2(r.p1)} | Phần II: ${f2(r.p2)} | Phần III: ${f2(r.p3)}</div><div class="fs-5"><b>Tổng điểm: ${f2(r.total)} / ${f2(r.max)}</b></div><div>Hoàn thành: ${r.percent}% – Thời gian làm bài: ${r.durationMin} phút</div>${sendStatusHtml()}</div>`}
 
 /* ===== MỞ / KHÔI PHỤC / LÀM MỚI ===== */
 function open_(s){S=s;V=view(S.code);render();$('#nm').value=S.name||'';$('#cl').value=S.class||'';$('#code').textContent=S.code;$('#res').innerHTML='';document.body.classList.remove('submitted');
@@ -212,14 +231,15 @@ function submit(){if(S.submitted)return;save();const c=counts();
  if(!confirm('Bạn có chắc chắn muốn nộp bài?'))return;
  tick();const g=grade();S.submitted=true;
  S.result={...g,max:MAX(),percent:Math.round(100*c.d/c.t),submitAt:new Date().toISOString(),durationMin:Math.round(S.elapsedSec/60)};
+ S.sendStatus='sending';
  sv(STORE_KEY,S);mark();showResult();ui();$('#nm').disabled=$('#cl').disabled=true;
  const r=S.result;
  sv(PENDING_KEY,{tries:0,p:{submission_id:S.code+'_'+r.submitAt,student_name:S.name,class_name:S.class,exam_code:S.code,part1_score:r.p1,part2_score:r.p2,part3_score:r.p3,total_score:r.total,submit_time:r.submitAt,duration_minutes:r.durationMin,percent:r.percent,sheetName:SHEET_NAME}});
  flush();scrollTo({top:0,behavior:'smooth'})}
 async function flush(){const q=ld(PENDING_KEY);if(!q||GAS_URL.startsWith('DAN_LINK'))return;
  try{const res=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(q.p)});
-  const j=await res.json();if(j.status!=='success')throw 0;rm(PENDING_KEY);toast('Đã gửi điểm thành công.')}
- catch(e){q.tries++;if(q.tries<=10){sv(PENDING_KEY,q);toast('Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng.')}else rm(PENDING_KEY)}}
+  const j=await res.json();if(j.status!=='success')throw 0;rm(PENDING_KEY);setSendStatus('sent');toast('Đã gửi điểm thành công.')}
+ catch(e){q.tries++;if(q.tries<=10){sv(PENDING_KEY,q);toast('Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng.')}else{rm(PENDING_KEY);setSendStatus('failed');toast('Không gửi được điểm sau nhiều lần thử. Bấm “Gửi lại ngay” trong khung kết quả để thử lại.')}}}
 
 /* ===== SỰ KIỆN ===== */
 $('#exam').addEventListener('input',e=>{const t=e.target;if(S.submitted)return;
@@ -237,7 +257,7 @@ addEventListener('pagehide',save);
 setInterval(save,10000);
 setInterval(flush,30000);
 addEventListener('online',flush);
-addEventListener('load',()=>{if(!(window.MathJax&&MathJax.typesetPromise))$('#mjwarn').hidden=false;else typeset()});
+addEventListener('load',()=>{if(window.MathJax&&MathJax.typesetPromise)typeset();else mjFallback()});
 
 /* ===== KHỞI ĐỘNG ===== */
 (function init(){const s=ld(STORE_KEY);flush();

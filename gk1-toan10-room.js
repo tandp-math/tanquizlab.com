@@ -146,6 +146,7 @@ const GK1T10_ROOM = (function () {
     const box = document.getElementById("resultBox");
     box.style.display = "block";
     let html = `<h4>Kết quả chấm thi (chấm bằng máy chủ)</h4>
+      <p class="text-success">✓ Bài làm và điểm đã được lưu vào hệ thống.</p>
       <p>Phần I: <b>${fmt(data.scores.tn)} / 3,0</b> &nbsp; Phần II: <b>${fmt(data.scores.ds)} / 2,0</b> &nbsp; Phần III: <b>${fmt(data.scores.tln)} / 3,0</b> &nbsp; Tổng tự động: <b>${fmt(data.scores.total)} / 8,0</b></p>`;
     if (data.overtime) html += `<p class="text-danger">Lưu ý: bài nộp quá giờ quy định — giáo viên sẽ xem xét.</p>`;
     html += `<p class="text-muted">Phần IV tự luận (2,0 điểm) đã được gửi về giáo viên để chấm tay — không tính điểm tự động.</p>`;
@@ -233,14 +234,14 @@ const GK1T10_ROOM = (function () {
         }
         const box = document.getElementById("resultBox");
         box.style.display = "block";
-        box.innerHTML = "<p>Đang chấm bài trên máy chủ, chờ trong giây lát…</p>";
+        box.innerHTML = "<p>Đang gửi bài và chấm trên máy chủ, chờ trong giây lát…</p>";
         try {
           const r = await fetch(gasUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "submit", attemptId: window.__gk1AttemptId || null, name: window.__gk1Name, className: window.__gk1Class, examCode: GK1T10_QUESTIONS.examCode, answers, clientStart: null }) });
           const data = await r.json();
           if (!data.ok) throw new Error(data.error || "Máy chủ trả lỗi.");
           showExamReview(data);
         } catch (e) {
-          box.innerHTML = `<p class="text-danger">Chưa chấm được: ${e.message}. Bài làm của em vẫn còn trên trang — kiểm tra mạng rồi bấm “Nộp bài” lại.</p>`;
+          box.innerHTML = `<p class="text-danger">Chưa gửi được bài lên máy chủ (${e.message}) — điểm chưa được lưu. Bài làm của em vẫn còn trên trang — kiểm tra mạng rồi bấm “Nộp bài” lại.</p>`;
           submitBtn.disabled = false;
         }
       });

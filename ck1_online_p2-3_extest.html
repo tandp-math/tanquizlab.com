@@ -16,7 +16,11 @@
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],
 macros:{heva:['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.',1],hoac:['\\left[\\begin{aligned}#1\\end{aligned}\\right.',1]}}};
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" onerror="document.getElementById('mjwarn').classList.remove('d-none')"></script>
+<script>
+/* MathJax dự phòng: jsdelivr lỗi thì thử cdnjs, cả hai lỗi mới hiện cảnh báo */
+function mjFallback(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js';s.async=true;s.onload=function(){if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise().catch(function(){})};s.onerror=function(){document.getElementById('mjwarn').classList.remove('d-none')};document.head.appendChild(s)}
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" onerror="mjFallback()"></script>
 <style>
 body{background:#fff;color:#1b2a41;font-size:1.05rem}
 h1{color:#0d6efd;font-size:1.6rem}
@@ -37,7 +41,7 @@ h1{color:#0d6efd;font-size:1.6rem}
 <body>
 <div class="container py-3" style="max-width:900px">
   <h1 id="title" class="text-center">ĐỀ ÔN TẬP – CK1 ONLINE P2-3</h1>
-  <div id="mjwarn" class="alert alert-warning d-none small">Chưa tải được MathJax, công thức có thể hiển thị dưới dạng mã.</div>
+  <div id="mjwarn" class="alert alert-warning d-none small">Chưa tải được công thức (MathJax) từ cả hai máy chủ, công thức hiển thị dưới dạng mã. Hãy kiểm tra mạng rồi tải lại trang.</div>
   <div class="row g-2 mb-3">
     <div class="col-12 col-md-6"><input id="name" class="form-control" placeholder="Họ và tên" aria-label="Họ và tên" maxlength="60"></div>
     <div class="col-6 col-md-3"><input id="cls" class="form-control" placeholder="Lớp" aria-label="Lớp" maxlength="20"></div>
@@ -184,8 +188,14 @@ function mark(){
     $('c3_'+i).classList.add(ok?'c-ok':'c-bad')});
   EX.querySelectorAll('input[type=radio]').forEach(r=>r.disabled=true);
 }
-function showResult(){const r=st.result;
-  RES.innerHTML=`<div class="alert alert-primary"><h5>Kết quả</h5>Họ tên: <b>${esc(st.name)}</b> – Lớp: ${esc(st.cls)} – Mã đề: ${esc(st.code)}<br>Phần II: ${r.p2} / ${MAX2} &nbsp;|&nbsp; Phần III: ${r.p3} / ${MAX3}<br><b>Tổng điểm: ${r.total} / ${MAX}</b> &nbsp;|&nbsp; Hoàn thành: ${r.percent}% &nbsp;|&nbsp; Thời gian làm bài: ${r.minutes} phút</div>`;
+function sendStatusHtml(sending){
+  if(sending) return '<div id="sendStatus" class="mt-2">⏳ Đang gửi điểm…</div>';
+  const pend=(ls.get(PENDING_KEY)||[]).length;
+  if(!pend) return '<div id="sendStatus" class="mt-2 text-success">✓ Đã lưu điểm vào hệ thống.</div>';
+  return '<div id="sendStatus" class="mt-2 text-warning">⚠ Chưa gửi được điểm — bài làm đã lưu trên trình duyệt, hệ thống sẽ tự gửi lại sau 30 giây. <button class="btn btn-sm btn-outline-warning ms-2" onclick="flush(true)">Gửi lại ngay</button></div>';
+}
+function showResult(sending){const r=st.result;
+  RES.innerHTML=`<div class="alert alert-primary"><h5>Kết quả</h5>Họ tên: <b>${esc(st.name)}</b> – Lớp: ${esc(st.cls)} – Mã đề: ${esc(st.code)}<br>Phần II: ${r.p2} / ${MAX2} &nbsp;|&nbsp; Phần III: ${r.p3} / ${MAX3}<br><b>Tổng điểm: ${r.total} / ${MAX}</b> &nbsp;|&nbsp; Hoàn thành: ${r.percent}% &nbsp;|&nbsp; Thời gian làm bài: ${r.minutes} phút${sendStatusHtml(sending)}</div>`;
   document.body.classList.add('submitted');NAME.disabled=CLS.disabled=true;mark();typeset();window.scrollTo(0,0)}
 
 /* ===== NỘP BÀI ===== */
@@ -197,7 +207,7 @@ $('bSubmit').onclick=()=>{
   st.name=NAME.value.trim();st.cls=CLS.value.trim();
   const g=grade();st.submitted=true;
   st.result={...g,percent:Math.round(d/TOTAL*100),minutes:Math.round(st.elapsedSec/60),submitTime:new Date().toISOString()};
-  save();showResult();
+  save();showResult(true);
   if(!GAS_URL.startsWith('DAN_LINK')){
     const r=st.result,q=ls.get(PENDING_KEY)||[];
     q.push({tries:0,payload:{submission_id:st.code+'_'+r.submitTime,student_name:st.name,class_name:st.cls,exam_code:st.code,part1_score:r.p1,part2_score:r.p2,part3_score:r.p3,total_score:r.total,submit_time:r.submitTime,duration_minutes:r.minutes,percent:r.percent,sheetName:SHEET_NAME}});
@@ -213,6 +223,9 @@ async function flush(announce){
     const j=await r.json();if(j.status!=='success')throw 0}
   catch(e){p.tries=(p.tries||0)+1;if(p.tries<10)rest.push(p)}}
   ls.set(PENDING_KEY,rest);busy=false;
+  const sEl=document.getElementById('sendStatus');
+  if(sEl){if(!rest.length){sEl.className='mt-2 text-success';sEl.innerHTML='✓ Đã lưu điểm vào hệ thống.';}
+    else{sEl.className='mt-2 text-warning';sEl.innerHTML='⚠ Chưa gửi được điểm (mất mạng hoặc máy chủ bận). Bài làm đã lưu trên trình duyệt, hệ thống tự gửi lại sau 30 giây. <button class="btn btn-sm btn-outline-warning ms-2" onclick="flush(true)">Gửi lại ngay</button>';}}
   if(announce)toast(rest.length?'Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng.':'Đã gửi điểm.');
 }
 window.addEventListener('online',()=>flush());
