@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLIL Toán — Học từ vựng &amp; Luyện thi TKT: CLIL</title>
+<style>
+:root{--navy:#12395b;--teal:#0e7c7b;--bg:#f4f6f8;--card:#fff;--line:#dfe5ea;--muted:#5b6b7a;--good:#1e7d32;--bad:#c62828;--warn:#e65100}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#1c2b36;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:18px 16px 12px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.85;font-size:14px}
+nav{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+nav button{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:8px;font-size:15px;cursor:pointer}
+nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:900px;margin:0 auto;padding:16px 14px 60px}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:19px;color:var(--navy)}
+h3{margin:14px 0 6px;font-size:16px;color:var(--navy)}
+.muted{color:var(--muted);font-size:14px}
+select,input[type=text]{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:15px;width:100%}
+.btn{display:inline-block;border:0;border-radius:8px;padding:10px 18px;font-size:15px;cursor:pointer;background:var(--teal);color:#fff;margin:4px 6px 4px 0}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn.ghost{background:#eef2f5;color:var(--navy)}
+.btn.danger{background:var(--bad)}
+/* flashcard */
+.flash{perspective:800px;max-width:560px;margin:14px auto;cursor:pointer;min-height:230px}
+.flash-inner{position:relative;width:100%;min-height:230px;transition:transform .45s;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:22px;backface-visibility:hidden}
+.flash-face.back{transform:rotateY(180deg);background:#eaf4f4;border-color:var(--teal)}
+.flash-face .big{font-size:30px;font-weight:700;color:var(--navy)}
+.flash-face .vn{font-size:22px;font-weight:700;color:var(--teal)}
+.flash-face .ex{margin-top:10px;font-size:15px;color:#333;font-style:italic}
+.flash-face .hint{margin-top:14px;font-size:13px;color:var(--muted)}
+.flash-face .ipa{font-size:18px;margin-top:6px}
+.ipa{color:var(--teal);font-weight:600}
+.speak{border:1px solid var(--teal);background:#fff;color:var(--teal);border-radius:20px;padding:4px 12px;font-size:14px;cursor:pointer;margin:2px 0}
+.speak:hover{background:#eaf4f4}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:140px}
+.pill{display:inline-block;background:#eef2f5;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:13px;margin:2px}
+/* vocab list */
+.vocab-item{padding:10px 4px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.vocab-item .en{font-weight:700;color:var(--navy);min-width:170px}
+.vocab-item .ex{font-size:14px;color:#333;font-style:italic}
+.known{color:var(--good);font-weight:700;cursor:pointer;border:0;background:none;font-size:15px}
+.notknown{color:#b0bec5;cursor:pointer;border:0;background:none;font-size:15px}
+/* quiz options */
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:7px 0;font-size:15px;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{border-color:var(--navy);background:#e8eff5}
+.opt.correct{border-color:var(--good);background:#e6f4ea}
+.opt.wrong{border-color:var(--bad);background:#fdecea}
+/* test */
+.timer{position:sticky;top:58px;z-index:9;background:#fff;border:2px solid var(--navy);border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.timer .t{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.low .t{color:var(--bad)}
+.palette{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.palette button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px}
+.palette button.done{background:#d7e8d7;border-color:var(--good)}
+.palette button.flag{background:#fff3e0;border-color:var(--warn)}
+.q{padding:14px 4px;border-bottom:1px solid var(--line)}
+.q .stem{font-weight:600;margin-bottom:8px}
+.q .match-row{display:flex;gap:8px;margin:4px 0;font-size:15px}
+.q .match-row .l{flex:1}
+.flagbtn{border:0;background:none;color:var(--warn);cursor:pointer;font-size:14px;padding:4px 0}
+.result-band{font-size:26px;font-weight:800;color:var(--navy)}
+.bar{height:12px;background:#e8edf0;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.bar>div{height:100%;background:var(--teal)}
+/* phrases */
+.phrase{padding:10px 4px;border-bottom:1px solid var(--line)}
+.phrase .en{font-weight:700;color:var(--navy);font-size:16px}
+.phrase .ex{font-size:14px;color:#333;font-style:italic}
+/* print */
+#print-area{display:none}
+@media print{
+  body{background:#fff}
+  header,nav,main,#print-area{display:none}
+  #print-area{display:block !important;color:#000;font-size:12pt}
+  #print-area h1{font-size:16pt}
+  #print-area h2{font-size:13pt;margin-top:18pt}
+  #print-area .pq{margin:8pt 0;page-break-inside:avoid}
+  #print-area .popt{margin-left:14pt}
+  #print-area .ansbox{border:1px solid #000;display:inline-block;width:60pt;height:16pt;vertical-align:middle}
+  #print-area .pagebreak{page-break-before:always}
+  #print-area table{border-collapse:collapse}
+  #print-area td{border:1px solid #000;width:34pt;height:22pt;text-align:center}
+}
+@media (max-width:600px){.vocab-item{flex-direction:column;gap:2px}.vocab-item .en{min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CLIL Toán — Học từ vựng &amp; Luyện thi TKT: CLIL</h1>
+  <p>Từ vựng Toán bằng tiếng Anh • Cụm từ &amp; câu trong lớp • Đề thi thử 80 câu / 80 phút, chấm Band 1–4</p>
+</header>
+<nav>
+  <button data-tab="vocab" class="active">1. Từ vựng</button>
+  <button data-tab="phrases">2. Cụm từ &amp; câu trong lớp</button>
+  <button data-tab="test">3. Đề thi thử TKT: CLIL</button>
+  <button data-tab="about">Hướng dẫn</button>
+</nav>
+<main>
+<!-- ============ TAB TỪ VỰNG ============ -->
+<section id="tab-vocab" class="tab active">
+  <div class="card">
+    <h2>Từ vựng Toán cốt lõi — 100 từ</h2>
+    <p class="muted">Học theo cụm, mỗi ngày 1 cụm nhỏ (10–15 từ). Đọc to câu mẫu, tự đặt 1 câu mới với mỗi từ. Bấm vào thẻ để lật xem nghĩa. Mỗi từ có phiên âm Oxford (Anh-Anh) và nút 🔊 để nghe phát âm.</p>
+    <div class="row">
+      <select id="vocab-group"></select>
+      <select id="vocab-mode">
+        <option value="flash">Chế độ: Flashcard</option>
+        <option value="list">Chế độ: Danh sách</option>
+        <option value="quiz">Chế độ: Trắc nghiệm nhanh (10 câu)</option>
+      </select>
+    </div>
+    <p class="muted" id="vocab-progress"></p>
+  </div>
+  <div id="vocab-flash-view">
+    <div class="card" style="text-align:center">
+      <div class="flash" id="flashcard"><div class="flash-inner" id="flash-inner"></div></div>
+      <button class="btn ghost" id="flash-prev">← Trước</button>
+      <button class="btn" id="flash-shuffle">Xáo trộn</button>
+      <button class="btn ghost" id="flash-next">Sau →</button>
+      <button class="btn secondary" id="flash-known">✓ Đã thuộc</button>
+    </div>
+  </div>
+  <div id="vocab-list-view" style="display:none"><div class="card" id="vocab-list"></div></div>
+  <div id="vocab-quiz-view" style="display:none"><div class="card" id="vocab-quiz"></div></div>
+</section>
+<!-- ============ TAB CỤM TỪ ============ -->
+<section id="tab-phrases" class="tab">
+  <div class="card">
+    <h2>Cụm từ &amp; câu hay dùng trong lớp học</h2>
+    <p class="muted">Nói theo mẫu có sẵn thay vì nghĩ từng câu. Luyện đọc to mỗi cụm 3 lần, rồi dùng ngay trong tiết dạy thử.</p>
+    <input type="text" id="phrase-search" placeholder="Tìm cụm từ… (vd: pair, understand, homework)">
+    <div class="row" style="margin-top:10px"><select id="phrase-group"></select></div>
+  </div>
+  <div class="card" id="phrase-list"></div>
+</section>
+<!-- ============ TAB ĐỀ THI THỬ ============ -->
+<section id="tab-test" class="tab">
+  <div id="test-intro" class="card">
+    <h2>Đề thi thử TKT: CLIL — Đề 1</h2>
+    <p>Đúng format thật: <b>80 câu, 80 phút</b>, 4 phần — Phần 1: Nguyên tắc CLIL (25 câu) • Phần 2: Chuẩn bị bài (25 câu) • Phần 3: Giảng bài (20 câu) • Phần 4: Đánh giá (10 câu). Mỗi câu 1 điểm. Không thi nói, không thi viết.</p>
+    <p class="muted">Chấm theo thang Band 1–4 (ước lượng theo tài liệu luyện thi — Cambridge không công bố thang điểm chính thức): Band 4: 68–80 • Band 3: 40–67 • Band 2: 16–39 • Band 1: 0–15. Mục tiêu: <b>Band 3</b> — để chắc chắn nên đạt từ 50/80 trở lên.</p>
+    <button class="btn" id="test-start">Bắt đầu làm bài (80 phút)</button>
+    <button class="btn secondary" id="test-print">🖨 In đề ra PDF (làm trên giấy)</button>
+    <p class="muted" id="test-last-result"></p>
+  </div>
+  <div id="test-run" style="display:none">
+    <div class="timer"><span><b>Đề thi thử TKT: CLIL — Đề 1</b></span><span class="t" id="timer-text">80:00</span></div>
+    <div class="card"><div id="test-palette" class="palette"></div>
+      <label><input type="checkbox" id="show-part-filter"> Chỉ xem phần đang làm</label>
+      <select id="part-jump" style="margin-top:8px">
+        <option value="0">Tất cả các phần</option>
+        <option value="1">Phần 1 — Nguyên tắc CLIL (25 câu)</option>
+        <option value="2">Phần 2 — Chuẩn bị bài (25 câu)</option>
+        <option value="3">Phần 3 — Giảng bài (20 câu)</option>
+        <option value="4">Phần 4 — Đánh giá (10 câu)</option>
+      </select>
+    </div>
+    <div id="test-questions"></div>
+    <div class="card" style="text-align:center">
+      <button class="btn danger" id="test-submit">Nộp bài &amp; xem kết quả</button>
+      <button class="btn ghost" id="test-cancel">Thoát (không lưu)</button>
+    </div>
+  </div>
+  <div id="test-result" style="display:none"></div>
+</section>
+<!-- ============ TAB HƯỚNG DẪN ============ -->
+<section id="tab-about" class="tab">
+  <div class="card">
+    <h2>Cách dùng app này</h2>
+    <p><b>Tuần 1–8 (nền tảng):</b> mỗi ngày học 1 cụm từ vựng (10–15 từ) bằng flashcard, cuối tuần làm trắc nghiệm nhanh để kiểm tra. Song song học các cụm từ trong lớp và dùng thử khi dạy.</p>
+    <p><b>Luyện đề:</b> làm đề thi thử trong đúng 80 phút, không tra cứu. Nộp bài xong xem Band, phần yếu nhất, và đọc giải thích tiếng Việt từng câu sai. Làm lại sau 1–2 tuần.</p>
+    <p><b>In đề ra giấy:</b> bấm “In đề ra PDF” ở tab Đề thi thử, chọn máy in “Save as PDF” trong hộp thoại in của trình duyệt. Bản in gồm đề, phiếu trả lời và đáp án ở trang cuối.</p>
+    <p class="muted">Tiến độ học từ vựng và kết quả làm đề gần nhất được lưu trên trình duyệt này (không gửi đi đâu). Đề thi thử do nhóm soạn mới theo syllabus trong TKT: CLIL Handbook — không phải đề chính thức của Cambridge.</p>
+  </div>
+</section>
+</main>
+<div id="print-area"></div>
+<script>
+"use strict";
+var VOCAB=[{"id": 1, "g": 1, "en": "solve", "vn": "giải", "ex": "Solve the equation 2x + 3 = 7.", "ipa": "/sɒlv/"}, {"id": 2, "g": 1, "en": "simplify", "vn": "rút gọn", "ex": "Simplify 4x + 2x.", "ipa": "/ˈsɪmplɪfaɪ/"}, {"id": 3, "g": 1, "en": "substitute", "vn": "thế (thay thế)", "ex": "Substitute x = 2 into the expression.", "ipa": "/ˈsʌbstɪtjuːt/"}, {"id": 4, "g": 1, "en": "factorise", "vn": "phân tích thành nhân tử", "ex": "Factorise x² − 9.", "ipa": "/ˈfæktəraɪz/"}, {"id": 5, "g": 1, "en": "expand", "vn": "khai triển", "ex": "Expand (x + 2)(x − 3).", "ipa": "/ɪkˈspænd/"}, {"id": 6, "g": 1, "en": "evaluate", "vn": "tính giá trị", "ex": "Evaluate 3² + 4².", "ipa": "/ɪˈvæljueɪt/"}, {"id": 7, "g": 1, "en": "calculate", "vn": "tính toán", "ex": "Calculate the area of the circle.", "ipa": "/ˈkælkjuleɪt/"}, {"id": 8, "g": 1, "en": "prove", "vn": "chứng minh", "ex": "Prove that the sum of two odd numbers is even.", "ipa": "/pruːv/"}, {"id": 9, "g": 1, "en": "find", "vn": "tìm", "ex": "Find the value of x.", "ipa": "/faɪnd/"}, {"id": 10, "g": 1, "en": "determine", "vn": "xác định", "ex": "Determine the roots of the equation.", "ipa": "/dɪˈtɜːmɪn/"}, {"id": 11, "g": 1, "en": "sketch", "vn": "vẽ phác", "ex": "Sketch the graph of y = x².", "ipa": "/sketʃ/"}, {"id": 12, "g": 1, "en": "plot", "vn": "vẽ điểm / vẽ đồ thị", "ex": "Plot the point (3, 4).", "ipa": "/plɒt/"}, {"id": 13, "g": 1, "en": "rearrange", "vn": "biến đổi / chuyển vế", "ex": "Rearrange the formula to make x the subject.", "ipa": "/ˌriːəˈreɪndʒ/"}, {"id": 14, "g": 1, "en": "check", "vn": "kiểm tra", "ex": "Check your answer by substituting back.", "ipa": "/tʃek/"}, {"id": 15, "g": 1, "en": "verify", "vn": "kiểm chứng", "ex": "Verify that x = 3 is a solution.", "ipa": "/ˈverɪfaɪ/"}, {"id": 16, "g": 2, "en": "integer", "vn": "số nguyên", "ex": "−3, 0 and 5 are integers.", "ipa": "/ˈɪntɪdʒə(r)/"}, {"id": 17, "g": 2, "en": "fraction", "vn": "phân số", "ex": "Write 0.75 as a fraction.", "ipa": "/ˈfrækʃn/"}, {"id": 18, "g": 2, "en": "decimal", "vn": "số thập phân", "ex": "Round 3.14159 to two decimal places.", "ipa": "/ˈdesɪml/"}, {"id": 19, "g": 2, "en": "percentage", "vn": "phần trăm", "ex": "What is 20% of 150?", "ipa": "/pəˈsentɪdʒ/"}, {"id": 20, "g": 2, "en": "ratio", "vn": "tỉ số", "ex": "The ratio of boys to girls is 3 : 2.", "ipa": "/ˈreɪʃiəʊ/"}, {"id": 21, "g": 2, "en": "proportion", "vn": "quan hệ tỉ lệ", "ex": "y is directly proportional to x.", "ipa": "/prəˈpɔːʃn/"}, {"id": 22, "g": 2, "en": "square root", "vn": "căn bậc hai", "ex": "The square root of 49 is 7.", "ipa": "/ˌskweə ˈruːt/"}, {"id": 23, "g": 2, "en": "exponent / power", "vn": "số mũ / lũy thừa", "ex": "In 2³, 3 is the exponent.", "ipa": "/ɪkˈspəʊnənt/, /ˈpaʊə(r)/"}, {"id": 24, "g": 2, "en": "absolute value", "vn": "giá trị tuyệt đối", "ex": "The absolute value of −5 is 5.", "ipa": "/ˌæbsəluːt ˈvæljuː/"}, {"id": 25, "g": 2, "en": "prime number", "vn": "số nguyên tố", "ex": "7 is a prime number.", "ipa": "/ˌpraɪm ˈnʌmbə(r)/"}, {"id": 26, "g": 2, "en": "multiple", "vn": "bội số", "ex": "12 is a multiple of 3.", "ipa": "/ˈmʌltɪpl/"}, {"id": 27, "g": 2, "en": "factor (noun)", "vn": "ước số / thừa số", "ex": "3 is a factor of 12.", "ipa": "/ˈfæktə(r)/"}, {"id": 28, "g": 3, "en": "variable", "vn": "biến số", "ex": "In 3x + 2, x is the variable.", "ipa": "/ˈveəriəbl/"}, {"id": 29, "g": 3, "en": "coefficient", "vn": "hệ số", "ex": "In 5x, the coefficient of x is 5.", "ipa": "/ˌkəʊɪˈfɪʃnt/"}, {"id": 30, "g": 3, "en": "constant", "vn": "hằng số", "ex": "In y = 2x + 3, 3 is a constant.", "ipa": "/ˈkɒnstənt/"}, {"id": 31, "g": 3, "en": "term", "vn": "hạng tử", "ex": "3x² and −2x are terms.", "ipa": "/tɜːm/"}, {"id": 32, "g": 3, "en": "expression", "vn": "biểu thức", "ex": "Simplify the expression 2(a + 3).", "ipa": "/ɪkˈspreʃn/"}, {"id": 33, "g": 3, "en": "equation", "vn": "phương trình", "ex": "Solve the equation x² = 16.", "ipa": "/ɪˈkweɪʒn/"}, {"id": 34, "g": 3, "en": "inequality", "vn": "bất phương trình", "ex": "Solve the inequality x + 2 > 5.", "ipa": "/ˌɪnɪˈkwɒləti/"}, {"id": 35, "g": 3, "en": "unknown", "vn": "ẩn số", "ex": "Let the unknown be x.", "ipa": "/ʌnˈnəʊn/"}, {"id": 36, "g": 3, "en": "root / solution", "vn": "nghiệm", "ex": "x = 4 is a root of the equation.", "ipa": "/ruːt/, /səˈluːʃn/"}, {"id": 37, "g": 3, "en": "quadratic equation", "vn": "phương trình bậc hai", "ex": "Solve the quadratic equation x² − 5x + 6 = 0.", "ipa": "/kwɒˈdrætɪk ɪˈkweɪʒn/"}, {"id": 38, "g": 3, "en": "discriminant", "vn": "biệt thức (delta)", "ex": "If the discriminant is positive, there are two distinct roots.", "ipa": "/dɪˈskrɪmɪnənt/"}, {"id": 39, "g": 3, "en": "system of equations", "vn": "hệ phương trình", "ex": "Solve the system of equations by elimination.", "ipa": "/ˈsɪstəm əv ɪˈkweɪʒnz/"}, {"id": 40, "g": 3, "en": "linear equation", "vn": "phương trình bậc nhất", "ex": "Solve the linear equation 3x − 4 = 5.", "ipa": "/ˈlɪniə(r) ɪˈkweɪʒn/"}, {"id": 41, "g": 3, "en": "function", "vn": "hàm số", "ex": "f(x) = x² is a function.", "ipa": "/ˈfʌŋkʃn/"}, {"id": 42, "g": 3, "en": "domain", "vn": "tập xác định", "ex": "Find the domain of the function.", "ipa": "/dəˈmeɪn/"}, {"id": 43, "g": 3, "en": "range", "vn": "tập giá trị", "ex": "Find the range of the function.", "ipa": "/reɪndʒ/"}, {"id": 44, "g": 3, "en": "inverse function", "vn": "hàm ngược", "ex": "Find the inverse of f(x) = 2x + 1.", "ipa": "/ˌɪnˈvɜːs ˈfʌŋkʃn/"}, {"id": 45, "g": 3, "en": "composite function", "vn": "hàm hợp", "ex": "Find fg(x) where f(x) = x + 1 and g(x) = x².", "ipa": "/ˈkɒmpəzɪt ˈfʌŋkʃn/"}, {"id": 46, "g": 4, "en": "graph", "vn": "đồ thị", "ex": "Draw the graph of y = 2x + 1.", "ipa": "/ɡrɑːf/"}, {"id": 47, "g": 4, "en": "axis (axes)", "vn": "trục (tọa độ)", "ex": "The x-axis is horizontal.", "ipa": "/ˈæksɪs/ (pl. /ˈæksiːz/)"}, {"id": 48, "g": 4, "en": "coordinate", "vn": "tọa độ", "ex": "The coordinates of the point are (2, 3).", "ipa": "/kəʊˈɔːdɪnət/"}, {"id": 49, "g": 4, "en": "origin", "vn": "gốc tọa độ", "ex": "The two axes meet at the origin.", "ipa": "/ˈɒrɪdʒɪn/"}, {"id": 50, "g": 4, "en": "gradient / slope", "vn": "hệ số góc / độ dốc", "ex": "Find the gradient of the line.", "ipa": "/ˈɡreɪdiənt/, /sləʊp/"}, {"id": 51, "g": 4, "en": "intercept", "vn": "giao điểm với trục", "ex": "The y-intercept is 3.", "ipa": "/ˈɪntəsept/"}, {"id": 52, "g": 4, "en": "curve", "vn": "đường cong", "ex": "The curve passes through (0, 1).", "ipa": "/kɜːv/"}, {"id": 53, "g": 4, "en": "parabola", "vn": "parabol", "ex": "The graph of y = x² is a parabola.", "ipa": "/pəˈræbələ/"}, {"id": 54, "g": 4, "en": "increase", "vn": "tăng", "ex": "The function increases when x > 0.", "ipa": "/ɪnˈkriːs/"}, {"id": 55, "g": 4, "en": "decrease", "vn": "giảm", "ex": "The function decreases when x < 0.", "ipa": "/dɪˈkriːs/"}, {"id": 56, "g": 4, "en": "maximum", "vn": "giá trị lớn nhất", "ex": "Find the maximum value of the function.", "ipa": "/ˈmæksɪməm/"}, {"id": 57, "g": 4, "en": "minimum", "vn": "giá trị nhỏ nhất", "ex": "Find the minimum value.", "ipa": "/ˈmɪnɪməm/"}, {"id": 58, "g": 4, "en": "vertex", "vn": "đỉnh", "ex": "The vertex of the parabola is (0, 0).", "ipa": "/ˈvɜːteks/"}, {"id": 59, "g": 5, "en": "angle", "vn": "góc", "ex": "Measure the angle ABC.", "ipa": "/ˈæŋɡl/"}, {"id": 60, "g": 5, "en": "triangle", "vn": "tam giác", "ex": "The angles of a triangle add up to 180°.", "ipa": "/ˈtraɪæŋɡl/"}, {"id": 61, "g": 5, "en": "rectangle", "vn": "hình chữ nhật", "ex": "Find the area of the rectangle.", "ipa": "/ˈrektæŋɡl/"}, {"id": 62, "g": 5, "en": "circle", "vn": "đường tròn", "ex": "The circumference of a circle is 2πr.", "ipa": "/ˈsɜːkl/"}, {"id": 63, "g": 5, "en": "radius", "vn": "bán kính", "ex": "The radius is 5 cm.", "ipa": "/ˈreɪdiəs/"}, {"id": 64, "g": 5, "en": "diameter", "vn": "đường kính", "ex": "The diameter is twice the radius.", "ipa": "/daɪˈæmɪtə(r)/"}, {"id": 65, "g": 5, "en": "circumference", "vn": "chu vi (đường tròn)", "ex": "Calculate the circumference.", "ipa": "/səˈkʌmfərəns/"}, {"id": 66, "g": 5, "en": "area", "vn": "diện tích", "ex": "Find the area of the triangle.", "ipa": "/ˈeəriə/"}, {"id": 67, "g": 5, "en": "perimeter", "vn": "chu vi", "ex": "Find the perimeter of the square.", "ipa": "/pəˈrɪmɪtə(r)/"}, {"id": 68, "g": 5, "en": "volume", "vn": "thể tích", "ex": "Find the volume of the cuboid.", "ipa": "/ˈvɒljuːm/"}, {"id": 69, "g": 5, "en": "parallel", "vn": "song song", "ex": "The two lines are parallel.", "ipa": "/ˈpærəlel/"}, {"id": 70, "g": 5, "en": "perpendicular", "vn": "vuông góc", "ex": "The lines are perpendicular.", "ipa": "/ˌpɜːpənˈdɪkjələ(r)/"}, {"id": 71, "g": 5, "en": "hypotenuse", "vn": "cạnh huyền", "ex": "The hypotenuse is the longest side.", "ipa": "/haɪˈpɒtənjuːz/"}, {"id": 72, "g": 5, "en": "Pythagoras' theorem", "vn": "định lý Pythagoras", "ex": "Use Pythagoras' theorem to find the missing side.", "ipa": "/pɪˈθæɡərəs ˈθɪərəm/"}, {"id": 73, "g": 5, "en": "similar", "vn": "đồng dạng", "ex": "The two triangles are similar.", "ipa": "/ˈsɪmɪlə(r)/"}, {"id": 74, "g": 5, "en": "congruent", "vn": "bằng nhau (hình học)", "ex": "The two triangles are congruent.", "ipa": "/ˈkɒŋɡruənt/"}, {"id": 75, "g": 5, "en": "midpoint", "vn": "trung điểm", "ex": "M is the midpoint of AB.", "ipa": "/ˈmɪdpɔɪnt/"}, {"id": 76, "g": 5, "en": "vector", "vn": "vectơ", "ex": "Write the vector AB in column form.", "ipa": "/ˈvektə(r)/"}, {"id": 77, "g": 6, "en": "probability", "vn": "xác suất", "ex": "What is the probability of getting a 6?", "ipa": "/ˌprɒbəˈbɪləti/"}, {"id": 78, "g": 6, "en": "mean", "vn": "trung bình cộng", "ex": "Find the mean of 4, 6 and 8.", "ipa": "/miːn/"}, {"id": 79, "g": 6, "en": "median", "vn": "trung vị", "ex": "Find the median of the data.", "ipa": "/ˈmiːdiən/"}, {"id": 80, "g": 6, "en": "mode", "vn": "mốt", "ex": "The mode is the most frequent value.", "ipa": "/məʊd/"}, {"id": 81, "g": 6, "en": "data", "vn": "số liệu / dữ liệu", "ex": "Collect the data in a table.", "ipa": "/ˈdeɪtə/"}, {"id": 82, "g": 6, "en": "sample", "vn": "mẫu", "ex": "Take a sample of 50 students.", "ipa": "/ˈsɑːmpl/"}, {"id": 83, "g": 6, "en": "derivative", "vn": "đạo hàm", "ex": "Find the derivative of x³.", "ipa": "/dɪˈrɪvətɪv/"}, {"id": 84, "g": 6, "en": "integral", "vn": "tích phân", "ex": "Evaluate the integral from 0 to 1.", "ipa": "/ˈɪntɪɡrəl/"}, {"id": 85, "g": 6, "en": "limit", "vn": "giới hạn", "ex": "Find the limit as x approaches 0.", "ipa": "/ˈlɪmɪt/"}, {"id": 86, "g": 6, "en": "rate of change", "vn": "tốc độ thay đổi", "ex": "The derivative is the rate of change.", "ipa": "/ˈreɪt əv tʃeɪndʒ/"}, {"id": 87, "g": 6, "en": "tangent", "vn": "tiếp tuyến", "ex": "Find the equation of the tangent.", "ipa": "/ˈtændʒənt/"}, {"id": 88, "g": 6, "en": "sequence", "vn": "dãy số", "ex": "Find the nth term of the sequence.", "ipa": "/ˈsiːkwəns/"}, {"id": 89, "g": 6, "en": "arithmetic sequence", "vn": "cấp số cộng", "ex": "2, 5, 8, 11 is an arithmetic sequence.", "ipa": "/ˌærɪθˈmetɪk ˈsiːkwəns/"}, {"id": 90, "g": 6, "en": "geometric sequence", "vn": "cấp số nhân", "ex": "3, 6, 12, 24 is a geometric sequence.", "ipa": "/ˌdʒiːəˈmetrɪk ˈsiːkwəns/"}, {"id": 91, "g": 7, "en": "Let x be …", "vn": "Gọi x là …", "ex": "Let x be the number of students.", "ipa": "/let eks biː/"}, {"id": 92, "g": 7, "en": "Substitute … into …", "vn": "Thế … vào …", "ex": "Substitute x = 2 into the equation.", "ipa": "/ˈsʌbstɪtjuːt … ˈɪntuː/"}, {"id": 93, "g": 7, "en": "Therefore, …", "vn": "Do đó, …", "ex": "Therefore, x = 5.", "ipa": "/ˈðeəfɔː(r)/"}, {"id": 94, "g": 7, "en": "It follows that …", "vn": "Suy ra …", "ex": "It follows that the two angles are equal.", "ipa": "/ɪt ˈfɒləʊz ðæt/"}, {"id": 95, "g": 7, "en": "Assume that …", "vn": "Giả sử rằng …", "ex": "Assume that x is positive.", "ipa": "/əˈsjuːm ðæt/"}, {"id": 96, "g": 7, "en": "Hence, …", "vn": "Từ đó, …", "ex": "Hence, the area is 24 cm².", "ipa": "/hens/"}, {"id": 97, "g": 7, "en": "In other words, …", "vn": "Nói cách khác, …", "ex": "In other words, the graph goes up.", "ipa": "/ɪn ˈʌðə wɜːdz/"}, {"id": 98, "g": 7, "en": "What if …?", "vn": "Nếu … thì sao?", "ex": "What if the discriminant is zero?", "ipa": "/wɒt ɪf/"}, {"id": 99, "g": 7, "en": "Show your working.", "vn": "Trình bày lời giải của em.", "ex": "Show your working, please.", "ipa": "/ʃəʊ jɔː(r) ˈwɜːkɪŋ/"}, {"id": 100, "g": 7, "en": "Work in pairs and …", "vn": "Làm việc theo cặp và …", "ex": "Work in pairs and compare your answers.", "ipa": "/wɜːk ɪn peəz ənd/"}];
+var PHRASES=[{"en": "Let's start with a quick warm-up.", "example": "Solve these three equations in two minutes.", "group": "Opening the lesson", "vn": "Hãy bắt đầu bằng một phần khởi động ngắn."}, {"en": "Today we're going to explore a new idea.", "example": "Today we're going to explore the idea of a quadratic function.", "group": "Opening the lesson", "vn": "Hôm nay chúng ta sẽ khám phá một ý tưởng mới."}, {"en": "Take a look at the problem on the screen.", "example": "Take a look at the system of equations on the screen and tell me what you notice.", "group": "Opening the lesson", "vn": "Hãy nhìn vào bài toán trên màn hình."}, {"en": "Think about how you would solve this.", "example": "Think about how you would solve this inequality before you write anything.", "group": "Opening the lesson", "vn": "Hãy suy nghĩ xem em sẽ giải bài này như thế nào."}, {"en": "Let's connect this with what we learned last time.", "example": "Let's connect this with what we learned last time about linear equations.", "group": "Opening the lesson", "vn": "Hãy liên hệ với bài học trước."}, {"en": "Discuss your method with your partner before you write.", "example": "Discuss your method with your partner before you write the solution to the quadratic equation.", "group": "Giving instructions", "vn": "Thảo luận cách làm với bạn bên cạnh trước khi viết."}, {"en": "Complete the table before you calculate.", "example": "Complete the table of values before you calculate the gradient.", "group": "Giving instructions", "vn": "Hoàn thành bảng trước khi tính toán."}, {"en": "Circle the important information in the question.", "example": "Circle the important information in the question, then decide which formula to use.", "group": "Giving instructions", "vn": "Khoanh những thông tin quan trọng trong đề bài."}, {"en": "Show all your steps clearly.", "example": "Show all your steps clearly when you prove that the sum is even.", "group": "Giving instructions", "vn": "Trình bày đầy đủ các bước giải."}, {"en": "Use your calculator only at the end.", "example": "Use your calculator only at the end, after you simplify the expression by hand.", "group": "Giving instructions", "vn": "Chỉ dùng máy tính ở bước cuối."}, {"en": "Check your answer with your partner.", "example": "Check your answer with your partner before you put your hand up.", "group": "Giving instructions", "vn": "Kiểm tra đáp án cùng bạn bên cạnh."}, {"en": "Write one sentence to explain your method.", "example": "Write one sentence to explain your method after you find the area of the triangle.", "group": "Giving instructions", "vn": "Viết một câu giải thích cách làm của em."}, {"en": "If you finish early, try the challenge question.", "example": "If you finish early, try the challenge question on the board.", "group": "Giving instructions", "vn": "Nếu làm xong sớm, hãy thử câu nâng cao."}, {"en": "Does this step make sense?", "example": "We move 3x to the other side. Does this step make sense?", "group": "Checking understanding", "vn": "Bước này có dễ hiểu không?"}, {"en": "Can you explain it in your own words?", "example": "Can you explain in your own words what a discriminant tells us?", "group": "Checking understanding", "vn": "Em có thể giải thích theo cách của mình không?"}, {"en": "Who got the same answer?", "example": "Who got the same answer for x — did everyone get 5?", "group": "Checking understanding", "vn": "Ai có cùng đáp án?"}, {"en": "Is there anything that is still unclear?", "example": "Is there anything that is still unclear about the graph of y = x²?", "group": "Checking understanding", "vn": "Còn điều gì chưa rõ không?"}, {"en": "Can someone summarize the main idea?", "example": "Can someone summarize the main idea of today's lesson on functions?", "group": "Checking understanding", "vn": "Ai có thể tóm tắt ý chính?"}, {"en": "Give me a thumbs up if you're ready.", "example": "Give me a thumbs up if you're ready to start the exercise.", "group": "Checking understanding", "vn": "Giơ ngón tay cái nếu các em đã sẵn sàng."}, {"en": "What do you notice first?", "example": "Look at this graph. What do you notice first?", "group": "Eliciting & Questioning", "vn": "Em nhận thấy điều gì đầu tiên?"}, {"en": "Can you find another way?", "example": "We solved it by factorising. Can you find another way?", "group": "Eliciting & Questioning", "vn": "Em có thể tìm một cách khác không?"}, {"en": "What pattern can you see?", "example": "Look at 2, 5, 8, 11. What pattern can you see?", "group": "Eliciting & Questioning", "vn": "Em thấy quy luật gì?"}, {"en": "Which information is the most useful here?", "example": "Which information is the most useful here — the radius or the diameter?", "group": "Eliciting & Questioning", "vn": "Thông tin nào quan trọng nhất ở đây?"}, {"en": "What would happen if this value changed?", "example": "What would happen if this value changed from 2 to 5 in the formula?", "group": "Eliciting & Questioning", "vn": "Điều gì sẽ xảy ra nếu giá trị này thay đổi?"}, {"en": "Can you convince the class that your answer is correct?", "example": "Can you convince the class that your answer of 9.940 is correct?", "group": "Eliciting & Questioning", "vn": "Em có thể thuyết phục cả lớp rằng đáp án của mình đúng không?"}, {"en": "That's a clear explanation.", "example": "That's a clear explanation of why the two triangles are similar.", "group": "Feedback & Praise", "vn": "Đó là một lời giải thích rất rõ ràng."}, {"en": "Good thinking, even though the answer isn't correct yet.", "example": "Good thinking, even though the answer isn't correct yet — check the sign of x.", "group": "Feedback & Praise", "vn": "Ý tưởng tốt, dù đáp án vẫn chưa đúng."}, {"en": "You're on the right track.", "example": "You're on the right track — now factorise the left side.", "group": "Feedback & Praise", "vn": "Em đang đi đúng hướng."}, {"en": "I like the way you organized your work.", "example": "I like the way you organized your work into clear steps.", "group": "Feedback & Praise", "vn": "Thầy/Cô thích cách em trình bày bài làm."}, {"en": "That's an interesting approach.", "example": "That's an interesting approach — you used a graph instead of algebra.", "group": "Feedback & Praise", "vn": "Đó là một cách làm thú vị."}, {"en": "Excellent teamwork.", "example": "Excellent teamwork — your group solved all five problems together.", "group": "Feedback & Praise", "vn": "Các em phối hợp nhóm rất tốt."}, {"en": "Let's review the key points before we finish.", "example": "Let's review the key points before we finish: what is a quadratic equation?", "group": "Closing & Homework", "vn": "Hãy ôn lại những ý chính trước khi kết thúc."}, {"en": "For homework, solve questions 1 to 5.", "example": "For homework, solve questions 1 to 5 on page 42.", "group": "Closing & Homework", "vn": "Bài tập về nhà là làm câu 1 đến câu 5."}, {"en": "Be ready to explain your answers next lesson.", "example": "Be ready to explain your answers next lesson, not just the final number.", "group": "Closing & Homework", "vn": "Hãy chuẩn bị giải thích đáp án vào tiết sau."}, {"en": "We'll build on this in our next class.", "example": "We'll build on this in our next class, when we draw the graph.", "group": "Closing & Homework", "vn": "Chúng ta sẽ phát triển nội dung này ở tiết học sau."}, {"en": "Please keep your voices down.", "example": "Please keep your voices down while your classmates are working.", "group": "Classroom management", "vn": "Hãy nói nhỏ hơn một chút."}, {"en": "Eyes on the board, please.", "example": "Eyes on the board, please — this step is important.", "group": "Classroom management", "vn": "Hãy nhìn lên bảng."}, {"en": "You have three minutes left.", "example": "You have three minutes left to finish the exercise.", "group": "Classroom management", "vn": "Các em còn ba phút."}, {"en": "Let's hear from someone who hasn't answered yet.", "example": "Let's hear from someone who hasn't answered yet — what is the value of x?", "group": "Classroom management", "vn": "Hãy nghe ý kiến của một bạn chưa phát biểu."}, {"en": "Please stay with your group until the activity is finished.", "example": "Please stay with your group until the activity is finished.", "group": "Classroom management", "vn": "Hãy ở cùng nhóm cho đến khi hoạt động kết thúc."}];
+var TEST={"title": "TKT: CLIL Mock Test 1", "questions": [{"id": "1.1", "part": 1, "type": "mcq", "stem": "What is the main dual-focused aim of a CLIL maths lesson?", "options": [{"key": "A", "text": "To translate all maths terms into the learners' first language accurately."}, {"key": "B", "text": "To develop learners' maths knowledge and target language skills together."}, {"key": "C", "text": "To teach grammar rules first and practise maths calculations at home."}, {"key": "D", "text": "To prepare learners to pass a general English speaking exam quickly."}], "answer": "B", "explanation": "CLIL có mục tiêu kép (dual-focused) là vừa phát triển kiến thức môn học (Toán) vừa phát triển năng lực ngôn ngữ đích song song. Các đáp án A, C, D sai vì CLIL không tập trung vào dịch thuật, tách rời ngữ pháp khỏi nội dung hay luyện thi tiếng Anh giao tiếp thuần túy."}, {"id": "1.2", "part": 1, "type": "mcq", "stem": "A maths teacher asks learners to compare how ancient Mayan, Roman, and Hindu-Arabic societies wrote numbers. Which of Coyle's 4 Cs is the main focus of this activity?", "options": [{"key": "A", "text": "Content"}, {"key": "B", "text": "Cognition"}, {"key": "C", "text": "Culture"}, {"key": "D", "text": "Communication"}], "answer": "C", "explanation": "Việc so sánh hệ đếm của các nền văn minh khác nhau phát triển yếu tố Culture (Văn hóa/Công dân toàn cầu) trong mô hình 4 Cs của Coyle. Content là kiến thức toán cốt lõi, Cognition là tư duy và Communication là tương tác ngôn ngữ nên không phải trọng tâm chính ở đây."}, {"id": "1.3", "part": 1, "type": "mcq", "stem": "During a geometry lesson, learners work in pairs to explain why a triangle cannot have two obtuse angles. Which of Coyle's 4 Cs is primarily developed by their pair interaction?", "options": [{"key": "A", "text": "Communication"}, {"key": "B", "text": "Culture"}, {"key": "C", "text": "Content"}, {"key": "D", "text": "Cognition"}], "answer": "A", "explanation": "Khi học sinh làm việc theo cặp để trao đổi và diễn đạt lời giải thích bằng ngôn ngữ đích, yếu tố Communication (Giao tiếp) được phát triển trực tiếp. Content là nội dung toán, còn Cognition (tư duy) và Culture (văn hóa) không phải trọng tâm chính của hoạt động này."}, {"id": "1.4", "part": 1, "type": "mcq", "stem": "Which of the following learner utterances in a maths class is the best example of BICS (Basic Interpersonal Communicative Skills)?", "options": [{"key": "A", "text": "\"Could I borrow your ruler for a minute? I left mine at home.\""}, {"key": "B", "text": "\"We need to factorise the quadratic expression before solving it.\""}, {"key": "C", "text": "\"The area of the triangle equals half the base times the height.\""}, {"key": "D", "text": "\"The gradient of this line is negative because it slopes downwards.\""}], "answer": "A", "explanation": "BICS là ngôn ngữ giao tiếp hằng ngày, gắn với ngữ cảnh quen thuộc như việc mượn thước kẻ. Các câu còn lại đều sử dụng thuật ngữ học thuật và diễn đạt khái niệm toán học nên thuộc CALP."}, {"id": "1.5", "part": 1, "type": "mcq", "stem": "Which maths classroom task requires the highest level of CALP (Cognitive Academic Language Proficiency)?", "options": [{"key": "A", "text": "Greeting the teacher and asking to sit near the whiteboard."}, {"key": "B", "text": "Writing a formal proof to show that two triangles are congruent."}, {"key": "C", "text": "Telling a partner which colour pencil to use for a bar chart."}, {"key": "D", "text": "Asking the teacher to repeat the page number for homework."}], "answer": "B", "explanation": "CALP là năng lực ngôn ngữ học thuật trừu tượng, ít ngữ cảnh hỗ trợ, điển hình là viết một bài chứng minh hình học trang trọng. Các lựa chọn A, C, D chỉ là giao tiếp lớp học thường ngày thuộc BICS."}, {"id": "1.6", "part": 1, "type": "mcq", "stem": "A teacher asks learners to list the names of four types of triangles from memory. Which level of Bloom's taxonomy is this task targeting?", "options": [{"key": "A", "text": "Remembering"}, {"key": "B", "text": "Applying"}, {"key": "C", "text": "Evaluating"}, {"key": "D", "text": "Creating"}], "answer": "A", "explanation": "Việc gọi tên lại kiến thức đã học từ trí nhớ thuộc mức thấp nhất là Remembering (Ghi nhớ). Applying là vận dụng, Evaluating là đánh giá và Creating là sáng tạo sản phẩm mới nên đều cao hơn yêu cầu này."}, {"id": "1.7", "part": 1, "type": "mcq", "stem": "Learners examine three linear graphs and identify which one has a different gradient and y-intercept from the others. Which thinking skill is being used?", "options": [{"key": "A", "text": "Remembering"}, {"key": "B", "text": "Creating"}, {"key": "C", "text": "Analysing"}, {"key": "D", "text": "Understanding"}], "answer": "C", "explanation": "Khi học sinh tách các thành phần của đồ thị (hệ số góc, tung độ gốc) để so sánh và tìm điểm khác biệt, các em đang thực hiện kỹ năng Analysing (Phân tích). Các mức A, B, D không phản ánh quá trình bóc tách và đối chiếu dữ kiện này."}, {"id": "1.8", "part": 1, "type": "mcq", "stem": "After solving a quadratic equation in two different ways, learners decide which method is more efficient and explain why. Which Bloom's thinking skill is this?", "options": [{"key": "A", "text": "Understanding"}, {"key": "B", "text": "Remembering"}, {"key": "C", "text": "Applying"}, {"key": "D", "text": "Evaluating"}], "answer": "D", "explanation": "Đưa ra nhận định, phán xét phương pháp nào hiệu quả hơn kèm lý do thuộc mức Evaluating (Đánh giá). Understanding, Remembering và Applying chỉ dừng ở mức hiểu, nhớ hoặc áp dụng công thức mà chưa có sự thẩm định."}, {"id": "1.9", "part": 1, "type": "mcq", "stem": "A teacher asks learners to design an original real-world word problem that can be solved using a linear equation. Which thinking skill does this develop?", "options": [{"key": "A", "text": "Analysing"}, {"key": "B", "text": "Creating"}, {"key": "C", "text": "Understanding"}, {"key": "D", "text": "Remembering"}], "answer": "B", "explanation": "Việc tự thiết kế một bài toán thực tế mới hoàn toàn thuộc mức cao nhất trong thang Bloom là Creating (Sáng tạo). Các đáp án A, C, D đều là các mức tư duy thấp hơn, không tạo ra sản phẩm mới."}, {"id": "1.10", "part": 1, "type": "mcq", "stem": "Learners quickly look through a four-page maths chapter to find the exact definition of the word \"hypotenuse\". Which learning skill are they using?", "options": [{"key": "A", "text": "Skimming"}, {"key": "B", "text": "Summarising"}, {"key": "C", "text": "Note-taking"}, {"key": "D", "text": "Scanning"}], "answer": "D", "explanation": "Scanning là kỹ năng đọc lướt nhanh để tìm một thông tin cụ thể (định nghĩa từ \"hypotenuse\"). Skimming là đọc lấy ý chính toàn bài, còn Summarising và Note-taking liên quan đến tóm tắt và ghi chép."}, {"id": "1.11", "part": 1, "type": "mcq", "stem": "Learners measure the interior angles of ten different triangles with a protractor to discover a general rule on their own. Which learning skill is this?", "options": [{"key": "A", "text": "Memorising"}, {"key": "B", "text": "Skimming"}, {"key": "C", "text": "Proofreading"}, {"key": "D", "text": "Investigating"}], "answer": "D", "explanation": "Học sinh tự đo đạc, thu thập dữ liệu từ nhiều tam giác để tự khám phá quy luật tổng quát là kỹ năng Investigating (Khám phá/Nghiên cứu). Các lựa chọn A, B, C liên quan đến học thuộc, đọc lướt và soát lỗi nên không đúng."}, {"id": "1.12", "part": 1, "type": "mcq", "stem": "A maths textbook states: \"Both sides of the equation are divided by two.\" Why is the passive voice used in this sentence?", "options": [{"key": "A", "text": "To show that the action happened in the distant past."}, {"key": "B", "text": "To express a personal opinion about the best method."}, {"key": "C", "text": "To focus on the mathematical process rather than the person."}, {"key": "D", "text": "To give a polite request to a classmate during group work."}], "answer": "C", "explanation": "Trong ngôn ngữ khoa học và Toán học, câu bị động (passive voice) được dùng để nhấn mạnh quy trình/thao tác thay vì người thực hiện. Câu này ở thì hiện tại đơn và mang tính khách quan nên A, B, D đều sai."}, {"id": "1.13", "part": 1, "type": "mcq", "stem": "A teacher writes on the board: \"If two lines have the same gradient, they are parallel.\" Which grammatical feature is used to state this mathematical rule?", "options": [{"key": "A", "text": "Reported speech"}, {"key": "B", "text": "Zero conditional"}, {"key": "C", "text": "Past continuous"}, {"key": "D", "text": "Modal of obligation"}], "answer": "B", "explanation": "Câu điều kiện loại 0 (Zero conditional: If + hiện tại đơn, hiện tại đơn) được dùng để diễn đạt các chân lý hoặc quy tắc toán học luôn đúng. Các đáp án A, C, D không phải cấu trúc ngữ pháp xuất hiện trong câu ví dụ."}, {"id": "1.14", "part": 1, "type": "mcq", "stem": "Which set of words consists entirely of subject-specific maths vocabulary?", "options": [{"key": "A", "text": "hypotenuse, isosceles, coefficient"}, {"key": "B", "text": "table, power, mean"}, {"key": "C", "text": "increase, compare, total"}, {"key": "D", "text": "draw, measure, check"}], "answer": "A", "explanation": "\"Hypotenuse\" (cạnh huyền), \"isosceles\" (cân), và \"coefficient\" (hệ số) là các thuật ngữ chuyên ngành Toán học (subject-specific vocabulary). Các nhóm B, C, D chứa từ đa nghĩa thông dụng hoặc động từ học thuật chung."}, {"id": "1.15", "part": 1, "type": "mcq", "stem": "A learner writes: \"All three sides are equal; therefore, the triangle is equilateral.\" What is the function of the linker \"therefore\"?", "options": [{"key": "A", "text": "To show contrast between two different shapes."}, {"key": "B", "text": "To add an unrelated example to the paragraph."}, {"key": "C", "text": "To indicate the exact time an action took place."}, {"key": "D", "text": "To express a logical result or consequence."}], "answer": "D", "explanation": "Từ nối \"therefore\" (do đó/vì vậy) dùng để chỉ kết quả hoặc hệ quả logic từ mệnh đề trước. Nó không dùng để chỉ sự tương phản (A), thêm ví dụ (B) hay mốc thời gian (C)."}, {"id": "1.16", "part": 1, "type": "mcq", "stem": "A teacher highlights phrases such as \"solve an equation\", \"plot a graph\", and \"bisect an angle\" on the board. What language feature is the teacher focusing on?", "options": [{"key": "A", "text": "Synonyms"}, {"key": "B", "text": "Pronouns"}, {"key": "C", "text": "Collocations"}, {"key": "D", "text": "Antonyms"}], "answer": "C", "explanation": "Các cụm động từ – danh từ thường đi cặp cố định với nhau trong Toán học như \"solve an equation\" hay \"plot a graph\" là Collocations (cụm từ cố định). Chúng không phải từ đồng nghĩa (A), đại từ (B) hay từ trái nghĩa (D)."}, {"id": "1.17", "part": 1, "type": "mcq", "stem": "Before a lesson on linear graphs, a teacher lists key terms such as \"axis\", \"gradient\", and \"y-intercept\". In Coyle's Language Triptych, what is this called?", "options": [{"key": "A", "text": "Language of learning"}, {"key": "B", "text": "Language for learning"}, {"key": "C", "text": "Language through learning"}, {"key": "D", "text": "Language beyond learning"}], "answer": "A", "explanation": "Language of learning là ngôn ngữ cốt lõi (thuật ngữ, cấu trúc chuyên môn) cần thiết để tiếp cận kiến thức chủ đề. Language for learning là ngôn ngữ để thực hiện hoạt động học tập, Language through learning là ngôn ngữ nảy sinh trong quá trình học, còn D không có trong mô hình."}, {"id": "1.18", "part": 1, "type": "mcq", "stem": "A teacher gives learners sentence frames like \"I see your point, but what if we try...\" for a group problem-solving task. Which part of the Language Triptych is this?", "options": [{"key": "A", "text": "Language of learning"}, {"key": "B", "text": "Language through learning"}, {"key": "C", "text": "Language for learning"}, {"key": "D", "text": "Language about learning"}], "answer": "C", "explanation": "Language for learning là ngôn ngữ chức năng giúp học sinh tương tác và vận hành hiệu quả trong lớp học (như thảo luận nhóm, phản biện lịch sự). Các lựa chọn A và B chỉ thuật ngữ chủ đề và ngôn ngữ phát sinh ngẫu nhiên, còn D không phải thuật ngữ chuẩn."}, {"id": "1.19", "part": 1, "type": "mcq", "stem": "While discussing probability, a learner unexpectedly asks how to say \"unlikely to happen twice in a row\" in English, and the teacher helps them express it. What is this an example of?", "options": [{"key": "A", "text": "Language of learning"}, {"key": "B", "text": "Language for learning"}, {"key": "C", "text": "Language before learning"}, {"key": "D", "text": "Language through learning"}], "answer": "D", "explanation": "Language through learning là ngôn ngữ mới, không nằm trong kế hoạch ban đầu nhưng nảy sinh tự nhiên khi học sinh tư duy sâu hơn về nội dung. A và B đều là ngôn ngữ được giáo viên dự trù trước, còn C không tồn tại trong mô hình."}, {"id": "1.20", "part": 1, "type": "mcq", "stem": "A learner says: \"If we doubled the height of this triangle, the area would double too.\" Which communication skill is the learner demonstrating?", "options": [{"key": "A", "text": "Instructing"}, {"key": "B", "text": "Hypothesising"}, {"key": "C", "text": "Recounting"}, {"key": "D", "text": "Stating a fact"}], "answer": "B", "explanation": "Việc dùng câu điều kiện loại 2 để đặt giả thuyết về một thay đổi và kết quả tương ứng là kỹ năng Hypothesising (Đặt giả thuyết). Instructing là hướng dẫn, Recounting là kể lại sự việc đã qua và Stating a fact là nêu sự thật hiển nhiên."}, {"id": "1.21", "part": 1, "type": "matching", "stem": "Match the learner statements from a maths lesson (21–25) with the communication skills listed A–F. There is ONE extra option which you do not need to use.", "items": [{"left": "21", "text": "First, plot the points on the grid, then join them with a straight line.", "answer": "E"}, {"left": "22", "text": "Looking at the line graph, temperature rose steadily between March and June.", "answer": "B"}, {"left": "23", "text": "Do you mean we should expand the brackets before we collect like terms?", "answer": "A"}, {"left": "24", "text": "This triangle must be right-angled because 3 squared plus 4 squared equals 5 squared.", "answer": "C"}, {"left": "25", "text": "Whereas a square has four equal sides, a rectangle only has equal opposite sides.", "answer": "F"}], "options": [{"key": "A", "text": "Clarifying"}, {"key": "B", "text": "Interpreting data"}, {"key": "C", "text": "Justifying"}, {"key": "D", "text": "Predicting"}, {"key": "E", "text": "Instructing"}, {"key": "F", "text": "Comparing"}], "explanation": "21 nối E (Instructing): dùng từ chỉ trình tự 'First... then' và câu mệnh lệnh để hướng dẫn các bước. 22 nối B (Interpreting data): đọc và diễn giải xu hướng từ biểu đồ đường. 23 nối A (Clarifying): hỏi lại 'Do you mean...' để xác nhận mình hiểu đúng. 24 nối C (Justifying): đưa ra lập luận kèm chứng cứ toán học ('because 3² + 4² = 5²') để bảo vệ kết luận. 25 nối F (Comparing): dùng 'Whereas' để đối chiếu hình vuông và hình chữ nhật. D (Predicting – Dự đoán) là lựa chọn thừa, không có câu nào nói về dự đoán điều sẽ xảy ra."}, {"id": "2.1", "part": 2, "type": "mcq", "stem": "Which of the following is written as a clear \"Can Do\" learning outcome rather than a teaching objective?", "options": [{"key": "A", "text": "To introduce the formula for the gradient of a straight line."}, {"key": "B", "text": "To explain the difference between linear and quadratic graphs."}, {"key": "C", "text": "Learners can calculate the gradient of a line from two coordinates."}, {"key": "D", "text": "To demonstrate how to use a protractor accurately on the board."}], "answer": "C", "explanation": "Learning outcome (kết quả đầu ra / Can Do statement) mô tả điều học sinh có thể tự làm được sau tiết học (\"Learners can...\"). Các đáp án A, B, D đều bắt đầu bằng \"To...\" mô tả hành động của giáo viên nên là teaching objectives."}, {"id": "2.2", "part": 2, "type": "mcq", "stem": "At the start of a lesson on triangle congruence, a teacher asks learners to brainstorm everything they already know about angles and sides. What is the main purpose of this stage?", "options": [{"key": "A", "text": "Activating prior knowledge"}, {"key": "B", "text": "Assessing final outcomes"}, {"key": "C", "text": "Consolidating new vocabulary"}, {"key": "D", "text": "Differentiating homework tasks"}], "answer": "A", "explanation": "Hoạt động động não kiến thức cũ về góc và cạnh ngay đầu tiết nhằm kích hoạt kiến thức nền (Activating prior knowledge) để kết nối với bài mới. Các đáp án B, C, D thường diễn ra ở giữa hoặc cuối tiết học."}, {"id": "2.3", "part": 2, "type": "mcq", "stem": "During an algebra lesson, the teacher gives less confident learners a step-by-step equation frame, while stronger learners solve multi-step word problems independently. What planning strategy is this?", "options": [{"key": "A", "text": "Activating prior knowledge"}, {"key": "B", "text": "Peer assessment"}, {"key": "C", "text": "Cross-curricular linking"}, {"key": "D", "text": "Differentiation"}], "answer": "D", "explanation": "Việc điều chỉnh mức độ hỗ trợ và độ khó bài tập phù hợp với từng nhóm năng lực khác nhau trong lớp là Differentiation (Dạy học phân hóa). A là kích hoạt kiến thức nền, B là đánh giá đồng đẳng và C là liên môn."}, {"id": "2.4", "part": 2, "type": "mcq", "stem": "A teacher provides a word bank and sentence starters on the worksheet so learners can describe the trend of a line graph in English. What is this strategy called?", "options": [{"key": "A", "text": "Summative testing"}, {"key": "B", "text": "Scaffolding"}, {"key": "C", "text": "Error correction"}, {"key": "D", "text": "Curriculum mapping"}], "answer": "B", "explanation": "Cung cấp ngân hàng từ vựng và mẫu câu gợi ý để hỗ trợ học sinh hoàn thành nhiệm vụ ngôn ngữ học thuật là Scaffolding (Bắc giàn giáo/Hỗ trợ tạm thời). Các đáp án A, C, D không phải là chiến lược hỗ trợ trong lúc thực hiện nhiệm vụ."}, {"id": "2.5", "part": 2, "type": "mcq", "stem": "In a maths lesson on linear graphs, learners plot real monthly rainfall data they collected in their Geography class. What planning principle does this illustrate?", "options": [{"key": "A", "text": "Making links to other subjects"}, {"key": "B", "text": "Teaching grammar in isolation"}, {"key": "C", "text": "Removing cognitive challenge"}, {"key": "D", "text": "Focusing only on BICS"}], "answer": "A", "explanation": "Sử dụng dữ liệu lượng mưa từ môn Địa lý để vẽ đồ thị trong môn Toán thể hiện nguyên tắc liên kết liên môn (Making links to other subjects). Các đáp án B, C, D đều đi ngược lại tinh thần của CLIL."}, {"id": "2.6", "part": 2, "type": "mcq", "stem": "Before teaching learners how to construct a triangle with a compass, the teacher notes down imperatives and prepositions of place to pre-teach. What is the teacher planning for?", "options": [{"key": "A", "text": "Classroom management rules"}, {"key": "B", "text": "Cultural awareness topics"}, {"key": "C", "text": "Language needed to teach content"}, {"key": "D", "text": "Summative exam grading"}], "answer": "C", "explanation": "Việc xác định trước câu mệnh lệnh và giới từ chỉ vị trí cần thiết cho bài dựng hình chính là xác định ngôn ngữ cần để dạy nội dung (Language needed to teach content). Các đáp án A, B, D không liên quan đến khâu phân tích ngôn ngữ bài học."}, {"id": "2.7", "part": 2, "type": "mcq", "stem": "A maths worksheet contains numbered steps telling learners how to find the midpoint of a line segment. Which text type is this?", "options": [{"key": "A", "text": "Recount"}, {"key": "B", "text": "Narrative"}, {"key": "C", "text": "Persuasion"}, {"key": "D", "text": "Procedure"}], "answer": "D", "explanation": "Văn bản gồm các bước đánh số nhằm hướng dẫn cách thực hiện một quy trình thuộc thể loại Procedure (Quy trình/Hướng dẫn). Recount là tường thuật lại, Persuasion là thuyết phục và Narrative là truyện kể."}, {"id": "2.8", "part": 2, "type": "mcq", "stem": "A textbook passage explains why the interior angles of any triangle always add up to 180 degrees. Which text type is this?", "options": [{"key": "A", "text": "Email"}, {"key": "B", "text": "Explanation"}, {"key": "C", "text": "Procedure"}, {"key": "D", "text": "Report"}], "answer": "B", "explanation": "Văn bản giải thích nguyên nhân và cơ chế (\"tại sao tổng ba góc luôn bằng 180 độ\") thuộc thể loại Explanation (Giải thích). Report chỉ mô tả phân loại sự vật, Procedure là hướng dẫn các bước, còn Email là thư điện tử."}, {"id": "2.9", "part": 2, "type": "mcq", "stem": "Learners create a poster giving reasons why a bar chart is better than a long paragraph of numbers for presenting class survey results. Which text type are they producing?", "options": [{"key": "A", "text": "Persuasion"}, {"key": "B", "text": "Recount"}, {"key": "C", "text": "Narrative"}, {"key": "D", "text": "Procedure"}], "answer": "A", "explanation": "Việc đưa ra lập luận nhằm thuyết phục người đọc chọn biểu đồ cột thay vì đoạn văn dài thuộc thể loại Persuasion (Thuyết phục). Các lựa chọn B, C, D không mang mục đích thuyết phục quan điểm."}, {"id": "2.10", "part": 2, "type": "mcq", "stem": "After a group geometry project, learners write a short paragraph describing what they did first, next, and finally during the investigation. Which text type is this?", "options": [{"key": "A", "text": "Recount"}, {"key": "B", "text": "Explanation"}, {"key": "C", "text": "Persuasion"}, {"key": "D", "text": "Discussion"}], "answer": "A", "explanation": "Kể lại các sự việc đã diễn ra theo trình tự thời gian (\"đầu tiên, tiếp theo, cuối cùng\") thuộc thể loại Recount (Tường thuật). Persuasion là thuyết phục, Explanation là giải thích nguyên nhân và Discussion trình bày hai mặt của một vấn đề."}, {"id": "2.11", "part": 2, "type": "mcq", "stem": "A maths teacher wants learners to show how the temperature of water changes as it is heated over 10 minutes. Which type of graph is most suitable?", "options": [{"key": "A", "text": "Pie chart"}, {"key": "B", "text": "Venn diagram"}, {"key": "C", "text": "Line graph"}, {"key": "D", "text": "Word search"}], "answer": "C", "explanation": "Line graph (Biểu đồ đường) phù hợp nhất để biểu diễn sự thay đổi liên tục của một đại lượng theo thời gian. Pie chart dùng cho tỷ lệ phần trăm, Venn diagram dùng để so sánh giao nhau và Word search là trò chơi tìm từ."}, {"id": "2.12", "part": 2, "type": "mcq", "stem": "Learners sort polygons into a 2x2 grid using two yes/no criteria at the same time: \"Has right angles / Does not have right angles\" and \"Has equal sides / Does not have equal sides\". Which visual organiser is this?", "options": [{"key": "A", "text": "Timeline"}, {"key": "B", "text": "Carroll diagram"}, {"key": "C", "text": "Cycle diagram"}, {"key": "D", "text": "Storyboard"}], "answer": "B", "explanation": "Carroll diagram (Sơ đồ Carroll) là bảng phân loại đối tượng theo đồng thời hai tiêu chí có/không (yes/no). Timeline theo mốc thời gian, Storyboard theo khung truyện và Cycle diagram thể hiện chu trình khép kín."}, {"id": "2.13", "part": 2, "type": "mcq", "stem": "Which visual organiser is most effective for showing the step-by-step decision process used to solve a linear equation?", "options": [{"key": "A", "text": "Mind map"}, {"key": "B", "text": "Pie chart"}, {"key": "C", "text": "T-chart"}, {"key": "D", "text": "Flowchart"}], "answer": "D", "explanation": "Flowchart (Lưu đồ) thể hiện rõ chuỗi các bước và điểm rẽ nhánh quyết định khi giải phương trình. Pie chart chỉ tỷ lệ, T-chart so sánh hai mặt và Mind map dùng để động não ý tưởng theo nhánh tự do."}, {"id": "2.14", "part": 2, "type": "mcq", "stem": "Learners use two overlapping circles to show the properties of rectangles, the properties of rhombuses, and the shared properties of squares in the middle. Which visual organiser is this?", "options": [{"key": "A", "text": "Grid"}, {"key": "B", "text": "Identification key"}, {"key": "C", "text": "Venn diagram"}, {"key": "D", "text": "Quadrant"}], "answer": "C", "explanation": "Venn diagram (Biểu đồ Ven) gồm các vòng tròn giao nhau dùng để thể hiện điểm giống nhau (phần giao) và khác nhau giữa các tập hợp/khái niệm. Các sơ đồ A, B, D không có cấu trúc vòng tròn giao nhau này."}, {"id": "2.15", "part": 2, "type": "mcq", "stem": "A teacher uses interactive graphing software on the whiteboard so learners can drag a slider and immediately see how changing a number moves a parabola. What is the main purpose of ICT here?", "options": [{"key": "A", "text": "To test learners' spelling of geometry vocabulary."}, {"key": "B", "text": "To help learners visualise abstract mathematical concepts."}, {"key": "C", "text": "To replace all spoken communication in the classroom."}, {"key": "D", "text": "To practise writing formal emails to other schools."}], "answer": "B", "explanation": "Phần mềm vẽ đồ thị động giúp học sinh trực quan hóa tức thì mối liên hệ trừu tượng giữa tham số và hình dạng parabol. ICT ở đây không dùng để kiểm tra chính tả (A), thay thế giao tiếp (C) hay viết email (D)."}, {"id": "2.16", "part": 2, "type": "mcq", "stem": "A teacher adapts an authentic maths word problem for B1 learners by shortening long sentences and removing irrelevant background details, while keeping all key maths terms. Which adaptation strategy is this?", "options": [{"key": "A", "text": "Personalising the topic"}, {"key": "B", "text": "Adding hyperlinks"}, {"key": "C", "text": "Changing the task to a freeze frame"}, {"key": "D", "text": "Simplifying language and removing detail"}], "answer": "D", "explanation": "Rút gọn câu dài và lược bỏ chi tiết thừa nhưng vẫn giữ nguyên thuật ngữ chuyên môn là kỹ thuật Simplifying language and removing detail (Đơn giản hóa ngôn ngữ và lược bớt chi tiết). Các lựa chọn A, B, C không mô tả thao tác chỉnh sửa văn bản này."}, {"id": "2.17", "part": 2, "type": "mcq", "stem": "A teacher puts key terms such as \"intercept\", \"parallel\", and \"perpendicular\" in bold on a worksheet and adds a short glossary at the bottom. Why does the teacher do this?", "options": [{"key": "A", "text": "To draw attention to key vocabulary and support comprehension."}, {"key": "B", "text": "To make the maths calculations harder for fast finishers."}, {"key": "C", "text": "To turn a reading worksheet into a listening dictation."}, {"key": "D", "text": "To encourage learners to memorise every word in the text."}], "answer": "A", "explanation": "In đậm từ khóa (highlighting key words) và thêm bảng chú giải thuật ngữ (glossary) giúp học sinh chú ý vào từ vựng trọng tâm và dễ dàng hiểu bài đọc hơn. B, C, D không phải mục đích của chiến lược điều chỉnh tài liệu này."}, {"id": "2.18", "part": 2, "type": "mcq", "stem": "Learners read a short paragraph describing a cyclist's journey and then plot the information onto a distance-time graph. Which activity type is this?", "options": [{"key": "A", "text": "Word search"}, {"key": "B", "text": "Freeze frame"}, {"key": "C", "text": "Information transfer"}, {"key": "D", "text": "Pyramid discussion"}], "answer": "C", "explanation": "Information transfer (Chuyển đổi thông tin) là hoạt động chuyển dữ liệu từ một dạng thức này (đoạn văn) sang dạng thức khác (đồ thị). Các hoạt động A, B, D không liên quan đến việc chuyển đổi định dạng dữ liệu."}, {"id": "2.19", "part": 2, "type": "mcq", "stem": "Learners first choose the most accurate graph individually, then compare and agree in pairs, then in groups of four, and finally as a whole class. Which activity type is this?", "options": [{"key": "A", "text": "Hot seat"}, {"key": "B", "text": "Pyramid discussion"}, {"key": "C", "text": "Dictation"}, {"key": "D", "text": "Multiple choice"}], "answer": "B", "explanation": "Pyramid discussion (Thảo luận kim tự tháp) mở rộng quy mô nhóm dần từ cá nhân -> cặp -> nhóm 4 -> cả lớp để xây dựng sự đồng thuận. Hot seat là phỏng vấn đóng vai, Dictation là chính tả và Multiple choice là trắc nghiệm."}, {"id": "2.20", "part": 2, "type": "mcq", "stem": "A teacher asks learners to read instructions for drawing a triangle and underline all the imperative verbs and time sequencers. Which activity type is this?", "options": [{"key": "A", "text": "Predicting"}, {"key": "B", "text": "Poster presentation"}, {"key": "C", "text": "True/False"}, {"key": "D", "text": "Feature identification"}], "answer": "D", "explanation": "Yêu cầu học sinh tìm và gạch chân các đặc điểm ngôn ngữ cụ thể trong văn bản (động từ mệnh lệnh, từ chỉ trình tự) là Feature identification (Nhận diện đặc trưng văn bản). A, B, C đều có mục đích và cách thực hiện khác hoàn toàn."}, {"id": "2.21", "part": 2, "type": "matching", "stem": "Match the maths classroom activities (46–50) with the activity types listed A–F. There is ONE extra option which you do not need to use.", "items": [{"left": "46", "text": "Learners listen carefully as the teacher reads out four definitions of angle types and write down the exact sentences they hear.", "answer": "E"}, {"left": "47", "text": "Learners write the words \"vertex\", \"base\", and \"height\" in the blank boxes pointing to different parts of a triangle diagram.", "answer": "A"}, {"left": "48", "text": "Learners sort twelve equations written on cards into two separate piles: linear equations and quadratic equations.", "answer": "F"}, {"left": "49", "text": "Learners arrange six mixed-up strips of paper into the correct sequence to show how to solve a simultaneous equation.", "answer": "B"}, {"left": "50", "text": "Learners read a two-page explanation of coordinate geometry and write three short sentences giving only the main points.", "answer": "D"}], "options": [{"key": "A", "text": "Labelling"}, {"key": "B", "text": "Ordering"}, {"key": "C", "text": "Gap-fill"}, {"key": "D", "text": "Summarising"}, {"key": "E", "text": "Dictation"}, {"key": "F", "text": "Classifying"}], "explanation": "46 nối E (Dictation): nghe giáo viên đọc và chép lại chính xác từng câu. 47 nối A (Labelling): điền tên các bộ phận vào sơ đồ hình học (khác Gap-fill là điền từ vào chỗ trống trong câu/đoạn văn). 48 nối F (Classifying): phân các phương trình thành hai nhóm theo đặc điểm chung. 49 nối B (Ordering): sắp xếp lại các mảnh giấy theo đúng trình tự các bước giải. 50 nối D (Summarising): rút gọn tài liệu dài thành ba câu ngắn chỉ nêu ý chính. C (Gap-fill – Điền khuyết) là lựa chọn thừa, không có hoạt động nào điền từ vào chỗ trống trong câu."}, {"answer": "B", "explanation": "Câu ngắn, nói rõ ràng và có ví dụ giúp học sinh hiểu hướng dẫn. Nói nhanh hoặc dùng câu dài với từ mới sẽ gây khó hiểu, còn chỉ đưa hướng dẫn ở cuối bài thì học sinh không biết phải làm gì trong suốt tiết học.", "id": "3.1", "options": [{"key": "A", "text": "Speak very fast to save time."}, {"key": "B", "text": "Use short sentences, speak clearly and show an example."}, {"key": "C", "text": "Use long sentences with new words."}, {"key": "D", "text": "Give the instructions only at the end of the lesson."}], "part": 3, "stem": "A teacher gives instructions for a maths task. What is the best way to help students understand?", "type": "mcq"}, {"answer": "D", "explanation": "Eliciting là gợi để học sinh tự nói ra câu trả lời, ở đây là “What do we call…?”. Các lựa chọn còn lại là giáo viên tự cho thông tin, ra lệnh chép bài hoặc hỏi chung chung, không gợi học sinh nói ra từ cần học.", "id": "3.2", "options": [{"key": "A", "text": "“This shape is a triangle.”"}, {"key": "B", "text": "“Please copy the word triangle.”"}, {"key": "C", "text": "“Is everybody ready to learn?”"}, {"key": "D", "text": "“What do we call a shape with three sides?”"}], "part": 3, "stem": "The teacher wants students to say the name of a shape. Which is an example of eliciting?", "type": "mcq"}, {"answer": "A", "explanation": "Làm việc theo cặp giúp mọi học sinh có cơ hội nói nhiều trong thời gian ngắn. Ở các lựa chọn còn lại, học sinh nói ít hoặc không nói gì.", "id": "3.3", "options": [{"key": "A", "text": "Pair work"}, {"key": "B", "text": "Teacher talking to the whole class"}, {"key": "C", "text": "Silent individual work"}, {"key": "D", "text": "Teacher’s presentation"}], "part": 3, "stem": "The teacher wants every student to speak a lot about a solution in a short time. Which interaction pattern is best?", "type": "mcq"}, {"answer": "C", "explanation": "Phân vai (người viết, người trình bày, người kiểm tra) giúp mọi thành viên đều phải tham gia. Để học sinh giỏi làm hết thì các bạn khác không học được gì; để nhóm làm gì cũng được thì thiếu cấu trúc; làm trong im lặng thì không có thảo luận.", "id": "3.4", "options": [{"key": "A", "text": "Let the strongest student do all the work."}, {"key": "B", "text": "Let each group do anything they like."}, {"key": "C", "text": "Give each student a role, for example writer, speaker or checker."}, {"key": "D", "text": "Ask the groups to work in silence."}], "part": 3, "stem": "In group work, the teacher wants all students to take part. What is a good idea?", "type": "mcq"}, {"answer": "B", "explanation": "Đồ thị là hình ảnh trực quan giúp học sinh hiểu nghĩa của từ và ý tưởng toán cùng lúc. Nó không dùng để tránh nói, không chỉ để trang trí bảng và cũng không thay thế mọi lời giải thích.", "id": "3.5", "options": [{"key": "A", "text": "To avoid speaking in the lesson."}, {"key": "B", "text": "To help students see the meaning of the words and the maths idea."}, {"key": "C", "text": "Only to make the board colourful."}, {"key": "D", "text": "To replace all explanations."}], "part": 3, "stem": "Why does a teacher show a graph when teaching the words increase and decrease?", "type": "mcq"}, {"answer": "A", "explanation": "Yêu cầu học sinh chỉ ra perimeter trên hình cho thấy các em thật sự hiểu khái niệm. Các câu hỏi “Do you understand?” thường chỉ nhận lại “Yes” mà chưa kiểm tra được gì.", "id": "3.6", "options": [{"key": "A", "text": "“Show me the perimeter of this rectangle with your finger.”"}, {"key": "B", "text": "“Do you understand it now?”"}, {"key": "C", "text": "“Is it clear to everyone?”"}, {"key": "D", "text": "“Does anyone have a problem?”"}], "part": 3, "stem": "The teacher wants to check that students understand perimeter. Which is the best way?", "type": "mcq"}, {"answer": "D", "explanation": "Trong hoạt động tập trung vào nội dung, nên ghi lại lỗi và xử lý sau để không ngắt mạch tư duy và không làm học sinh xấu hổ. Bắt lặp lại mười lần hay chê trước lớp đều làm học sinh sợ nói; hoàn toàn bỏ qua lỗi thì học sinh không tiến bộ.", "id": "3.7", "options": [{"key": "A", "text": "Stop the student and ask him to repeat it ten times."}, {"key": "B", "text": "Never notice language errors in a maths lesson."}, {"key": "C", "text": "Tell the student in front of the class that he is wrong."}, {"key": "D", "text": "Note the error and work on it with the whole class after the activity."}], "part": 3, "stem": "During a content activity, a student says, “The angle is more big.” What is the best way to deal with this error?", "type": "mcq"}, {"answer": "C", "explanation": "Đây là kỹ thuật recast: giáo viên nhắc lại câu đúng một cách tự nhiên mà không dừng bài hay chê học sinh. Các lựa chọn còn lại đều ngắt mạch bài học hoặc khiến học sinh mất tự tin.", "id": "3.8", "options": [{"key": "A", "text": "Telling the student the answer is wrong."}, {"key": "B", "text": "Asking the student to say it again."}, {"key": "C", "text": "Repeating the sentence correctly (a recast) without stopping the lesson."}, {"key": "D", "text": "Sending the student to a grammar book."}], "part": 3, "stem": "A student says, “The triangle have three angles.” The teacher says, “Yes, the triangle has three angles.” What is the teacher doing?", "type": "mcq"}, {"answer": "A", "explanation": "Khen ý toán đúng trước rồi mới hỗ trợ ngôn ngữ giúp học sinh tự tin và vẫn tiến bộ về tiếng Anh. Chỉ nói “Wrong”, bỏ qua câu trả lời hoặc chỉ sửa ngôn ngữ đều làm học sinh nản.", "id": "3.9", "options": [{"key": "A", "text": "Praise the correct maths idea, then help with the language."}, {"key": "B", "text": "Say only “Wrong.”"}, {"key": "C", "text": "Ignore the answer."}, {"key": "D", "text": "Give only language correction."}], "part": 3, "stem": "A student gives a correct maths answer but with weak English. What is the best feedback?", "type": "mcq"}, {"answer": "B", "explanation": "Thời gian chờ, diễn đạt lại câu hỏi hoặc cho học sinh trao đổi cặp trước giúp các em có thể trả lời. Tự trả lời, lặp lại to hơn hay bỏ qua câu hỏi đều không giúp học sinh nghĩ ra đáp án.", "id": "3.10", "options": [{"key": "A", "text": "Answer it yourself and move on."}, {"key": "B", "text": "Wait a few seconds, rephrase it, or let students talk in pairs first."}, {"key": "C", "text": "Repeat the same question louder many times."}, {"key": "D", "text": "Skip the question and move to the next topic."}], "part": 3, "stem": "The teacher asks a question and nobody answers. What is a good next step?", "type": "mcq"}, {"answer": "D", "explanation": "“Could you say that again, please?” là câu học sinh dùng để xin giúp đỡ. Các câu còn lại là lời của giáo viên (quản lý lớp hoặc khen), không phải câu học sinh hỏi.", "id": "3.11", "options": [{"key": "A", "text": "“Please be quiet now.”"}, {"key": "B", "text": "“Open your books to page ten.”"}, {"key": "C", "text": "“Well done, everyone.”"}, {"key": "D", "text": "“Could you say that again, please?”"}], "part": 3, "stem": "Which phrase can a student use to ask the teacher for help in English?", "type": "mcq"}, {"answer": "C", "explanation": "Sentence starter là khung hỗ trợ (scaffolding) giúp học sinh diễn đạt ý bằng tiếng Anh. Nó không làm bài khó hơn, không tiết kiệm thời gian cho giáo viên và cũng không ngăn học sinh suy nghĩ.", "id": "3.12", "options": [{"key": "A", "text": "To make the task more difficult."}, {"key": "B", "text": "To save the teacher’s time."}, {"key": "C", "text": "To support students to express their ideas in English."}, {"key": "D", "text": "To stop students thinking."}], "part": 3, "stem": "The teacher gives the sentence starter “The line goes up because …”. Why?", "type": "mcq"}, {"answer": "B", "explanation": "Câu hỏi mở (How can we show…?) cần câu trả lời dài và có suy nghĩ. Các câu còn lại chỉ cần trả lời Yes/No hoặc chọn một trong hai đáp án.", "id": "3.13", "options": [{"key": "A", "text": "“Is 12 an even number?”"}, {"key": "B", "text": "“How can we show that 12 is an even number?”"}, {"key": "C", "text": "“Is the answer 12 or 13?”"}, {"key": "D", "text": "“Is this answer correct?”"}], "part": 3, "stem": "Which is an open question?", "type": "mcq"}, {"answer": "A", "explanation": "Gắn nhãn từ khóa lên sơ đồ rồi cho học sinh chỉ và nói giúp các em nối từ vựng với hình ảnh. Bỏ hết chữ, chỉ dùng cho học sinh giỏi hay chỉ chiếu cuối bài đều không giúp học sinh yếu nối từ với hình.", "id": "3.14", "options": [{"key": "A", "text": "Label the diagram with key words and ask students to point and say them."}, {"key": "B", "text": "Remove all the words from the diagram."}, {"key": "C", "text": "Use the diagram only for strong students."}, {"key": "D", "text": "Show the diagram at the end of the lesson only."}], "part": 3, "stem": "The teacher uses a diagram. How can the diagram best help weaker students with language?", "type": "mcq"}, {"answer": "D", "explanation": "Hỏi cụ thể “bạn sẽ làm gì trước?” và “làm một mình hay theo cặp?” là kiểm tra hiểu thật sự (concept check). “OK?” hay “Any questions?” chỉ nhận lại câu trả lời chung chung, không kiểm tra được học sinh có hiểu hay không.", "id": "3.15", "options": [{"key": "A", "text": "“Do you understand the task?”"}, {"key": "B", "text": "“Is that OK for everyone?”"}, {"key": "C", "text": "“Does anyone have any questions?”"}, {"key": "D", "text": "“What will you do first? Are you working alone or in pairs?”"}], "part": 3, "stem": "Which is the best way to check that students understand the instructions for a task?", "type": "mcq"}, {"explanation": "66 nối D: từ mới cần làm rõ nghĩa bằng hình ảnh hoặc ví dụ rồi gợi học sinh nói nghĩa. 67 nối E: phân vai và quy tắc lần lượt nói giúp học sinh im lặng cũng được tham gia. 68 nối A: trong hoạt động luyện nói trôi chảy, ghi lại lỗi và xử lý sau để không ngắt lời. 69 nối C: học sinh làm xong sớm cần bài tập thử thách thêm, ví dụ tự viết một bài toán. 70 nối B: khi học sinh chưa rõ cách làm, làm mẫu ví dụ đầu tiên và hỏi câu kiểm tra hiểu. F thừa: chép từ mới mười lần chỉ là học vẹt, không giải quyết được tình huống nào trong 5 tình huống trên.", "id": "3.16", "items": [{"answer": "D", "left": "66", "text": "Students do not understand the new word ratio in the teacher’s explanation."}, {"answer": "E", "left": "67", "text": "In group work, one student always speaks and the others are silent."}, {"answer": "A", "left": "68", "text": "A student makes a language mistake during a fluency activity."}, {"answer": "C", "left": "69", "text": "Some students finish the task very quickly."}, {"answer": "B", "left": "70", "text": "Students are not sure what to do in the activity."}], "options": [{"key": "A", "text": "Make a note of the mistake and talk about it after the activity."}, {"key": "B", "text": "Show the first example and ask check questions."}, {"key": "C", "text": "Give an extra challenge, for example “Write your own problem.”"}, {"key": "D", "text": "Show a picture or example and elicit the meaning."}, {"key": "E", "text": "Give roles and a rule that students speak in turn."}, {"key": "F", "text": "Ask students to write the new words in their notebooks ten times."}], "part": 3, "stem": "Match each classroom situation (66–70) with the best way to deal with it (A–F). Use each letter only once.", "type": "matching"}, {"answer": "C", "explanation": "Đánh giá quá trình (formative) diễn ra trong lúc học, nhằm hỗ trợ việc học bằng nhận xét. Các lựa chọn còn lại đều là đánh giá tổng kết (summative) hoặc chứng chỉ cuối khóa.", "id": "4.1", "options": [{"key": "A", "text": "A final examination at the end of the school year."}, {"key": "B", "text": "A national test taken by all students."}, {"key": "C", "text": "The teacher watches groups working and gives comments to help them learn."}, {"key": "D", "text": "A certificate given at the end of the course."}], "part": 4, "stem": "Which is an example of formative assessment?", "type": "mcq"}, {"answer": "A", "explanation": "Bài kiểm tra cuối đơn vị có điểm số là đánh giá tổng kết (summative). Câu hỏi nhanh trong lúc làm bài, nhận xét bản nháp và nhận xét chéo đều là đánh giá quá trình (formative).", "id": "4.2", "options": [{"key": "A", "text": "An end-of-unit test that gives a grade."}, {"key": "B", "text": "A quick oral question during a task."}, {"key": "C", "text": "Teacher comments on a first draft."}, {"key": "D", "text": "Students’ comments on each other’s work in class."}], "part": 4, "stem": "Which is an example of summative assessment?", "type": "mcq"}, {"answer": "B", "explanation": "Khi chỉ đánh giá nội dung toán, cho điểm theo phương pháp và đáp án đúng, không trừ nặng vì lỗi ngữ pháp. Cho nhiều điểm vì chính tả, cho 0 vì lỗi ngữ pháp hay chấm theo độ dài đều là đánh giá ngôn ngữ hoặc hình thức, không phải nội dung.", "id": "4.3", "options": [{"key": "A", "text": "Give many marks for good spelling and grammar."}, {"key": "B", "text": "Give marks for the correct method and answer, even if there are some grammar mistakes."}, {"key": "C", "text": "Give zero marks if the grammar is wrong."}, {"key": "D", "text": "Give marks only for the length of the answer."}], "part": 4, "stem": "A teacher wants to assess only maths content. What should the teacher do?", "type": "mcq"}, {"answer": "D", "explanation": "Chia sẻ tiêu chí trước giúp học sinh biết kỳ vọng và hướng tới mục tiêu. Nó không giúp học sinh chép bài, không giảm việc chấm bài và cũng không làm bài dễ hơn.", "id": "4.4", "options": [{"key": "A", "text": "So students can copy each other."}, {"key": "B", "text": "So the teacher does not have to mark the work."}, {"key": "C", "text": "To make the task easier."}, {"key": "D", "text": "So students know what is expected and can aim for it."}], "part": 4, "stem": "Why should a teacher share assessment criteria with students before a task?", "type": "mcq"}, {"answer": "C", "explanation": "Tiêu chí tốt phải rõ ràng và quan sát được, như dùng đúng từ khóa angle, triangle. Các lựa chọn khác quá mơ hồ, không đo được.", "id": "4.5", "options": [{"key": "A", "text": "“Good student.”"}, {"key": "B", "text": "“Tries hard.”"}, {"key": "C", "text": "“Uses key words such as angle and triangle correctly.”"}, {"key": "D", "text": "“Looks nice.”"}], "part": 4, "stem": "Which is a clear criterion for assessing the language in a spoken explanation?", "type": "mcq"}, {"answer": "A", "explanation": "Gạch chân lỗi kèm mã lỗi và để học sinh tự sửa giúp các em chú ý và học từ lỗi của mình. Viết lại toàn bộ, chỉ cho điểm không nhận xét hay sửa mà không nói đều không giúp học sinh tự sửa lỗi.", "id": "4.6", "options": [{"key": "A", "text": "Underline the errors with a code and let students correct them."}, {"key": "B", "text": "Rewrite the whole text for them."}, {"key": "C", "text": "Give only a mark with no comments."}, {"key": "D", "text": "Correct everything without telling the students."}], "part": 4, "stem": "Students write a short explanation of a maths solution. What is a good way to give feedback on language errors?", "type": "mcq"}, {"answer": "D", "explanation": "Tự đánh giá là học sinh tự nhìn lại năng lực của mình, ví dụ bằng bảng tự kiểm “I can…”. Giáo viên chấm, bạn cùng lớp chấm hay phụ huynh ký bài đều không phải tự đánh giá.", "id": "4.7", "options": [{"key": "A", "text": "The teacher marks the tests."}, {"key": "B", "text": "A classmate checks his partner’s work."}, {"key": "C", "text": "Parents sign the homework."}, {"key": "D", "text": "Students tick a checklist: “I can explain fraction in English.”"}], "part": 4, "stem": "Which activity is self-assessment?", "type": "mcq"}, {"answer": "B", "explanation": "Đánh giá chéo giúp học sinh học từ bài của bạn và luyện áp dụng tiêu chí khi nhận xét. Nó không giúp giáo viên khỏi soạn bài, không phải lúc nào cũng chính xác hơn giáo viên chấm, và vẫn cần tiêu chí.", "id": "4.8", "options": [{"key": "A", "text": "The teacher does not need to plan."}, {"key": "B", "text": "Students learn by seeing other students’ work and giving feedback with the criteria."}, {"key": "C", "text": "It is always more correct than the teacher’s assessment."}, {"key": "D", "text": "It means criteria are not needed."}], "part": 4, "stem": "Why is peer assessment useful?", "type": "mcq"}, {"answer": "C", "explanation": "Phản hồi hữu ích phải cụ thể: nêu điểm đúng và chỉ ra cách cải thiện lần sau. “Good job”, “Try harder” hay “Not good” đều quá chung chung, học sinh không biết cần sửa gì.", "id": "4.9", "options": [{"key": "A", "text": "“Good job, well done.”"}, {"key": "B", "text": "“Try harder next time, please.”"}, {"key": "C", "text": "“Your graph is correct. Next time, use because to explain your answer.”"}, {"key": "D", "text": "“No, that is not good.”"}], "part": 4, "stem": "Which feedback is the most helpful for a content and language task?", "type": "mcq"}, {"answer": "C", "explanation": "Hoàn thành sơ đồ hoặc bảng cho phép đánh giá hiểu biết về nội dung mà không đòi hỏi nhiều tiếng Anh. Viết luận, thuyết trình không có hỗ trợ hoặc dịch văn bản dài đều đòi hỏi quá nhiều ngôn ngữ, nên không đo đúng nội dung toán.", "id": "4.10", "options": [{"key": "A", "text": "Write a long essay."}, {"key": "B", "text": "Give a talk with no notes."}, {"key": "C", "text": "Complete a diagram or table to show the solution."}, {"key": "D", "text": "Translate a long text."}], "part": 4, "stem": "A student has good maths knowledge but low English. Which task is best for assessing his understanding of the content?", "type": "mcq"}]};
+var $=function(id){return document.getElementById(id)};
+var $$=function(s){return document.querySelectorAll(s)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+/* ---------- Phát âm (Web Speech API, giọng Anh-Anh) ---------- */
+var GB_VOICE=null;
+function pickVoice(){if(!("speechSynthesis" in window))return;var vs=speechSynthesis.getVoices();GB_VOICE=vs.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf("en-gb")===0})||vs.find(function(v){return v.lang&&v.lang.toLowerCase().indexOf("en")===0})||null}
+if("speechSynthesis" in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speakText(en){return String(en).split(" / ")[0].replace(/\([^)]*\)/g,"").replace(/…/g,"").replace(/\s+/g," ").trim()}
+function speak(text){
+  if(!("speechSynthesis" in window)){alert("Trình duyệt này không hỗ trợ đọc phát âm. Hãy dùng Chrome hoặc Edge trên điện thoại/máy tính.");return}
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);
+  u.lang="en-GB";if(GB_VOICE)u.voice=GB_VOICE;u.rate=0.85;
+  speechSynthesis.speak(u);
+}
+/* ---------- Bộ nhớ trình duyệt (an toàn khi mở file trực tiếp trên iPhone) ---------- */
+function lsGet(k){try{return window.localStorage?localStorage.getItem(k):null}catch(e){return null}}
+function lsSet(k,v){try{if(window.localStorage)localStorage.setItem(k,v)}catch(e){}}
+function lsParse(k,fallback){try{var v=lsGet(k);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+/* ---------- Tabs ---------- */
+$$("nav button").forEach(function(b){b.addEventListener("click",function(){
+  $$("nav button").forEach(function(x){x.classList.remove("active")});
+  b.classList.add("active");
+  $$(".tab").forEach(function(t){t.classList.remove("active")});
+  $("tab-"+b.dataset.tab).classList.add("active");
+  window.scrollTo(0,0);
+})});
+/* ---------- Vocab ---------- */
+var GROUPS=[
+ {id:0,name:"Tất cả (100 từ)"},
+ {id:1,name:"1. Động từ hướng dẫn trong lớp (15)"},
+ {id:2,name:"2. Số và phép toán (12)"},
+ {id:3,name:"3. Đại số và phương trình (18)"},
+ {id:4,name:"4. Hàm số và đồ thị (13)"},
+ {id:5,name:"5. Hình học (18)"},
+ {id:6,name:"6. Thống kê, xác suất, giải tích (14)"},
+ {id:7,name:"7. Mẫu câu dùng trong giờ CLIL (10)"}
+];
+var _knownSaved=lsParse("clil_vocab_known",[]);
+var known=new Set(Array.isArray(_knownSaved)?_knownSaved:[]);
+function saveKnown(){lsSet("clil_vocab_known",JSON.stringify(Array.from(known)))}
+function vocabFiltered(){var g=+$("vocab-group").value;return g===0?VOCAB:VOCAB.filter(function(w){return w.g===g})}
+var flashList=[],flashIdx=0;
+function renderGroupOptions(){
+  $("vocab-group").innerHTML=GROUPS.map(function(g){return '<option value="'+g.id+'">'+esc(g.name)+'</option>'}).join("");
+}
+function renderProgress(){
+  var total=VOCAB.length,done=VOCAB.filter(function(w){return known.has(w.id)}).length;
+  $("vocab-progress").textContent="Đã thuộc: "+done+" / "+total+" từ";
+}
+function renderFlash(){
+  flashList=vocabFiltered();if(!flashList.length){$("flash-inner").innerHTML="";return}
+  if(flashIdx>=flashList.length)flashIdx=0;
+  var w=flashList[flashIdx];
+  $("flashcard").classList.remove("flipped");
+  $("flash-inner").innerHTML=
+   '<div class="flash-face"><div class="big">'+esc(w.en)+'</div><div class="ipa">'+esc(w.ipa)+'</div><button class="speak" id="flash-speak" style="margin-top:10px">🔊 Nghe phát âm</button><div class="hint">Bấm để xem nghĩa • '+(flashIdx+1)+' / '+flashList.length+'</div></div>'+
+   '<div class="flash-face back"><div class="vn">'+esc(w.vn)+'</div><div class="ex">'+esc(w.ex)+'</div><button class="speak" id="flash-speak-ex" style="margin-top:10px">🔊 Nghe câu mẫu</button><div class="hint">'+(known.has(w.id)?"✓ Đã thuộc":"Chưa thuộc")+'</div></div>';
+  var sp=$("flash-speak");if(sp)sp.addEventListener("click",function(e){e.stopPropagation();speak(speakText(w.en))});
+  var spe=$("flash-speak-ex");if(spe)spe.addEventListener("click",function(e){e.stopPropagation();speak(w.ex)});
+}
+function renderList(){
+  var el=$("vocab-list");
+  el.innerHTML=vocabFiltered().map(function(w){
+    return '<div class="vocab-item"><button class="'+(known.has(w.id)?"known":"notknown")+'" data-id="'+w.id+'" title="Bấm để đánh dấu đã thuộc">✓</button><div><span class="en">'+esc(w.en)+'</span> <span class="ipa">'+esc(w.ipa)+'</span> <button class="speak" data-say="'+w.id+'" title="Nghe phát âm">🔊</button> — '+esc(w.vn)+'<br><span class="ex">'+esc(w.ex)+'</span></div></div>';
+  }).join("");
+  el.querySelectorAll("button[data-id]").forEach(function(b){b.addEventListener("click",function(){
+    var id=+b.dataset.id;if(known.has(id))known.delete(id);else known.add(id);saveKnown();renderList();renderProgress();
+  })});
+  el.querySelectorAll("button[data-say]").forEach(function(b){b.addEventListener("click",function(){
+    var w=VOCAB.find(function(x){return x.id===+b.dataset.say});if(w)speak(speakText(w.en));
+  })});
+}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var vq=null;
+function renderVocabQuiz(){
+  var pool=shuffle(vocabFiltered().slice());
+  var qs=pool.slice(0,10).map(function(w){
+    var dir=Math.random()<0.5?"en2vn":"vn2en";
+    var others=shuffle(VOCAB.filter(function(x){return x.id!==w.id})).slice(0,3);
+    var opts=shuffle([w].concat(others));
+    return {w:w,dir:dir,opts:opts,answered:null};
+  });
+  vq={qs:qs,idx:0,score:0};
+  renderVqQ();
+}
+function renderVqQ(){
+  var el=$("vocab-quiz");if(!vq||vq.idx>=vq.qs.length){
+    el.innerHTML='<h3>Kết quả: '+vq.score+' / '+vq.qs.length+' đúng</h3><p>'+(vq.score>=8?"Rất tốt — cụm này đã chắc.":vq.score>=5?"Khá — ôn lại các từ sai rồi làm lại.":"Còn yếu — học lại flashcard của cụm này rồi làm lại.")+'</p><button class="btn" id="vq-again">Làm lại 10 câu khác</button>';
+    $("vq-again").addEventListener("click",renderVocabQuiz);return;
+  }
+  var q=vq.qs[vq.idx];
+  var ask=q.dir==="en2vn"?q.w.en:q.w.vn;
+  var label=q.dir==="en2vn"?"Nghĩa tiếng Việt của từ này là gì?":"Từ tiếng Anh nào có nghĩa này?";
+  el.innerHTML='<p class="muted">Câu '+(vq.idx+1)+' / '+vq.qs.length+' • Đúng: '+vq.score+'</p><h3>'+esc(ask)+'</h3>'+(q.dir==="en2vn"?'<p class="ipa">'+esc(q.w.ipa)+'</p>':'')+'<p>'+label+'</p>'+
+    q.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(q.dir==="en2vn"?o.vn:o.en)+'</button>'}).join("");
+  el.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){
+    if(q.answered!==null)return;
+    var picked=q.opts[+b.dataset.i];q.answered=picked.id;
+    var correct=picked.id===q.w.id;if(correct)vq.score++;
+    el.querySelectorAll(".opt").forEach(function(x){
+      var o=q.opts[+x.dataset.i];
+      if(o.id===q.w.id)x.classList.add("correct");
+      else if(x===b)x.classList.add("wrong");
+    });
+    var note=document.createElement("p");
+    note.innerHTML=correct?"✓ Đúng!":"✗ Sai. Đáp án đúng: <b>"+esc(q.dir==="en2vn"?q.w.vn:q.w.en)+"</b> <span class='ipa'>"+esc(q.w.ipa)+"</span> — <i>"+esc(q.w.ex)+"</i>";
+    el.appendChild(note);
+    var next=document.createElement("button");next.className="btn";next.textContent=vq.idx+1>=vq.qs.length?"Xem kết quả":"Câu tiếp theo";
+    next.addEventListener("click",function(){vq.idx++;renderVqQ()});
+    el.appendChild(next);
+  })});
+}
+function setVocabMode(){
+  var m=$("vocab-mode").value;
+  $("vocab-flash-view").style.display=m==="flash"?"block":"none";
+  $("vocab-list-view").style.display=m==="list"?"block":"none";
+  $("vocab-quiz-view").style.display=m==="quiz"?"block":"none";
+  if(m==="flash")renderFlash();if(m==="list")renderList();if(m==="quiz")renderVocabQuiz();
+}
+$("vocab-group").addEventListener("change",function(){flashIdx=0;setVocabMode();renderProgress()});
+$("vocab-mode").addEventListener("change",setVocabMode);
+$("flashcard").addEventListener("click",function(){$("flashcard").classList.toggle("flipped")});
+$("flash-prev").addEventListener("click",function(){flashIdx=(flashIdx-1+flashList.length)%flashList.length;renderFlash()});
+$("flash-next").addEventListener("click",function(){flashIdx=(flashIdx+1)%flashList.length;renderFlash()});
+$("flash-shuffle").addEventListener("click",function(){flashList=shuffle(flashList.slice());flashIdx=0;renderFlash()});
+$("flash-known").addEventListener("click",function(){
+  var w=flashList[flashIdx];if(!w)return;known.add(w.id);saveKnown();renderProgress();renderFlash();
+});
+/* ---------- Phrases ---------- */
+function phraseGroups(){var seen={};var out=[];PHRASES.forEach(function(p){if(!seen[p.group]){seen[p.group]=1;out.push(p.group)}});return out}
+function renderPhraseGroups(){
+  var opts='<option value="">Tất cả các nhóm</option>'+phraseGroups().map(function(g){return '<option>'+esc(g)+'</option>'}).join("");
+  $("phrase-group").innerHTML=opts;
+}
+function renderPhrases(){
+  var q=($("phrase-search").value||"").toLowerCase();
+  var g=$("phrase-group").value;
+  var list=PHRASES.filter(function(p){
+    return (!g||p.group===g)&&(!q||p.en.toLowerCase().indexOf(q)>-1||p.vn.toLowerCase().indexOf(q)>-1);
+  });
+  $("phrase-list").innerHTML=list.length?list.map(function(p,i){
+    return '<div class="phrase"><div class="en">'+esc(p.en)+' <button class="speak" data-i="'+i+'" data-kind="en" title="Nghe phát âm">🔊</button></div><div>'+esc(p.vn)+'</div><div class="ex">'+esc(p.example)+' <button class="speak" data-i="'+i+'" data-kind="ex" title="Nghe câu mẫu">🔊</button></div><div><span class="pill">'+esc(p.group)+'</span></div></div>';
+  }).join(""):'<p class="muted">Chưa có cụm từ nào khớp. (Nội dung cụm từ đang được soạn.)</p>';
+  $("phrase-list").querySelectorAll("button.speak").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=list[+b.dataset.i];if(!p)return;
+      speak(b.dataset.kind==="ex"?p.example:p.en);
+    });
+  });
+}
+$("phrase-search").addEventListener("input",renderPhrases);
+$("phrase-group").addEventListener("change",renderPhrases);
+/* ---------- Mock test ---------- */
+var PART_NAMES={1:"Phần 1 — Nguyên tắc CLIL",2:"Phần 2 — Chuẩn bị bài",3:"Phần 3 — Giảng bài",4:"Phần 4 — Đánh giá"};
+var PART_COUNTS={1:25,2:25,3:20,4:10};
+var testState=null,timerInt=null;
+function bandOf(score){
+  if(score>=68)return{band:4,label:"Band 4 — Extensive knowledge (hiểu biết sâu rộng)"};
+  if(score>=40)return{band:3,label:"Band 3 — Breadth and depth of knowledge (hiểu biết rộng và sâu)"};
+  if(score>=16)return{band:2,label:"Band 2 — Basic but systematic knowledge (hiểu biết cơ bản, có hệ thống)"};
+  return{band:1,label:"Band 1 — Limited knowledge (hiểu biết hạn chế)"};
+}
+function qMarks(q){return q.type==="matching"?q.items.length:1}
+function totalMarks(){if(!TEST||!TEST.questions)return 0;return TEST.questions.reduce(function(s,q){return s+qMarks(q)},0)}
+function firstNumMap(){var map={},n=0;TEST.questions.forEach(function(q){map[q.id]=n+1;n+=qMarks(q)});return map}
+function testSlots(){
+  var slots=[];
+  TEST.questions.forEach(function(q,qi){
+    if(q.type==="matching"){q.items.forEach(function(it,j){slots.push({qi:qi,item:j,num:it.left})})}
+    else{slots.push({qi:qi,item:null,num:String(slots.length+1)})}
+  });
+  return slots;
+}
+function testReady(){return totalMarks()===80}
+function startTest(){
+  if(!testReady()){alert("Đề thi thử đang được soạn, chưa đủ 80 câu. Quay lại sau.");return}
+  testState={answers:{},flags:{},start:Date.now(),left:80*60,done:false};
+  $("test-intro").style.display="none";$("test-result").style.display="none";$("test-run").style.display="block";
+  renderPalette();renderQuestions();startTimer();
+  window.scrollTo(0,0);
+}
+function startTimer(){
+  clearInterval(timerInt);
+  timerInt=setInterval(function(){
+    testState.left--;
+    var m=Math.floor(testState.left/60),s=testState.left%60;
+    $("timer-text").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    if(testState.left<=300)$("timer-text").parentElement.classList.add("low");
+    if(testState.left<=0){clearInterval(timerInt);submitTest(true)}
+  },1000);
+}
+function renderPalette(){
+  var slots=testSlots();
+  $("test-palette").innerHTML=slots.map(function(s,i){
+    var q=TEST.questions[s.qi],done=false;
+    if(s.item===null)done=testState.answers[q.id]!==undefined;
+    else{var a=testState.answers[q.id];done=a&&typeof a==="object"&&a[s.item]!==undefined}
+    var cls=done?"done":"";
+    if(testState.flags[q.id])cls+=(cls?" ":"")+"flag";
+    return '<button data-i="'+i+'" class="'+cls+'">'+esc(s.num)+'</button>';
+  }).join("");
+  $("test-palette").querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+    var s=slots[+b.dataset.i];
+    var el=$("q-"+TEST.questions[s.qi].id);if(!el)return;
+    el.scrollIntoView({behavior:"smooth",block:"center"});
+    if(s.item!==null){var sel=el.querySelector('select[data-item="'+s.item+'"]');if(sel)sel.focus()}
+  })});
+}
+function visibleQuestions(){
+  var f=+$("part-jump").value;
+  return TEST.questions.filter(function(q){return f===0||q.part===f});
+}
+function renderQuestions(){
+  var wrap=$("test-questions");
+  var firstNums=firstNumMap();
+  wrap.innerHTML=visibleQuestions().map(function(q,idx){
+    var num=firstNums[q.id];
+    var head=q.type==="matching"?(num+"–"+(num+q.items.length-1)+". "):(num+". ");
+    var body="";
+    if(q.type==="matching"){
+      body='<p class="muted">Nối mỗi mục bên trái với đáp án đúng bên phải. Mỗi đáp án chỉ dùng một lần.</p>'+
+        q.items.map(function(it,i){
+          return '<div class="match-row"><span class="l"><b>'+esc(it.left)+'</b> — '+esc(it.text)+'</span><select data-q="'+q.id+'" data-item="'+i+'"><option value="">— chọn —</option>'+
+          q.options.map(function(o){return '<option value="'+esc(o.key)+'">'+esc(o.key)+'. '+esc(o.text)+'</option>'}).join("")+'</select></div>';
+        }).join("");
+    }else{
+      body=q.options.map(function(o){
+        return '<button class="opt'+(testState.answers[q.id]===o.key?" sel":"")+'" data-q="'+q.id+'" data-k="'+esc(o.key)+'"><b>'+esc(o.key)+'.</b> '+esc(o.text)+'</button>';
+      }).join("");
+    }
+    return '<div class="card q" id="q-'+q.id+'"><div class="stem">'+head+esc(q.stem)+'</div>'+body+
+      '<button class="flagbtn" data-flag="'+q.id+'">'+(testState.flags[q.id]?"⚑ Đã đánh dấu — bấm để bỏ":"⚑ Đánh dấu để xem lại")+'</button></div>';
+  }).join("");
+  wrap.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){
+    testState.answers[b.dataset.q]=b.dataset.k;renderPalette();renderQuestions();
+    var el=$("q-"+b.dataset.q);if(el)el.scrollIntoView({block:"nearest"});
+  })});
+  wrap.querySelectorAll("select[data-q]").forEach(function(s){s.addEventListener("change",function(){
+    var qid=s.dataset.q,item=+s.dataset.item;
+    if(!testState.answers[qid]||typeof testState.answers[qid]!=="object")testState.answers[qid]={};
+    if(s.value)testState.answers[qid][item]=s.value;else delete testState.answers[qid][item];
+    renderPalette();
+  })});
+  wrap.querySelectorAll("[data-flag]").forEach(function(b){b.addEventListener("click",function(){
+    var id=b.dataset.flag;testState.flags[id]=!testState.flags[id];renderPalette();renderQuestions();
+  })});
+  /* restore matching selections */
+  wrap.querySelectorAll("select[data-q]").forEach(function(s){
+    var a=testState.answers[s.dataset.q];
+    if(a&&typeof a==="object"&&a[s.dataset.item])s.value=a[s.dataset.item];
+  });
+}
+function scoreTest(){
+  var per={1:{c:0,t:0},2:{c:0,t:0},3:{c:0,t:0},4:{c:0,t:0}},total=0;
+  TEST.questions.forEach(function(q){
+    if(q.type==="matching"){
+      var a=testState.answers[q.id]||{};
+      q.items.forEach(function(it,i){
+        per[q.part].t++;
+        if(a[i]===it.answer){per[q.part].c++;total++}
+      });
+    }else{
+      per[q.part].t++;
+      if(testState.answers[q.id]===q.answer){per[q.part].c++;total++}
+    }
+  });
+  return {total:total,per:per};
+}
+function submitTest(auto){
+  if(testState.done)return;
+  if(!auto){
+    var answered=0;
+    TEST.questions.forEach(function(q){
+      if(q.type==="matching"){var a=testState.answers[q.id];if(a&&typeof a==="object")answered+=Object.keys(a).length}
+      else if(testState.answers[q.id]!==undefined)answered++;
+    });
+    if(answered<80&&!confirm("Bạn mới trả lời "+answered+"/80 câu. Nộp bài luôn?"))return;
+  }
+  testState.done=true;clearInterval(timerInt);
+  var r=scoreTest(),b=bandOf(r.total);
+  lsSet("clil_test_last",JSON.stringify({score:r.total,band:b.band,date:new Date().toISOString().slice(0,10)}));
+  var worst=[1,2,3,4].map(function(p){return {p:p,rate:r.per[p].t?r.per[p].c/r.per[p].t:0}}).sort(function(a,c){return a.rate-c.rate})[0];
+  $("test-run").style.display="none";
+  var res=$("test-result");res.style.display="block";
+  res.innerHTML='<div class="card"><h2>Kết quả — Đề thi thử TKT: CLIL (Đề 1)</h2>'+
+    '<p>Điểm: <b>'+r.total+' / 80</b> '+(auto?"(hết giờ, tự động nộp)":"")+'</p>'+
+    '<p class="result-band">'+esc(b.label)+'</p>'+
+    [1,2,3,4].map(function(p){
+      var c=r.per[p].c,t=r.per[p].t,pct=t?Math.round(c/t*100):0;
+      return '<p><b>'+PART_NAMES[p]+':</b> '+c+' / '+t+' ('+pct+'%)</p><div class="bar"><div style="width:'+pct+'%"></div></div>';
+    }).join("")+
+    (worst.rate>=1
+      ?'<p><b>Phần yếu nhất:</b> không có — tất cả các phần đều đạt 100%.</p>'
+      :'<p><b>Phần yếu nhất:</b> '+PART_NAMES[worst.p]+' — ôn lại phần này trước khi làm đề sau.</p>')+
+    '<p>'+(r.total>=50?"Đã đạt mức an toàn cho Band 3. Tiếp tục luyện để giữ phong độ.":r.total>=40?"Đang ở Band 3 nhưng chưa chắc — cần thêm 10 câu đúng nữa mới an toàn.":"Chưa đạt Band 3. Ưu tiên ôn Phần 1 (nguyên tắc CLIL) và Phần 2 (chuẩn bị bài).")+'</p>'+
+    '<button class="btn" id="res-review">Xem lại từng câu + giải thích</button> '+
+    '<button class="btn secondary" id="res-retry">Làm lại đề</button></div>'+
+    '<div class="card" id="review-box" style="display:none"></div>';
+  $("res-review").addEventListener("click",function(){renderReview();$("review-box").style.display="block";$("review-box").scrollIntoView()});
+  $("res-retry").addEventListener("click",function(){res.style.display="none";$("test-intro").style.display="block";showLastResult()});
+  window.scrollTo(0,0);
+}
+function renderReview(){
+  var firstNums=firstNumMap();
+  $("review-box").innerHTML='<h3>Xem lại từng câu</h3>'+TEST.questions.map(function(q){
+    var num=firstNums[q.id];
+    if(q.type==="matching"){
+      var a=testState.answers[q.id]||{};
+      var rows=q.items.map(function(it,j){
+        var okIt=a[j]===it.answer;
+        return '<p>'+esc(it.left)+'. '+(okIt?"✓ <b style='color:var(--good)'>Đúng</b>":"✗ <b style='color:var(--bad)'>Sai</b>")+' — Bạn chọn: '+esc(a[j]||"—")+' • Đáp án: '+esc(it.answer)+'</p>';
+      }).join("");
+      return '<div class="q"><div class="stem">'+num+'–'+(num+q.items.length-1)+'. '+esc(q.stem)+'</div>'+rows+
+        '<p class="muted">Giải thích: '+esc(q.explanation)+'</p></div>';
+    }
+    var ok=testState.answers[q.id]===q.answer;
+    return '<div class="q"><div class="stem">'+num+'. '+esc(q.stem)+'</div>'+
+      '<p>'+(ok?"✓ <b style='color:var(--good)'>Đúng</b>":"✗ <b style='color:var(--bad)'>Sai</b>")+' — Bạn chọn: '+esc(testState.answers[q.id]||"—")+' • Đáp án: '+esc(q.answer)+'</p>'+
+      '<p class="muted">Giải thích: '+esc(q.explanation)+'</p></div>';
+  }).join("");
+}
+$("test-start").addEventListener("click",startTest);
+$("test-submit").addEventListener("click",function(){submitTest(false)});
+$("test-cancel").addEventListener("click",function(){
+  if(!confirm("Thoát và hủy bài làm này?"))return;
+  clearInterval(timerInt);testState=null;
+  $("test-run").style.display="none";$("test-intro").style.display="block";showLastResult();
+});
+$("part-jump").addEventListener("change",renderQuestions);
+$("test-print").addEventListener("click",function(){
+  if(!testReady()){alert("Đề thi thử đang được soạn, chưa đủ 80 câu.");return}
+  buildPrint();window.print();
+});
+function showLastResult(){
+  var last=lsParse("clil_test_last",null);
+  $("test-last-result").textContent=last?("Lần làm gần nhất ("+last.date+"): "+last.score+"/80 — Band "+last.band+"."):"Chưa có lần làm nào được lưu trên trình duyệt này.";
+}
+/* ---------- Print / PDF ---------- */
+function buildPrint(){
+  var firstNums=firstNumMap();
+  var h='<h1>Đề thi thử TKT: CLIL — Đề 1</h1><p>80 câu • 80 phút • Mỗi câu 1 điểm • Họ tên: ______________ &nbsp; Ngày: ___/___/______ &nbsp; Điểm: ____ / 80</p>'+
+  '<p><i>Hướng dẫn: chọn 1 đáp án đúng cho mỗi câu. Câu nối (matching): viết chữ cái đáp án vào ô trống.</i></p>';
+  [1,2,3,4].forEach(function(p){
+    h+='<h2>'+PART_NAMES[p]+'</h2>';
+    TEST.questions.filter(function(q){return q.part===p}).forEach(function(q,i){
+      var num=firstNums[q.id];
+      var head=q.type==="matching"?(num+"–"+(num+q.items.length-1)+". "):(num+". ");
+      h+='<div class="pq"><b>'+head+'</b> '+esc(q.stem);
+      if(q.type==="matching"){
+        h+=q.items.map(function(it,j){return '<div class="popt">'+esc(it.left)+'. '+esc(it.text)+' — Đáp án: <span class="ansbox"></span></div>'}).join("")+
+           '<div class="popt"><i>Các đáp án:</i> '+q.options.map(function(o){return esc(o.key)+'. '+esc(o.text)}).join(" &nbsp; ")+'</div>';
+      }else{
+        h+=q.options.map(function(o){return '<div class="popt">'+esc(o.key)+'. '+esc(o.text)+'</div>'}).join("");
+      }
+      h+='</div>';
+    });
+  });
+  h+='<div class="pagebreak"></div><h2>Phiếu trả lời</h2><p>Tô / ghi đáp án của bạn vào bảng (1–80):</p><table>';
+  for(var r=0;r<8;r++){h+='<tr>';for(var c=1;c<=10;c++){var n=r*10+c;h+='<td>'+n+'</td>'}h+='</tr>'}
+  h+='</table><div class="pagebreak"></div><h2>Đáp án (chỉ xem sau khi làm xong)</h2><p>';
+  var keyParts=[];
+  TEST.questions.forEach(function(q){
+    if(q.type==="matching")q.items.forEach(function(it){keyParts.push(it.left+". "+it.answer)});
+    else keyParts.push(firstNums[q.id]+". "+q.answer);
+  });
+  h+=keyParts.join(" &nbsp; ")+'</p>';
+  $("print-area").innerHTML=h;
+}
+/* ---------- Init ---------- */
+renderGroupOptions();renderProgress();renderFlash();renderPhraseGroups();renderPhrases();showLastResult();
+if(!testReady()){$("test-start").disabled=true;$("test-start").textContent="Đề thi thử đang được soạn…";$("test-print").disabled=true}
+</script>
+</body>
+</html>
