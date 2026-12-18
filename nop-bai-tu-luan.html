@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nộp bài tự luận — chụp ảnh bài làm | Trí Đức</title>
+<meta name="description" content="Nộp bài tự luận Toán bằng ảnh chụp bài làm viết tay: chụp từng trang, gửi lên hệ thống, giáo viên chấm tay và tra điểm bằng mã nộp. Cơ Sở Dạy thêm Trí Đức.">
+<link rel="canonical" href="https://tandp-math.github.io/tanquizlab.com/nop-bai-tu-luan.html">
+<meta property="og:title" content="Nộp bài tự luận — chụp ảnh bài làm | Trí Đức">
+<meta property="og:description" content="Nộp bài tự luận Toán bằng ảnh chụp bài làm viết tay: chụp từng trang, gửi lên hệ thống, giáo viên chấm tay và tra điểm bằng mã nộp. Cơ Sở Dạy thêm Trí Đức.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tandp-math.github.io/tanquizlab.com/nop-bai-tu-luan.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;color:#333;line-height:1.6;padding-bottom:50px}
+  .header-box{background:#fff8f0;border:2px solid #fd7e14;border-radius:12px;padding:24px;margin-bottom:20px}
+  .thumb{position:relative}
+  .thumb img{width:100%;height:150px;object-fit:cover;border-radius:8px;border:1px solid #ddd}
+  .thumb .rm{position:absolute;top:4px;right:4px}
+  .thumb .st{position:absolute;bottom:4px;left:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:0 8px;font-size:.85rem}
+  .ma-nop{font-size:2rem;font-weight:700;letter-spacing:4px;color:#fd7e14}
+</style>
+</head>
+<body>
+<div class="container mt-3" style="max-width:760px">
+  <div class="sticky-top bg-white py-2"><a href="index.html" class="btn btn-outline-primary btn-sm">← Trang chủ Trí Đức</a></div>
+
+  <div class="header-box">
+    <h2 class="h4">📸 Nộp bài tự luận</h2>
+    <p class="mb-1">Làm bài trên giấy, ghi <b>họ tên + lớp</b> ở góc trang đầu. Chụp <b>mỗi ảnh một trang</b>, đủ sáng, thẳng góc, tối đa <b>6 trang</b>.</p>
+    <p class="mb-0">Nhập <b>mã bài</b> thầy phát trên lớp. Nộp xong em nhận <b>mã nộp bài</b> — giữ lại để tra điểm sau khi thầy chấm.</p>
+  </div>
+
+  <div class="btn-group w-100 mb-3" role="group">
+    <button id="tabNop" class="btn btn-warning active">Nộp bài</button>
+    <button id="tabTra" class="btn btn-outline-warning">Tra điểm</button>
+  </div>
+
+  <!-- ===== NỘP BÀI ===== -->
+  <section id="secNop">
+    <div class="row g-2 mb-2">
+      <div class="col-md-5"><label class="form-label">Họ và tên</label>
+        <input id="nm" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" autocomplete="name"></div>
+      <div class="col-md-3"><label class="form-label">Lớp</label>
+        <input id="cl" class="form-control" placeholder="Ví dụ: 12A2"></div>
+      <div class="col-md-4"><label class="form-label">Mã bài</label>
+        <input id="mb" class="form-control" placeholder="Mã thầy phát trên lớp"></div>
+    </div>
+
+    <label class="form-label mt-2">Ảnh bài làm (tối đa 6 trang)</label>
+    <input id="file" type="file" accept="image/*" multiple class="form-control">
+    <div id="thumbs" class="row g-2 mt-1"></div>
+
+    <div id="status" class="mt-3"></div>
+    <button id="btnSubmit" class="btn btn-warning btn-lg w-100 mt-2">Nộp bài</button>
+    <p class="text-muted small mt-2">Đừng đóng trang cho đến khi thấy màn hình xác nhận có mã nộp bài.</p>
+
+    <div id="confirm" class="alert alert-success d-none mt-3"></div>
+  </section>
+
+  <!-- ===== TRA ĐIỂM ===== -->
+  <section id="secTra" class="d-none">
+    <div class="row g-2 mb-2">
+      <div class="col-md-5"><label class="form-label">Mã nộp bài</label>
+        <input id="traMa" class="form-control" placeholder="6 ký tự trên màn hình xác nhận" style="text-transform:uppercase"></div>
+      <div class="col-md-5"><label class="form-label">Họ và tên</label>
+        <input id="traNm" class="form-control" placeholder="Đúng họ tên lúc nộp bài"></div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button id="btnTra" class="btn btn-warning w-100">Tra điểm</button></div>
+    </div>
+    <div id="traRes" class="mt-3"></div>
+  </section>
+</div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyEpCyoo61LgSuqAiip1d9sRkFVSscd2hMwXln3hv1MJzf4QLIrvpvZxrt4mq9kz2k/exec";
+const MAX_PHOTOS = 6, MAX_EDGE = 1600, JPEG_Q = 0.75;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let photos = []; // {blob, url, status: ''|'sending'|'ok'|'err'}
+let submitting = false;
+
+/* nhớ họ tên/lớp/mã bài cho lần sau */
+["nm","cl","mb"].forEach(id => {
+  const v = localStorage.getItem("tuluan_" + id);
+  if (v) $(id).value = v;
+  $(id).addEventListener("change", () => localStorage.setItem("tuluan_" + id, $(id).value.trim()));
+});
+
+/* chuyển tab */
+$("tabNop").onclick = () => switchTab(true);
+$("tabTra").onclick = () => switchTab(false);
+function switchTab(nop) {
+  $("secNop").classList.toggle("d-none", !nop);
+  $("secTra").classList.toggle("d-none", nop);
+  $("tabNop").className = "btn " + (nop ? "btn-warning active" : "btn-outline-warning");
+  $("tabTra").className = "btn " + (!nop ? "btn-warning active" : "btn-outline-warning");
+}
+
+/* nén ảnh ngay trên máy */
+async function compress(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch (e) {
+    bmp = await new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(img); img.onerror = rej;
+      img.src = URL.createObjectURL(file);
+    });
+  }
+  const w0 = bmp.width, h0 = bmp.height;
+  const scale = Math.min(1, MAX_EDGE / Math.max(w0, h0));
+  const c = document.createElement("canvas");
+  c.width = Math.round(w0 * scale); c.height = Math.round(h0 * scale);
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, "image/jpeg", JPEG_Q));
+}
+
+$("file").addEventListener("change", async e => {
+  const files = [...e.target.files];
+  e.target.value = "";
+  for (const f of files) {
+    if (photos.length >= MAX_PHOTOS) { setStatus("⚠ Tối đa " + MAX_PHOTOS + " trang cho một bài.", "warning"); break; }
+    if (!f.type.startsWith("image/")) continue;
+    const blob = await compress(f);
+    photos.push({ blob, url: URL.createObjectURL(blob), status: "" });
+    renderThumbs();
+  }
+});
+
+function renderThumbs() {
+  $("thumbs").innerHTML = photos.map((p, i) => `
+    <div class="col-4 col-md-3"><div class="thumb">
+      <img src="${p.url}" alt="Trang ${i + 1}">
+      <span class="st">Trang ${i + 1}${p.status === "ok" ? " ✓" : p.status === "sending" ? " ⏳" : p.status === "err" ? " ✗" : ""}</span>
+      ${submitting ? "" : `<button class="btn btn-sm btn-danger rm" onclick="removePhoto(${i})">✕</button>`}
+    </div></div>`).join("");
+}
+function removePhoto(i) { URL.revokeObjectURL(photos[i].url); photos.splice(i, 1); renderThumbs(); }
+
+function setStatus(html, kind) {
+  $("status").innerHTML = html ? `<div class="alert alert-${kind || "info"} py-2">${html}</div>` : "";
+}
+
+function blobToB64(blob) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]);
+    r.readAsDataURL(blob);
+  });
+}
+
+async function postJSON(payload, timeoutMs) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs || 60000);
+  try {
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+
+async function withRetry(fn, tries) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    try { return await fn(); }
+    catch (e) { lastErr = e; if (i < tries - 1) await new Promise(r => setTimeout(r, [2000, 5000, 10000][i] || 10000)); }
+  }
+  throw lastErr;
+}
+
+$("btnSubmit").onclick = async () => {
+  if (submitting) return;
+  const name = $("nm").value.trim(), cls = $("cl").value.trim(), maBai = $("mb").value.trim();
+  if (!name || !cls || !maBai) { setStatus("⚠ Nhập đủ họ tên, lớp và mã bài trước khi nộp.", "warning"); return; }
+  if (!photos.length) { setStatus("⚠ Chưa có ảnh bài làm. Chụp hoặc chọn ảnh trước nhé.", "warning"); return; }
+  if (GAS_URL.startsWith("DAN_LINK")) { setStatus("⚠ Hệ thống chưa sẵn sàng, báo thầy giúp em nhé.", "danger"); return; }
+
+  submitting = true;
+  $("btnSubmit").disabled = true;
+  $("confirm").classList.add("d-none");
+  renderThumbs();
+  const sid = (crypto.randomUUID ? crypto.randomUUID() : "sid-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+  try {
+    for (let i = 0; i < photos.length; i++) {
+      if (photos[i].status === "ok") continue;
+      photos[i].status = "sending"; renderThumbs();
+      setStatus(`⏳ Đang gửi ảnh trang ${i + 1}/${photos.length}…`);
+      const data = await blobToB64(photos[i].blob);
+      const r = await withRetry(() => postJSON({ action: "upload", submissionId: sid, index: i + 1, total: photos.length, data }), 3);
+      if (!r.ok) throw new Error(r.message || "Gửi ảnh thất bại");
+      photos[i].status = "ok"; renderThumbs();
+    }
+    setStatus("⏳ Đang hoàn tất nộp bài…");
+    const fin = await withRetry(() => postJSON({ action: "finalize", submissionId: sid, name, cls, maBai, total: photos.length }), 3);
+    if (!fin.ok) {
+      photos.forEach(p => p.status = "");
+      renderThumbs();
+      setStatus("⚠ " + esc(fin.message || "Nộp bài chưa thành công, thử lại nhé."), "warning");
+      return;
+    }
+    setStatus("");
+    $("confirm").innerHTML = `
+      <h5>✅ Đã nộp bài thành công</h5>
+      <p class="mb-1">${esc(name)} — Lớp ${esc(cls)} — ${esc(fin.tenBai || maBai)}</p>
+      <p class="mb-1">Số ảnh đã nhận: <b>${fin.soAnh}</b> · Giờ nộp: <b>${esc(fin.time)}</b>${fin.late ? ' · <span class="text-danger"><b>Nộp muộn</b></span>' : ""}</p>
+      <p class="mb-1">Mã nộp bài của em:</p>
+      <p class="ma-nop mb-1">${esc(fin.maNop)}</p>
+      <p class="mb-0">📷 Chụp màn hình này để lưu mã nộp — dùng mã này + họ tên ở mục <b>Tra điểm</b> để xem điểm sau khi thầy chấm.</p>`;
+    $("confirm").classList.remove("d-none");
+    $("confirm").scrollIntoView({ behavior: "smooth" });
+    photos = []; renderThumbs();
+  } catch (e) {
+    photos.forEach(p => { if (p.status === "sending") p.status = "err"; });
+    renderThumbs();
+    setStatus("⚠ Chưa gửi được (mạng yếu hoặc máy chủ bận). Ảnh vẫn còn trên trang — kiểm tra mạng rồi bấm <b>Nộp bài</b> lại, không cần chụp lại.", "danger");
+  } finally {
+    submitting = false;
+    $("btnSubmit").disabled = false;
+    renderThumbs();
+  }
+};
+
+/* tra điểm */
+$("btnTra").onclick = async () => {
+  const ma = $("traMa").value.trim().toUpperCase(), nm = $("traNm").value.trim();
+  if (!ma || !nm) { $("traRes").innerHTML = '<div class="alert alert-warning py-2">⚠ Nhập mã nộp bài và họ tên nhé.</div>'; return; }
+  if (GAS_URL.startsWith("DAN_LINK")) { $("traRes").innerHTML = '<div class="alert alert-danger py-2">⚠ Hệ thống chưa sẵn sàng, báo thầy giúp em nhé.</div>'; return; }
+  $("btnTra").disabled = true;
+  $("traRes").innerHTML = '<div class="alert alert-info py-2">⏳ Đang tra điểm…</div>';
+  try {
+    const url = GAS_URL + "?action=traDiem&maNop=" + encodeURIComponent(ma) + "&name=" + encodeURIComponent(nm);
+    const r = await (await fetch(url)).json();
+    if (!r.ok) { $("traRes").innerHTML = `<div class="alert alert-warning py-2">⚠ ${esc(r.message || "Không tra được điểm.")}</div>`; return; }
+    $("traRes").innerHTML = `<div class="alert alert-primary">
+      <p class="mb-1"><b>${esc(r.hoTen)}</b> — Lớp ${esc(r.lop)} — ${esc(r.tenBai)}</p>
+      <p class="mb-1">Giờ nộp: ${esc(r.thoiGian)} · Trạng thái: ${esc(r.trangThai)}</p>
+      ${r.daCham
+        ? `<p class="mb-1 fs-5">Điểm: <b>${esc(r.diem)}</b></p>${r.nhanXet ? `<p class="mb-0">Nhận xét của thầy: ${esc(r.nhanXet)}</p>` : ""}`
+        : `<p class="mb-0">⏳ Thầy chưa chấm bài này. Em quay lại tra sau nhé.</p>`}
+    </div>`;
+  } catch (e) {
+    $("traRes").innerHTML = '<div class="alert alert-danger py-2">⚠ Không tra được (mạng yếu). Thử lại sau ít phút nhé.</div>';
+  } finally { $("btnTra").disabled = false; }
+};
+</script>
+</body>
+</html>
