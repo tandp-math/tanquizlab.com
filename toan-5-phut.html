@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Toán 5 Phút" />
+  <title>Toán 5 Phút — Luyện Toán 10·11·12, Ôn TN THPT &amp; V-ACT 15 phút/ngày | Trí Đức</title>
+  <meta name="description" content="App luyện Toán mỗi ngày: 5 phút theo lớp 10, 11, 12; ôn thi Tốt nghiệp THPT 10 phút (Phần II Đúng/Sai + Phần III trả lời ngắn) và V-ACT 5 phút. Chấm ngay, sổ lỗi sai, streak." />
+  <link rel="canonical" href="https://tandp-math.github.io/tanquizlab.com/toan-5-phut.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:title" content="Toán 5 Phút — Luyện Toán 10·11·12, Ôn TN THPT & V-ACT 15 phút/ngày | Trí Đức" />
+  <meta property="og:description" content="5 phút luyện theo lớp + 15 phút ôn thi mỗi ngày (TN THPT 10 phút, V-ACT 5 phút). Chấm ngay, sổ lỗi sai, streak." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tandp-math.github.io/tanquizlab.com/toan-5-phut.html" />
+  <meta property="og:image" content="https://drive.google.com/thumbnail?id=1dvK3LM5pR7GJFrXN3StQiL4VCwCss0tZ&sz=w1200" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1dvK3LM5pR7GJFrXN3StQiL4VCwCss0tZ&sz=w1200" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YVYWCMRN2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3YVYWCMRN2');</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css'" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onerror="document.write('<script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js&quot;><\/script>')"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    /* Themes */
+    :root, [data-theme="dark"] {
+      --bg: #070c18;
+      --bg-grad: radial-gradient(circle at 20% 0%, #142244 0%, #070c18 65%);
+      --sidebar: #0b1222;
+      --surface: #0f172a;
+      --surface-2: #16223b;
+      --card-inner: rgba(2, 6, 23, 0.55);
+      --border: rgba(148, 163, 184, 0.22);
+      --primary: #38bdf8;
+      --accent: #facc15;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --trap-bg: rgba(250, 204, 21, 0.12);
+      --trap-text: #fef08a;
+      --base-fs: 16px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --bg-grad: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      --sidebar: #ffffff;
+      --surface: #f8fafc;
+      --surface-2: #ffffff;
+      --card-inner: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.14);
+      --primary: #0284c7;
+      --accent: #d97706;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --text: #0f172a;
+      --muted: #475569;
+      --trap-bg: #fef9c3;
+      --trap-text: #854d0e;
+    }
+
+    [data-theme="emerald"] {
+      --bg: #041511;
+      --bg-grad: radial-gradient(circle at 20% 0%, #0a2e25 0%, #041511 68%);
+      --sidebar: #061c17;
+      --surface: #08221c;
+      --surface-2: #0d3028;
+      --card-inner: rgba(3, 18, 14, 0.6);
+      --border: rgba(52, 211, 153, 0.22);
+      --primary: #34d399;
+      --accent: #fbbf24;
+      --success: #22c55e;
+      --danger: #f87171;
+      --text: #ecfdf5;
+      --muted: #94b8ad;
+      --trap-bg: rgba(251, 191, 36, 0.13);
+      --trap-text: #fde68a;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: var(--base-fs);
+    }
+
+    /* App Shell: Adaptive Laptop <-> Mobile */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Forced Mobile Preview Mode on Laptop */
+    body.force-mobile {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+    body.force-mobile .app-shell {
+      width: 430px;
+      max-width: 100%;
+      height: 820px;
+      min-height: 0;
+      max-height: 94vh;
+      flex-direction: column;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    body.force-mobile .sidebar { display: none !important; }
+    body.force-mobile .mobile-header { display: flex !important; }
+    body.force-mobile .bottom-nav { display: grid !important; }
+    body.force-mobile .exam-grid { grid-template-columns: 1fr !important; }
+    body.force-mobile .track-grid { grid-template-columns: 1fr !important; }
+    body.force-mobile .options-grid { grid-template-columns: 1fr !important; }
+    body.force-mobile .kbd-hint { display: none !important; }
+
+    /* Desktop Left Sidebar */
+    .sidebar {
+      width: 276px;
+      flex-shrink: 0;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .side-stats {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .side-stats-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--primary);
+    }
+    .mini-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--card-inner);
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .streak-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .streak-lbl { color: var(--muted); font-weight: 600; }
+    .streak-val { font-weight: 800; color: #fb923c; white-space: nowrap; }
+    .streak-val.done { color: var(--success); }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .side-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .side-btn:hover { background: var(--surface-2); color: var(--text); }
+    .side-btn.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+    }
+    .side-btn-left { display: flex; align-items: center; gap: 10px; }
+    .badge-pill {
+      background: #ef4444;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+    .badge-pill.show { display: inline-block; }
+
+    .kbd-hint {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .kbd-hint kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 11px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Main Content Column */
+    .main-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      padding: 12px 16px;
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    .mobile-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fb923c;
+      white-space: nowrap;
+    }
+
+    /* Top Quiz Bar */
+    .quiz-topbar {
+      display: none;
+      padding: 14px 24px;
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .quiz-topbar.show { display: flex; }
+    .exit-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .progress-track { flex: 1; height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; transition: width 0.3s ease; }
+    .progress-txt { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .timer-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-2);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Scrollable Main Workspace */
+    .workspace {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Daily 15-Min Exam Combo Banner */
+    .combo-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.14));
+      border: 1.5px solid rgba(245, 158, 11, 0.38);
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .combo-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero-title { font-size: 1.25em; font-weight: 800; margin-bottom: 4px; }
+    .hero-sub { font-size: 0.86em; color: var(--muted); line-height: 1.5; max-width: 600px; }
+    .goal-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: var(--surface);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      white-space: nowrap;
+    }
+    .goal-chip.done {
+      color: var(--success);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+    .combo-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .combo-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--card-inner);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .combo-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #22c55e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .combo-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .section-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .section-streak {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fb923c;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Dedicated Exam Cards (2 columns: TN THPT 10' + V-ACT 5') */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .exam-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.18s ease;
+      position: relative;
+    }
+    .exam-card.tn { border-color: rgba(239, 68, 68, 0.38); }
+    .exam-card.tn:hover { border-color: #f87171; transform: translateY(-2px); }
+    .exam-card.va { border-color: rgba(245, 158, 11, 0.4); }
+    .exam-card.va:hover { border-color: #fbbf24; transform: translateY(-2px); }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .track-badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; width: fit-content; }
+    .b-tn { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .b-va { background: rgba(245, 158, 11, 0.18); color: #f59e0b; }
+    .b-10 { background: rgba(56, 189, 248, 0.18); color: #0ea5e9; }
+    .b-11 { background: rgba(168, 85, 247, 0.18); color: #a855f7; }
+    .b-12 { background: rgba(34, 197, 94, 0.18); color: #16a34a; }
+
+    .streak-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      color: #fb923c;
+    }
+    .streak-pill.done {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--success);
+    }
+
+    .exam-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .spec-chip {
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    /* Grade 10/11/12 Grid (3 columns) */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .track-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+    .track-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .track-name { font-size: 1.04em; font-weight: 800; }
+    .track-desc { font-size: 0.82em; color: var(--muted); line-height: 1.48; flex: 1; }
+    .track-cta { font-size: 0.84em; font-weight: 800; color: var(--primary); margin-top: 4px; }
+
+    /* Quiz Elements */
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .q-type-tag {
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.15); color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .q-score-tag {
+      font-size: 11.5px; font-weight: 800;
+      padding: 4px 10px; border-radius: 8px;
+      background: rgba(245, 158, 11, 0.15); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .q-topic { font-size: 0.85em; color: var(--muted); font-weight: 600; }
+
+    .q-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      font-size: 1.04em;
+      line-height: 1.65;
+    }
+
+    .rubric-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 13px;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-size: 0.98em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--primary); background: rgba(56, 189, 248, 0.16); }
+    .opt-btn.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.18); }
+    .opt-btn.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.18); }
+    .opt-key {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--card-inner); border: 1px solid var(--border);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+    }
+
+    .tf-list { display: flex; flex-direction: column; gap: 10px; }
+    .tf-row {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .tf-row.correct { border-color: var(--success); background: rgba(34, 197, 94, 0.1); }
+    .tf-row.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+    .tf-stmt { flex: 1; min-width: 220px; font-size: 0.95em; line-height: 1.5; }
+    .tf-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .tf-choice {
+      padding: 8px 18px; border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--card-inner); color: var(--muted);
+      font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tf-choice.active-t { border-color: var(--primary); background: rgba(56, 189, 248, 0.22); color: var(--text); }
+    .tf-choice.active-f { border-color: #ec4899; background: rgba(236, 72, 153, 0.2); color: var(--text); }
+
+    .short-input {
+      width: 100%; max-width: 360px; padding: 14px 18px; border-radius: 14px;
+      border: 1.5px solid var(--primary);
+      background: var(--surface-2); color: var(--text);
+      font-size: 1.15em; font-weight: 700; text-align: center; outline: none;
+    }
+    .short-hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+    .feedback-box {
+      border-radius: 16px; padding: 15px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+      font-size: 0.92em; line-height: 1.6;
+    }
+    .feedback-box.ok { background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.45); }
+    .feedback-box.bad { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.45); }
+    .fb-title { font-weight: 800; font-size: 1em; }
+    .fb-trap {
+      background: var(--trap-bg);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.88em; color: var(--trap-text);
+    }
+
+    /* Customize & Settings Panels */
+    .setting-group {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .setting-title { font-size: 0.98em; font-weight: 800; }
+    .setting-sub { font-size: 0.82em; color: var(--muted); margin-top: -6px; }
+    .seg-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .seg-btn {
+      padding: 9px 15px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--card-inner);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--text);
+    }
+
+    /* Mistakes */
+    .mistake-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      border-left: 4px solid #ef4444;
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mistake-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .mini-btn {
+      padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.12); color: var(--success);
+      width: fit-content;
+    }
+
+    /* Quiz Footer */
+    .quiz-footer {
+      display: none;
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--sidebar);
+      flex-shrink: 0;
+    }
+    .quiz-footer.show { display: block; }
+    .quiz-footer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .cta-btn {
+      padding: 13px 24px; border-radius: 13px; border: none;
+      background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+      color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+    .cta-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .cta-btn.next { background: linear-gradient(90deg, #10b981, #059669); }
+    .cta-btn.warm { background: linear-gradient(90deg, #f59e0b, #ea580c); }
+    .cta-btn.full { width: 100%; }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      background: var(--sidebar);
+      padding: 7px 4px 9px;
+      flex-shrink: 0;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 700; cursor: pointer; position: relative; padding: 4px 0;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 18px; }
+    .nav-badge {
+      position: absolute; top: 0; right: 18%;
+      background: #ef4444; color: #fff; font-size: 10px; font-weight: 800;
+      padding: 1px 5px; border-radius: 999px; display: none;
+    }
+    .nav-badge.show { display: inline-block; }
+
+    .summary-hero {
+      text-align: center; padding: 24px 16px;
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.15), rgba(34, 197, 94, 0.12));
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 20px;
+    }
+    .score-big { font-size: 2.4em; font-weight: 900; color: var(--success); margin: 6px 0; }
+    .empty-state {
+      text-align: center; padding: 40px 20px; color: var(--muted);
+      background: var(--surface-2); border: 1px dashed var(--border); border-radius: 18px; line-height: 1.6;
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 899px) {
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .bottom-nav { display: grid; }
+      .workspace { padding: 16px; }
+      .quiz-topbar { padding: 10px 14px; gap: 10px; }
+      .quiz-footer { padding: 12px 16px; }
+      .quiz-footer-inner { justify-content: stretch; }
+      .quiz-footer-inner .cta-btn { width: 100%; }
+      .exam-grid { grid-template-columns: 1fr; }
+      .track-grid { grid-template-columns: 1fr; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .tex-fallback { font-family: monospace; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+    .short-keys { display: flex; gap: 8px; margin-top: 8px; }
+    .short-keys button { min-width: 52px; min-height: 44px; font-size: 1.15rem; font-weight: 800; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    @media (max-width: 899px) {
+      html, body { height: 100%; }
+      .app-shell { height: 100dvh; min-height: 0; }
+      .bottom-nav { padding-bottom: env(safe-area-inset-bottom); }
+      .quiz-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+      body.in-quiz .bottom-nav { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- DESKTOP / LAPTOP SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand" id="brand-desktop">
+        <div class="brand-icon">5'</div>
+        <span>Toán 5 Phút</span>
+      </div>
+
+      <div class="side-stats">
+        <div class="side-stats-hdr">
+          <span>🎯 Ôn thi 15p/ngày</span>
+          <span id="side-combo-min">0/15 phút</span>
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill" id="side-combo-bar"></div></div>
+        <div class="streak-row">
+          <span class="streak-lbl">🎓 TN THPT (10')</span>
+          <span class="streak-val" id="side-streak-tn">🔥 0 ngày</span>
+        </div>
+        <div class="streak-row">
+          <span class="streak-lbl">⚡ V-ACT (5')</span>
+          <span class="streak-val" id="side-streak-vact">🔥 0 ngày</span>
+        </div>
+        <div class="streak-row" style="border-top:1px solid var(--border); padding-top:6px; margin-top:2px;">
+          <span class="streak-lbl">📚 Theo lớp 10–12</span>
+          <span class="streak-val" id="side-streak-grade">🔥 0 ngày</span>
+        </div>
+      </div>
+
+      <div class="side-nav">
+        <a class="side-btn" href="index.html" style="text-decoration:none;">🏠 Trang chủ Trí Đức</a>
+        <button class="side-btn active" data-tab="home">
+          <span class="side-btn-left"><span>🏠</span><span>Luyện tập</span></span>
+        </button>
+        <button class="side-btn" data-tab="mistakes">
+          <span class="side-btn-left"><span>📓</span><span>Sổ lỗi sai</span></span>
+          <span class="badge-pill" id="side-mistake-badge">0</span>
+        </button>
+        <button class="side-btn" data-tab="customize">
+          <span class="side-btn-left"><span>🎨</span><span>Tuỳ chỉnh</span></span>
+        </button>
+        <button class="side-btn" data-tab="install">
+          <span class="side-btn-left"><span>📲</span><span>Cài đặt PWA</span></span>
+        </button>
+      </div>
+
+      <div class="kbd-hint">
+        <b>Phím tắt Laptop:</b><br/>
+        <kbd>1</kbd>–<kbd>4</kbd> chọn A, B, C, D<br/>
+        <kbd>Enter</kbd> kiểm tra / câu tiếp
+      </div>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <div class="main-col">
+      <!-- MOBILE HEADER -->
+      <header class="mobile-header">
+        <div class="brand" id="brand-mobile">
+          <div class="brand-icon">5'</div>
+          <span>Toán 5 Phút</span>
+        </div>
+        <div class="mobile-pill" id="mobile-combo-pill">🎯 0/15p hôm nay</div>
+      </header>
+
+      <!-- ACTIVE QUIZ TOPBAR -->
+      <div class="quiz-topbar" id="quiz-topbar">
+        <button class="exit-btn" id="btn-exit-quiz">← Thoát</button>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-txt" id="progress-txt">1/3</div>
+        <div class="timer-pill" id="timer-pill">⏱ 05:00</div>
+      </div>
+
+      <!-- SCROLLABLE WORKSPACE -->
+      <main class="workspace" id="workspace">
+        <div class="container" id="app-body"></div>
+      </main>
+
+      <!-- QUIZ FOOTER -->
+      <div class="quiz-footer" id="quiz-footer">
+        <div class="quiz-footer-inner">
+          <button class="cta-btn" id="main-btn" disabled>Kiểm tra đáp án (Enter)</button>
+        </div>
+      </div>
+
+      <!-- MOBILE BOTTOM NAV -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="home"><span class="nav-icon">🏠</span><span>Luyện tập</span></button>
+        <button class="nav-item" data-tab="mistakes">
+          <span class="nav-icon">📓</span><span>Sổ sai</span>
+          <span class="nav-badge" id="mobile-mistake-badge">0</span>
+        </button>
+        <button class="nav-item" data-tab="customize"><span class="nav-icon">🎨</span><span>Tuỳ chỉnh</span></button>
+        <button class="nav-item" data-tab="install"><span class="nav-icon">📲</span><span>Cài PWA</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. LỘ TRÌNH ÔN THI 15 PHÚT/NGÀY (TÁCH RIÊNG: TN THPT 10' + V-ACT 5')
+    // =========================================================
+    const EXAM_MODES = {
+      tnthpt: {
+        id: 'tnthpt',
+        streakKey: 'tnthpt',
+        cardClass: 'tn',
+        badge: 'TN THPT 2026 · 10 PHÚT',
+        badgeClass: 'b-tn',
+        name: 'Ôn thi Tốt nghiệp THPT',
+        desc: 'Cấu trúc chuẩn 2026: Phần II gồm 2 câu Đúng/Sai 4 ý (tối đa 2,0đ) + Phần III gồm 1 câu Trả lời ngắn (0,5đ).',
+        durationSec: 600,
+        minutes: 10,
+        scoringMode: 'tnthpt2026',
+        specs: ['⏱ 10 phút/phiên', 'Phần II: 2 câu Đ/S (2,0đ)', 'Phần III: 1 câu TLN (0,5đ)', 'Tổng tối đa 2,50đ'],
+        questions: [
+          {
+            id: 'tn26_p2_q1',
+            track: 'Ôn TN THPT 2026',
+            type: 'tf4',
+            typeLabel: 'Phần II · Câu 1 · Đúng / Sai 4 ý',
+            topic: 'Ứng dụng đạo hàm & Tích phân chuyển động',
+            maxScore: 1.0,
+            prompt: 'Một ô tô đang chạy với vận tốc $20\\text{ m/s}$ thì người lái đạp phanh. Kể từ thời điểm đó ($t = 0$), ô tô chuyển động chậm dần đều với vận tốc $v(t) = -4t + 20\\text{ (m/s)}$ cho đến khi dừng hẳn. Xét tính đúng sai của 4 khẳng định sau:',
+            items: [
+              { text: 'a) Thời điểm ô tô dừng hẳn là $t = 5$ giây.', ans: true },
+              { text: 'b) Gia tốc của ô tô trong quá trình phanh là $a(t) = 4\\text{ m/s}^2$.', ans: false },
+              { text: 'c) Quãng đường ô tô đi được trong $2$ giây đầu kể từ lúc đạp phanh là $32\\text{ m}$.', ans: true },
+              { text: 'd) Tổng quãng đường ô tô đi được từ lúc đạp phanh đến khi dừng hẳn là $50\\text{ m}$.', ans: true }
+            ],
+            explain: 'a) Đúng: $v(t) = 0 \\Leftrightarrow -4t + 20 = 0 \\Leftrightarrow t = 5\\text{ s}$. b) Sai: $a(t) = v\'(t) = -4\\text{ m/s}^2$ (chuyển động chậm dần đều có gia tốc âm). c) Đúng: $s_1 = \\int_0^2 (-4t + 20)\\,dt = \\left[-2t^2 + 20t\\right]_0^2 = 32\\text{ m}$. d) Đúng: $s = \\int_0^5 (-4t + 20)\\,dt = \\left[-2t^2 + 20t\\right]_0^5 = 50\\text{ m}$.',
+            trap: 'Thang điểm Phần II TN THPT 2026: Đúng 1 ý (+0,1đ), 2 ý (+0,25đ), 3 ý (+0,5đ), 4 ý (+1,0đ). Bẫy thường gặp: quên dấu trừ của gia tốc khi chậm dần đều.'
+          },
+          {
+            id: 'tn26_p2_q2',
+            track: 'Ôn TN THPT 2026',
+            type: 'tf4',
+            typeLabel: 'Phần II · Câu 2 · Đúng / Sai 4 ý',
+            topic: 'Hình học không gian Oxyz · Mặt cầu',
+            maxScore: 1.0,
+            prompt: 'Trong không gian $Oxyz$, cho mặt cầu $(S): (x - 1)^2 + (y + 2)^2 + (z - 2)^2 = 9$ và mặt phẳng $(P): 2x - y + 2z + 4 = 0$. Xét 4 khẳng định sau:',
+            items: [
+              { text: 'a) Mặt cầu $(S)$ có tâm $I(1; -2; 2)$ và bán kính $R = 3$.', ans: true },
+              { text: 'b) Khoảng cách từ tâm $I$ đến mặt phẳng $(P)$ bằng $4$.', ans: true },
+              { text: 'c) Mặt phẳng $(P)$ cắt mặt cầu $(S)$ theo giao tuyến là một đường tròn.', ans: false },
+              { text: 'd) Khoảng cách nhỏ nhất từ một điểm $M \\in (S)$ đến mặt phẳng $(P)$ bằng $1$.', ans: true }
+            ],
+            explain: 'a) Đúng: $I(1;-2;2)$ và $R = \\sqrt{9} = 3$. b) Đúng: $d(I,(P)) = \\frac{|2(1) - (-2) + 2(2) + 4|}{\\sqrt{2^2+(-1)^2+2^2}} = \\frac{12}{3} = 4$. c) Sai: Vì $d(I,(P)) = 4 > R = 3$ nên $(P)$ và $(S)$ không cắt nhau. d) Đúng: $d_{\\min} = d(I,(P)) - R = 4 - 3 = 1$.',
+            trap: 'Bẫy Oxyz: Đọc nhầm dấu tâm mặt cầu $(y+2)^2 \\Rightarrow y_I = -2$ hoặc kết luận cắt nhau khi $d > R$.'
+          },
+          {
+            id: 'tn26_p3_q1',
+            track: 'Ôn TN THPT 2026',
+            type: 'short',
+            typeLabel: 'Phần III · Câu 1 · Trả lời ngắn (0,5đ)',
+            topic: 'Tối ưu hóa thực tế · Đạo hàm',
+            maxScore: 0.5,
+            prompt: 'Một xưởng sản xuất cần làm một chiếc hộp hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (dm) và thể tích bằng $32\\text{ dm}^3$. Diện tích toàn phần nhỏ nhất của chiếc hộp (tính theo $\\text{dm}^2$) bằng bao nhiêu?',
+            answer: '48',
+            explain: 'Chiều cao hộp: $h = \\dfrac{32}{x^2}\\ (x > 0)$. Diện tích toàn phần không nắp: $S(x) = x^2 + 4xh = x^2 + \\dfrac{128}{x}$. Ta có $S\'(x) = 2x - \\dfrac{128}{x^2} = 0 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4\\text{ dm}$. Vậy $S_{\\min} = S(4) = 4^2 + \\dfrac{128}{4} = 48\\text{ dm}^2$.',
+            trap: 'Thang điểm Phần III TN THPT 2026: Đúng được +0,5 điểm, sai 0 điểm. Bẫy phổ biến: tính nhầm 2 mặt đáy ($2x^2$) dù đề ghi rõ hộp không nắp, hoặc điền nhầm cạnh $x = 4$ thay vì diện tích $48$.'
+          }
+        ]
+      },
+      vact: {
+        id: 'vact',
+        streakKey: 'vact',
+        cardClass: 'va',
+        badge: 'V-ACT HCM · 5 PHÚT',
+        badgeClass: 'b-va',
+        name: 'Ôn thi ĐGNL V-ACT',
+        desc: 'Tốc độ 75 giây/câu (4 câu trong 5 phút): Xác suất thực tế, Phần trăm kép, Phân tích số liệu và Tư duy logic.',
+        durationSec: 300,
+        minutes: 5,
+        scoringMode: 'standard',
+        specs: ['⏱ 5 phút/phiên', '4 câu chuẩn V-ACT', 'Nhịp 75 giây/câu'],
+        questions: [
+          {
+            id: 'va_q1', track: 'Ôn V-ACT', type: 'mcq', typeLabel: 'Tư duy toán học · V-ACT', topic: 'Xác suất thực tế', maxScore: 1.0,
+            prompt: 'Lớp có $40$ học sinh: $24$ bạn thích Toán, $20$ bạn thích Tin và $10$ bạn thích cả hai môn. Chọn ngẫu nhiên $1$ bạn, xác suất để bạn đó <b>không thích môn nào</b> là:',
+            options: ['$0{,}15$', '$0{,}25$', '$0{,}35$', '$0{,}10$'],
+            answer: 0,
+            explain: 'Số bạn thích ít nhất một môn: $|A \\cup B| = 24 + 20 - 10 = 34$. Số bạn không thích môn nào: $40 - 34 = 6 \\Rightarrow P = \\dfrac{6}{40} = 0{,}15$.',
+            trap: 'Bẫy V-ACT: Quên trừ đi phần giao $10$ bạn thích cả hai môn.'
+          },
+          {
+            id: 'va_q2', track: 'Ôn V-ACT', type: 'mcq', typeLabel: 'Tư duy logic · V-ACT', topic: 'Phần trăm kép', maxScore: 1.0,
+            prompt: 'Một cửa hàng giảm giá $20\\%$ một chiếc áo, sau đó giảm thêm $10\\%$ trên giá đã giảm. Tổng cộng chiếc áo được giảm bao nhiêu phần trăm so với giá ban đầu?',
+            options: ['$28\\%$', '$30\\%$', '$26\\%$', '$32\\%$'],
+            answer: 0,
+            explain: 'Giá sau hai lần giảm bằng $0{,}8 \\times 0{,}9 = 0{,}72 = 72\\%$ giá gốc $\\Rightarrow$ tổng mức giảm là $100\\% - 72\\% = 28\\%$.',
+            trap: 'Bẫy tâm lý: Cộng thẳng $20\\% + 10\\% = 30\\%$ là sai.'
+          },
+          {
+            id: 'va_q3', track: 'Ôn V-ACT', type: 'mcq', typeLabel: 'Phân tích số liệu · V-ACT', topic: 'Biến động doanh thu', maxScore: 1.0,
+            prompt: 'Doanh thu quý I của một cửa hàng là $200$ triệu đồng. Quý II tăng $25\\%$ so với quý I, sang quý III giảm $20\\%$ so với quý II. Doanh thu quý III là:',
+            options: ['$200$ triệu đồng', '$210$ triệu đồng', '$195$ triệu đồng', '$205$ triệu đồng'],
+            answer: 0,
+            explain: 'Quý II: $200 \\times 1{,}25 = 250$ triệu. Quý III: $250 \\times 0{,}8 = 200$ triệu đồng.',
+            trap: 'Bẫy đọc nhanh: Nghĩ rằng tăng $25\\%$ rồi giảm $20\\%$ vẫn còn lãi $5\\%$ ($210$ triệu).'
+          },
+          {
+            id: 'va_q4', track: 'Ôn V-ACT', type: 'mcq', typeLabel: 'Tư duy tổ hợp · V-ACT', topic: 'Đếm số trận đấu', maxScore: 1.0,
+            prompt: 'Một giải bóng đá học sinh có $6$ đội thi đấu vòng tròn một lượt (hai đội bất kỳ gặp nhau đúng $1$ trận). Tổng số trận đấu của giải là:',
+            options: ['$15$', '$30$', '$12$', '$21$'],
+            answer: 0,
+            explain: 'Mỗi cặp $2$ đội bất kỳ tạo thành $1$ trận đấu, nên số trận là $C_6^2 = \\dfrac{6 \\times 5}{2} = 15$ trận.',
+            trap: 'Bẫy quen thuộc: Quên chia $2$ nên chọn nhầm $6 \\times 5 = 30$ (đó là vòng tròn hai lượt).'
+          }
+        ]
+      }
+    };
+
+    // =========================================================
+    // 2. CHẾ ĐỘ LUYỆN THEO LỚP 10 / 11 / 12 (TÁCH RIÊNG)
+    // =========================================================
+    const GRADE_TRACKS = {
+      grade10: {
+        id: 'grade10', streakKey: 'grade', badge: 'LỚP 10', badgeClass: 'b-10',
+        name: 'Toán 10 · GDPT 2018',
+        desc: 'Tập hợp số thực, Parabol bậc hai, Định lý Côsin.',
+        questions: [
+          {
+            id: 'g10_q1', track: 'Toán 10', type: 'mcq', typeLabel: 'Trắc nghiệm · 1 lựa chọn', topic: 'Tập hợp số thực', maxScore: 1.0,
+            prompt: 'Cho hai tập hợp $A = (-2; 3]$ và $B = [1; 5)$. Tập hợp $A \\cap B$ là:',
+            options: ['$[1; 3]$', '$(-2; 5)$', '$[1; 3)$', '$(1; 3]$'],
+            answer: 0,
+            explain: 'Giao $A \\cap B$ gồm các phần tử thuộc cả hai tập: $1 \\le x \\le 3 \\Rightarrow A \\cap B = [1; 3]$.',
+            trap: 'Bẫy phổ biến: Nhầm giao $\\cap$ với hợp $\\cup$ hoặc quên ngoặc vuông tại $1$ và $3$.'
+          },
+          {
+            id: 'g10_q2', track: 'Toán 10', type: 'tf4', typeLabel: 'Đúng / Sai 4 ý · GDPT 2018', topic: 'Hàm số bậc hai', maxScore: 1.0,
+            prompt: 'Cho parabol $(P): y = x^2 - 4x + 3$. Xét tính đúng sai của 4 khẳng định:',
+            items: [
+              { text: 'a) Tọa độ đỉnh của $(P)$ là $I(2; -1)$.', ans: true },
+              { text: 'b) Trục đối xứng của $(P)$ là đường thẳng $x = -2$.', ans: false },
+              { text: 'c) Hàm số nghịch biến trên khoảng $(-\\infty; 2)$.', ans: true },
+              { text: 'd) $(P)$ cắt trục hoành tại hai điểm $x = 1$ và $x = 3$.', ans: true }
+            ],
+            explain: 'Đỉnh $x_I = -\\frac{b}{2a} = 2, y_I = -1$. Trục đối xứng là $x = 2$ (b sai). Do $a = 1 > 0$ nên nghịch biến trên $(-\\infty; 2)$ và có nghiệm $x = 1, x = 3$.',
+            trap: 'Bẫy dấu trừ: Quên dấu trừ trong công thức $x_I = -\\frac{b}{2a}$ khi $b < 0$.'
+          },
+          {
+            id: 'g10_q3', track: 'Toán 10', type: 'short', typeLabel: 'Trả lời ngắn · GDPT 2018', topic: 'Định lý Côsin', maxScore: 1.0,
+            prompt: 'Cho tam giác $ABC$ có $AB = 3$, $AC = 8$ và $\\widehat{A} = 60^\\circ$. Độ dài cạnh $BC$ bằng bao nhiêu?',
+            answer: '7',
+            explain: '$BC^2 = 3^2 + 8^2 - 2\\cdot 3\\cdot 8\\cdot\\cos 60^\\circ = 9 + 64 - 24 = 49 \\Rightarrow BC = 7$.',
+            trap: 'Bẫy quen thuộc: Tính ra $BC^2 = 49$ rồi điền luôn 49 mà quên khai căn!'
+          }
+        ]
+      },
+      grade11: {
+        id: 'grade11', streakKey: 'grade', badge: 'LỚP 11', badgeClass: 'b-11',
+        name: 'Toán 11 · GDPT 2018',
+        desc: 'Cấp số cộng, Hình chóp 3D, Phương trình Logarit.',
+        questions: [
+          {
+            id: 'g11_q1', track: 'Toán 11', type: 'mcq', typeLabel: 'Trắc nghiệm · 1 lựa chọn', topic: 'Cấp số cộng', maxScore: 1.0,
+            prompt: 'Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 3$. Giá trị $u_{10}$ bằng:',
+            options: ['$29$', '$32$', '$27$', '$30$'],
+            answer: 0,
+            explain: '$u_{10} = u_1 + 9d = 2 + 9 \\cdot 3 = 29$.',
+            trap: 'Bẫy kinh điển: Tính nhầm $u_1 + 10d = 32$ thay vì $(n - 1)d = 9d$.'
+          },
+          {
+            id: 'g11_q2', track: 'Toán 11', type: 'tf4', typeLabel: 'Đúng / Sai 4 ý · GDPT 2018', topic: 'Hình chóp S.ABCD', maxScore: 1.0,
+            prompt: 'Cho hình chóp $S.ABCD$ đáy vuông cạnh $a$, $SA \\perp (ABCD)$ và $SA = a\\sqrt{3}$. Xét 4 mệnh đề:',
+            items: [
+              { text: 'a) $BC \\perp (SAB)$.', ans: true },
+              { text: 'b) $d\\big(A, (SBC)\\big) = \\dfrac{a\\sqrt{3}}{2}$.', ans: true },
+              { text: 'c) Góc giữa $SC$ và $(ABCD)$ là $\\widehat{SCA}$.', ans: true },
+              { text: 'd) $CD \\perp (SAB)$.', ans: false }
+            ],
+            explain: 'a, b, c) Đúng. d) Sai vì $CD \\parallel AB \\Rightarrow CD \\parallel (SAB)$ chứ không vuông góc.',
+            trap: 'Bẫy hình không gian: Nhầm $CD \\perp (SAB)$ thay vì $CD \\perp (SAD)$.'
+          },
+          {
+            id: 'g11_q3', track: 'Toán 11', type: 'short', typeLabel: 'Trả lời ngắn · GDPT 2018', topic: 'Logarit', maxScore: 1.0,
+            prompt: 'Nghiệm của phương trình $\\log_2(x - 1) = 3$ là bao nhiêu?',
+            answer: '9',
+            explain: 'Điều kiện $x > 1$. $x - 1 = 2^3 = 8 \\Leftrightarrow x = 9$.',
+            trap: 'Bẫy quen thuộc: Tính nhầm $2^3 = 6$ hoặc quên chuyển vế $-1$.'
+          }
+        ]
+      },
+      grade12: {
+        id: 'grade12', streakKey: 'grade', badge: 'LỚP 12', badgeClass: 'b-12',
+        name: 'Toán 12 · Luyện theo bài',
+        desc: 'Cực trị hàm số, Tọa độ Oxyz, Ứng dụng đạo hàm.',
+        questions: [
+          {
+            id: 'g12_q1', track: 'Toán 12', type: 'mcq', typeLabel: 'Trắc nghiệm · 1 lựa chọn', topic: 'Cực trị hàm số', maxScore: 1.0,
+            prompt: 'Cho hàm số $y = x^3 - 3x + 2$. <b>Giá trị cực tiểu</b> của hàm số đã cho bằng:',
+            options: ['$0$', '$1$', '$4$', '$-1$'],
+            answer: 0,
+            explain: '$y\' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1$. Tại $x = 1$ có $y\'\'(1) = 6 > 0 \\Rightarrow y_{\\text{CT}} = y(1) = 0$.',
+            trap: 'Bẫy đọc đề: Nhầm điểm cực tiểu $x_{\\text{CT}} = 1$ với giá trị cực tiểu $y_{\\text{CT}} = 0$.'
+          },
+          {
+            id: 'g12_q2', track: 'Toán 12', type: 'tf4', typeLabel: 'Đúng / Sai 4 ý · GDPT 2018', topic: 'Hình học Oxyz', maxScore: 1.0,
+            prompt: 'Trong $Oxyz$, cho mặt phẳng $(P): 2x - y + 2z - 6 = 0$ và $A(2; 0; 4)$. Xét 4 khẳng định:',
+            items: [
+              { text: 'a) Một vectơ pháp tuyến của $(P)$ là $\\vec{n} = (2; -1; 2)$.', ans: true },
+              { text: 'b) Mặt phẳng $(P)$ đi qua điểm $M(3; 0; 0)$.', ans: true },
+              { text: 'c) Khoảng cách từ $A$ đến $(P)$ bằng $2$.', ans: true },
+              { text: 'd) Đường thẳng qua $A$ vuông góc với $(P)$ có VTCP $\\vec{u} = (2; 1; 2)$.', ans: false }
+            ],
+            explain: 'a, b) Đúng. c) $d(A,(P)) = \\frac{|4 - 0 + 8 - 6|}{3} = 2$ (Đúng). d) Sai vì VTCP phải cùng phương $\\vec{n} = (2; -1; 2)$.',
+            trap: 'Bẫy Oxyz: Đọc sót dấu trừ của hệ số $y$ trong phương trình mặt phẳng.'
+          },
+          {
+            id: 'g12_q3', track: 'Toán 12', type: 'short', typeLabel: 'Trả lời ngắn · GDPT 2018', topic: 'Bài toán chuyển động', maxScore: 1.0,
+            prompt: 'Một vật chuyển động theo quy luật $s(t) = -t^3 + 6t^2$ (m). Vận tốc lớn nhất của vật bằng bao nhiêu $\\text{m/s}$?',
+            answer: '12',
+            explain: '$v(t) = s\'(t) = -3t^2 + 12t = -3(t-2)^2 + 12 \\le 12$ tại $t = 2\\text{ s}$.',
+            trap: 'Bẫy quen thuộc: Tìm ra $t = 2$ rồi điền nhầm 2 thay vì $v(2) = 12$.'
+          }
+        ]
+      }
+    };
+
+    const ALL_Q_MAP = {};
+    [...Object.values(EXAM_MODES), ...Object.values(GRADE_TRACKS)].forEach(t => {
+      t.questions.forEach(q => { ALL_Q_MAP[q.id] = q; });
+    });
+
+    // =========================================================
+    // USER PREFERENCES + INDEPENDENT STREAKS STORAGE
+    // =========================================================
+    const LS_PREFS = 'toan5m_v3_prefs';
+    const LS_MISTAKES = 'toan5m_v2_mistakes';
+    const LS_STREAKS_V4 = 'toan5m_v4_streaks';
+    const LS_OLD_STREAK = 'toan5m_v2_streak';
+    const LS_OLD_TODAY = 'toan5m_v2_last_day';
+
+    const store = {
+      get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+      getRaw(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    let prefs = Object.assign(
+      { theme: 'dark', fontSize: 16, layout: 'auto', durationSec: 300 },
+      store.get(LS_PREFS, {})
+    );
+
+    function applyPrefs() {
+      document.documentElement.setAttribute('data-theme', prefs.theme);
+      document.documentElement.style.setProperty('--base-fs', prefs.fontSize + 'px');
+      document.body.classList.toggle('force-mobile', prefs.layout === 'mobile');
+      const themeColor = prefs.theme === 'light' ? '#ffffff' : (prefs.theme === 'emerald' ? '#061c17' : '#0f172a');
+      document.getElementById('meta-theme-color').setAttribute('content', themeColor);
+      store.set(LS_PREFS, prefs);
+    }
+    applyPrefs();
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function yesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function loadStreaks() {
+      const saved = store.get(LS_STREAKS_V4, null);
+      if (saved && saved.tnthpt && saved.vact && saved.grade) return saved;
+      return {
+        tnthpt: { count: 0, lastDay: '' },
+        vact: { count: 0, lastDay: '' },
+        grade: {
+          count: Number(store.getRaw(LS_OLD_STREAK, 0)) || 0,
+          lastDay: store.getRaw(LS_OLD_TODAY, '')
+        }
+      };
+    }
+
+    let streaks = loadStreaks();
+
+    function saveStreaks() {
+      store.set(LS_STREAKS_V4, streaks);
+      updateBadges();
+    }
+
+    function streakDisplay(key) {
+      const st = streaks[key];
+      if (!st) return 0;
+      return (st.lastDay === todayKey() || st.lastDay === yesterdayKey()) ? st.count : 0;
+    }
+    function isDoneToday(key) {
+      return streaks[key] && streaks[key].lastDay === todayKey();
+    }
+
+    function recordStreak(key) {
+      if (!key || !streaks[key]) return false;
+      const t = todayKey();
+      if (streaks[key].lastDay === t) return false;
+      streaks[key].count = (streaks[key].lastDay === yesterdayKey()) ? streaks[key].count + 1 : 1;
+      streaks[key].lastDay = t;
+      saveStreaks();
+      return true;
+    }
+
+    function getExamComboMinutes() {
+      let mins = 0;
+      if (isDoneToday('tnthpt')) mins += 10;
+      if (isDoneToday('vact')) mins += 5;
+      return mins;
+    }
+
+    let mistakes = store.get(LS_MISTAKES, []).filter(m => m && ALL_Q_MAP[m.id]);
+
+    function saveMistakes() {
+      store.set(LS_MISTAKES, mistakes);
+      updateBadges();
+    }
+    function addMistake(qId) {
+      const ex = mistakes.find(m => m.id === qId);
+      const nowStr = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      if (ex) { ex.wrongCount += 1; ex.savedAt = nowStr; }
+      else mistakes.unshift({ id: qId, wrongCount: 1, savedAt: nowStr });
+      saveMistakes();
+    }
+    function removeMistake(qId) {
+      mistakes = mistakes.filter(m => m.id !== qId);
+      saveMistakes();
+    }
+
+    function updateBadges() {
+      const mins = getExamComboMinutes();
+      const tnDone = isDoneToday('tnthpt');
+      const vaDone = isDoneToday('vact');
+      const grDone = isDoneToday('grade');
+
+      document.getElementById('side-combo-min').textContent = `${mins}/15 phút`;
+      document.getElementById('side-combo-bar').style.width = `${(mins / 15) * 100}%`;
+
+      const tnEl = document.getElementById('side-streak-tn');
+      tnEl.textContent = `${tnDone ? '✅' : '🔥'} ${streakDisplay('tnthpt')} ngày`;
+      tnEl.classList.toggle('done', tnDone);
+
+      const vaEl = document.getElementById('side-streak-vact');
+      vaEl.textContent = `${vaDone ? '✅' : '🔥'} ${streakDisplay('vact')} ngày`;
+      vaEl.classList.toggle('done', vaDone);
+
+      const grEl = document.getElementById('side-streak-grade');
+      grEl.textContent = `${grDone ? '✅' : '🔥'} ${streakDisplay('grade')} ngày`;
+      grEl.classList.toggle('done', grDone);
+
+      const mobPill = document.getElementById('mobile-combo-pill');
+      mobPill.textContent = mins === 15 ? '✅ 15/15p ôn thi' : `🎯 ${mins}/15p ôn thi`;
+      mobPill.style.color = mins === 15 ? 'var(--success)' : '#fb923c';
+
+      ['side-mistake-badge', 'mobile-mistake-badge'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = mistakes.length;
+        el.classList.toggle('show', mistakes.length > 0);
+      });
+    }
+
+    // PWA Install Hook
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (currentTab === 'install') renderInstallTab();
+    });
+
+    // =========================================================
+    // ROUTER & QUIZ STATE
+    // =========================================================
+    const bodyEl = document.getElementById('app-body');
+    const workspaceEl = document.getElementById('workspace');
+    const quizTopbar = document.getElementById('quiz-topbar');
+    const quizFooter = document.getElementById('quiz-footer');
+    const mainBtn = document.getElementById('main-btn');
+    const progressFill = document.getElementById('progress-fill');
+    const progressTxt = document.getElementById('progress-txt');
+    const timerPill = document.getElementById('timer-pill');
+
+    let currentTab = 'home';
+    let inQuiz = false;
+    let sessionQueue = [];
+    let sessionTitle = '';
+    let sessionStreakKey = null;
+    let sessionScoringMode = 'standard';
+    let sessionDurationSec = 300;
+    let isRemediation = false;
+    let qIndex = 0;
+    let totalScore = 0;
+    let maxTotalScore = 0;
+    let sessionResults = [];
+    let checked = false;
+    let selectedMcq = null;
+    let selectedTf = [null, null, null, null];
+    let shortVal = '';
+    let secondsLeft = 300;
+    let timerId = null;
+
+    function parseNum(v) {
+      const t = String(v).trim().replace(/[\u2212\u2013]/g, '-').replace(/\s+/g, '').replace(',', '.');
+      return /^[+-]?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
+    }
+
+    function fmtScore(num) {
+      return Number(num).toFixed(2).replace('.', ',');
+    }
+
+    function texify(html) {
+      const ok = typeof katex !== 'undefined';
+      return String(html).replace(/\$([^$]+)\$/g, (_, tex) => ok
+        ? katex.renderToString(tex, { throwOnError: false, displayMode: false })
+        : '<code class="tex-fallback">' + esc(tex) + '</code>'
+      );
+    }
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function prepareQ(q) {
+      if (q.type !== 'mcq' || !Array.isArray(q.options)) return q;
+      const idx = q.options.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+      return { ...q, options: idx.map(i => q.options[i]), answer: idx.indexOf(q.answer) };
+    }
+
+    function recordZero(q) {
+      sessionResults.push({ topic: q.topic, label: q.typeLabel, earned: 0, maxScore: q.maxScore ?? 1.0, isPerfect: false });
+      addMistake(q.id);
+    }
+
+    function onTimeUp() {
+      if (!inQuiz) return;
+      stopTimer();
+      timerPill.textContent = '⏱ 00:00';
+      let from = qIndex;
+      if (!checked) {
+        const q = sessionQueue[qIndex];
+        const canCheck = q && ((q.type === 'mcq' && selectedMcq !== null) ||
+          (q.type === 'tf4' && selectedTf.every(x => x !== null)) ||
+          (q.type === 'short' && Number.isFinite(parseNum(shortVal))));
+        if (canCheck) { checkCurrent(); from = qIndex + 1; }
+      } else {
+        from = qIndex + 1;
+      }
+      for (let i = from; i < sessionQueue.length; i++) recordZero(sessionQueue[i]);
+      renderSummary();
+    }
+
+    function startTimer(durationSec) {
+      stopTimer();
+      if (durationSec === 0) {
+        timerPill.textContent = '⏱ Tự do';
+        return;
+      }
+      secondsLeft = durationSec;
+      const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      timerPill.textContent = `⏱ ${fmt(secondsLeft)}`;
+      const deadline = Date.now() + durationSec * 1000;
+      const tick = () => {
+        secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        timerPill.textContent = `⏱ ${fmt(secondsLeft)}`;
+        if (secondsLeft === 0) onTimeUp();
+      };
+      timerId = setInterval(tick, 500);
+      document.addEventListener('visibilitychange', tick);
+    }
+
+    function setNavActive(tab) {
+      currentTab = tab;
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+    }
+
+    function renderHome() {
+      inQuiz = false; document.body.classList.remove('in-quiz');
+      stopTimer();
+      setNavActive('home');
+      quizTopbar.classList.remove('show');
+      quizFooter.classList.remove('show');
+
+      const comboMins = getExamComboMinutes();
+      const tnDone = isDoneToday('tnthpt');
+      const vaDone = isDoneToday('vact');
+      const grDone = isDoneToday('grade');
+      const gradeDurLabel = prefs.durationSec === 0 ? 'Tự do' : `${prefs.durationSec / 60} phút/phiên`;
+
+      bodyEl.innerHTML = `
+        <!-- PHẦN 1: LỘ TRÌNH ÔN THI 15 PHÚT/NGÀY (TÁCH RIÊNG) -->
+        <div class="combo-card">
+          <div class="combo-top">
+            <div>
+              <div class="hero-title">🔥 Lộ trình Ôn thi 15 phút mỗi ngày</div>
+              <div class="hero-sub">Gồm 2 phần tách biệt với <b>streak riêng</b>: <b>10 phút Tốt nghiệp THPT 2026</b> + <b>5 phút ĐGNL V-ACT</b>. Duy trì đều mỗi ngày để giữ phong độ phòng thi.</div>
+            </div>
+            <div class="goal-chip ${comboMins === 15 ? 'done' : ''}">
+              ${comboMins === 15 ? '✅ Đủ 15/15 phút hôm nay' : `⏱ Hôm nay: ${comboMins}/15 phút`}
+            </div>
+          </div>
+          <div class="combo-bar-wrap">
+            <div class="combo-bar"><div class="combo-bar-fill" style="width:${(comboMins / 15) * 100}%"></div></div>
+            <div class="combo-meta">
+              <span>${tnDone ? '✅' : '⬜'} TN THPT 2026 (10 phút)</span>
+              <span>${vaDone ? '✅' : '⬜'} ĐGNL V-ACT (5 phút)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-grid">
+          ${Object.values(EXAM_MODES).map(m => {
+            const done = isDoneToday(m.streakKey);
+            const sCount = streaks[m.streakKey].count;
+            return `
+              <button class="exam-card ${m.cardClass}" data-exam="${m.id}">
+                <div class="card-top-row">
+                  <span class="track-badge ${m.badgeClass}">${m.badge}</span>
+                  <span class="streak-pill ${done ? 'done' : ''}">${done ? '✅' : '🔥'} Streak: ${sCount} ngày</span>
+                </div>
+                <div class="track-name">${m.name}</div>
+                <div class="track-desc">${m.desc}</div>
+                <div class="exam-specs">
+                  ${m.specs.map(sp => `<span class="spec-chip">${sp}</span>`).join('')}
+                </div>
+                <div class="track-cta">${done ? 'Luyện lại phiên này →' : `Bắt đầu phiên ${m.minutes} phút →`}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- PHẦN 2: LUYỆN THEO LỚP 10 / 11 / 12 (TÁCH RIÊNG) -->
+        <div class="section-head">
+          <div class="section-lbl">📚 Luyện theo lớp 10 · 11 · 12 (GDPT 2018 · ${gradeDurLabel})</div>
+          <div class="section-streak">${grDone ? '✅' : '🔥'} Streak lớp: ${streaks.grade.count} ngày</div>
+        </div>
+        <div class="track-grid">
+          ${Object.values(GRADE_TRACKS).map(t => `
+            <button class="track-card" data-grade="${t.id}">
+              <span class="track-badge ${t.badgeClass}">${t.badge}</span>
+              <div class="track-name">${t.name}</div>
+              <div class="track-desc">${t.desc}</div>
+              <div class="track-cta">Bắt đầu luyện →</div>
+            </button>
+          `).join('')}
+        </div>
+
+        ${mistakes.length > 0 ? `
+          <button class="cta-btn next full" id="home-fix-btn">
+            📓 Ôn lại ngay ${mistakes.length} câu trong Sổ lỗi sai
+          </button>
+        ` : ''}
+      `;
+
+      bodyEl.querySelectorAll('[data-exam]').forEach(c => c.addEventListener('click', () => startExamSession(c.dataset.exam)));
+      bodyEl.querySelectorAll('[data-grade]').forEach(c => c.addEventListener('click', () => startGradeSession(c.dataset.grade)));
+      const fb = document.getElementById('home-fix-btn');
+      if (fb) fb.addEventListener('click', startMistakeSession);
+    }
+
+    function startExamSession(examId) {
+      const m = EXAM_MODES[examId];
+      sessionQueue = m.questions.map(prepareQ);
+      sessionTitle = m.name;
+      sessionStreakKey = m.streakKey;
+      sessionScoringMode = m.scoringMode;
+      sessionDurationSec = m.durationSec;
+      isRemediation = false;
+      qIndex = 0; totalScore = 0;
+      maxTotalScore = sessionQueue.reduce((acc, q) => acc + (q.maxScore ?? 1.0), 0);
+      sessionResults = [];
+      inQuiz = true; document.body.classList.add('in-quiz');
+      startTimer(sessionDurationSec);
+      renderQuestion();
+    }
+
+    function startGradeSession(trackId) {
+      const t = GRADE_TRACKS[trackId];
+      sessionQueue = t.questions.map(prepareQ);
+      sessionTitle = t.name;
+      sessionStreakKey = 'grade';
+      sessionScoringMode = 'standard';
+      sessionDurationSec = prefs.durationSec;
+      isRemediation = false;
+      qIndex = 0; totalScore = 0;
+      maxTotalScore = sessionQueue.reduce((acc, q) => acc + (q.maxScore ?? 1.0), 0);
+      sessionResults = [];
+      inQuiz = true; document.body.classList.add('in-quiz');
+      startTimer(sessionDurationSec);
+      renderQuestion();
+    }
+
+    function startMistakeSession() {
+      if (mistakes.length === 0) return;
+      sessionQueue = mistakes.map(m => ALL_Q_MAP[m.id]).filter(Boolean).map(prepareQ);
+      if (sessionQueue.length === 0) return;
+      sessionTitle = 'Ôn Sổ Lỗi Sai';
+      sessionStreakKey = null;
+      sessionScoringMode = 'standard';
+      sessionDurationSec = prefs.durationSec;
+      isRemediation = true;
+      qIndex = 0; totalScore = 0;
+      maxTotalScore = sessionQueue.reduce((acc, q) => acc + (q.maxScore ?? 1.0), 0);
+      sessionResults = [];
+      inQuiz = true; document.body.classList.add('in-quiz');
+      startTimer(sessionDurationSec);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = sessionQueue[qIndex];
+      const qMax = q.maxScore ?? 1.0;
+      checked = false; selectedMcq = null; selectedTf = [null, null, null, null]; shortVal = '';
+
+      quizTopbar.classList.add('show');
+      quizFooter.classList.add('show');
+      progressFill.style.width = `${((qIndex + 1) / sessionQueue.length) * 100}%`;
+      progressTxt.textContent = `${sessionTitle} · ${qIndex + 1}/${sessionQueue.length}`;
+
+      mainBtn.className = 'cta-btn';
+      mainBtn.textContent = 'Kiểm tra đáp án (Enter)';
+      mainBtn.disabled = true;
+
+      let rubricHtml = '';
+      if (sessionScoringMode === 'tnthpt2026') {
+        if (q.type === 'tf4') {
+          rubricHtml = `<div class="rubric-note">📐 <b>Thang điểm Phần II (TN THPT 2026):</b> Đúng 1 ý = <b>0,10đ</b> · Đúng 2 ý = <b>0,25đ</b> · Đúng 3 ý = <b>0,50đ</b> · Đúng cả 4 ý = <b>1,00đ</b>.</div>`;
+        } else if (q.type === 'short') {
+          rubricHtml = `<div class="rubric-note">📐 <b>Thang điểm Phần III (TN THPT 2026):</b> Trả lời đúng = <b>0,50đ</b> · Sai = <b>0,00đ</b>.</div>`;
+        }
+      }
+
+      let interactiveHtml = '';
+      if (q.type === 'mcq') {
+        const keys = ['A', 'B', 'C', 'D'];
+        interactiveHtml = `<div class="options-grid">` + q.options.map((opt, idx) => `
+          <button class="opt-btn" data-idx="${idx}">
+            <span class="opt-key">${keys[idx]}</span>
+            <span>${texify(opt)}</span>
+          </button>
+        `).join('') + `</div>`;
+      } else if (q.type === 'tf4') {
+        interactiveHtml = `<div class="tf-list">` + q.items.map((item, idx) => `
+          <div class="tf-row" id="tf-row-${idx}">
+            <div class="tf-stmt">${texify(item.text)}</div>
+            <div class="tf-btns">
+              <button class="tf-choice" data-tf="${idx}" data-val="true">Đúng</button>
+              <button class="tf-choice" data-tf="${idx}" data-val="false">Sai</button>
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      } else if (q.type === 'short') {
+        interactiveHtml = `
+          <div>
+            <input type="text" inputmode="decimal" class="short-input" id="short-input" placeholder="Nhập đáp án số..." autofocus />
+            <div class="short-keys">
+              <button type="button" id="key-minus" aria-label="Dấu trừ">−</button>
+              <button type="button" id="key-comma" aria-label="Dấu phẩy thập phân">,</button>
+            </div>
+            <div class="short-hint">Nhập số rồi bấm nút Kiểm tra (số thập phân dùng dấu phẩy, ví dụ 0,15)</div>
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="q-meta">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="q-type-tag">${q.typeLabel}</span>
+            ${sessionScoringMode === 'tnthpt2026' ? `<span class="q-score-tag">Tối đa ${fmtScore(qMax)}đ</span>` : ''}
+          </div>
+          <span class="q-topic">${q.track} · ${q.topic}</span>
+        </div>
+        ${rubricHtml}
+        <div class="q-card">${texify(q.prompt)}</div>
+        ${interactiveHtml}
+        <div id="feedback-slot"></div>
+      `;
+
+      if (q.type === 'mcq') {
+        bodyEl.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => selectMcq(Number(btn.dataset.idx)));
+        });
+      } else if (q.type === 'tf4') {
+        bodyEl.querySelectorAll('.tf-choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (checked) return;
+            const i = Number(btn.dataset.tf);
+            const v = btn.dataset.val === 'true';
+            selectedTf[i] = v;
+            const row = document.getElementById(`tf-row-${i}`);
+            row.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('active-t', 'active-f'));
+            btn.classList.add(v ? 'active-t' : 'active-f');
+            mainBtn.disabled = selectedTf.some(x => x === null);
+          });
+        });
+      } else if (q.type === 'short') {
+        const inp = document.getElementById('short-input');
+        inp.focus();
+        const syncShort = () => {
+          shortVal = inp.value.trim();
+          mainBtn.disabled = !Number.isFinite(parseNum(shortVal));
+        };
+        inp.addEventListener('input', syncShort);
+        document.getElementById('key-minus').addEventListener('click', () => {
+          inp.value = inp.value.trim().startsWith('-') ? inp.value.replace('-', '') : '-' + inp.value.trim();
+          syncShort(); inp.focus();
+        });
+        document.getElementById('key-comma').addEventListener('click', () => {
+          if (!inp.value.includes(',') && !inp.value.includes('.')) inp.value += ',';
+          syncShort(); inp.focus();
+        });
+      }
+      workspaceEl.scrollTop = 0;
+    }
+
+    function selectMcq(idx) {
+      if (checked) return;
+      selectedMcq = idx;
+      bodyEl.querySelectorAll('.opt-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+      mainBtn.disabled = false;
+    }
+
+    function checkCurrent() {
+      const q = sessionQueue[qIndex];
+      const qMax = q.maxScore ?? 1.0;
+      checked = true;
+      let earned = 0, isPerfect = false, titleMsg = '';
+
+      if (q.type === 'mcq') {
+        isPerfect = selectedMcq === q.answer;
+        earned = isPerfect ? qMax : 0.0;
+        bodyEl.querySelectorAll('.opt-btn').forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.answer) btn.classList.add('correct');
+          else if (idx === selectedMcq) btn.classList.add('wrong');
+        });
+        titleMsg = isPerfect ? `✅ Chính xác! (+${fmtScore(earned)} điểm)` : '❌ Chưa đúng — Đã lưu vào Sổ lỗi sai!';
+      } else if (q.type === 'tf4') {
+        let c = 0;
+        q.items.forEach((item, idx) => {
+          const row = document.getElementById(`tf-row-${idx}`);
+          row.querySelectorAll('.tf-choice').forEach(b => b.disabled = true);
+          if (selectedTf[idx] === item.ans) { c++; row.classList.add('correct'); }
+          else row.classList.add('wrong');
+        });
+        const scale = [0, 0.1, 0.25, 0.5, 1.0];
+        earned = scale[c]; isPerfect = c === 4;
+        titleMsg = isPerfect
+          ? '✅ Đúng trọn 4/4 ý! (+1,00 điểm)'
+          : `⚠️ Đúng ${c}/4 ý (+${fmtScore(earned)}đ) — Đã lưu vào Sổ lỗi sai!`;
+      } else if (q.type === 'short') {
+        const inp = document.getElementById('short-input');
+        inp.disabled = true;
+        isPerfect = Math.abs(parseNum(shortVal) - parseNum(q.answer)) < 0.001;
+        earned = isPerfect ? qMax : 0.0;
+        inp.style.borderColor = isPerfect ? '#22c55e' : '#ef4444';
+        titleMsg = isPerfect
+          ? `✅ Chính xác tuyệt đối! (+${fmtScore(earned)} điểm)`
+          : `❌ Đáp án đúng là ${String(q.answer).replace('.', ',')} (+0,00đ) — Đã lưu vào Sổ lỗi sai!`;
+      }
+
+      if (!isPerfect) addMistake(q.id);
+      else if (isRemediation) { removeMistake(q.id); titleMsg = '🎉 Tuyệt vời! Đã gỡ khỏi Sổ lỗi sai!'; }
+
+      totalScore += earned;
+      sessionResults.push({ topic: q.topic, label: q.typeLabel, earned, maxScore: qMax, isPerfect });
+
+      document.getElementById('feedback-slot').innerHTML = `
+        <div class="feedback-box ${isPerfect ? 'ok' : 'bad'}">
+          <div class="fb-title">${titleMsg}</div>
+          <div>${texify(q.explain)}</div>
+          <div class="fb-trap">${texify(q.trap)}</div>
+        </div>
+      `;
+
+      mainBtn.className = 'cta-btn next';
+      mainBtn.textContent = qIndex < sessionQueue.length - 1 ? 'Câu tiếp theo (Enter) →' : 'Hoàn thành phiên 🎉';
+      mainBtn.disabled = false;
+      workspaceEl.scrollTop = workspaceEl.scrollHeight;
+    }
+
+    function renderSummary() {
+      inQuiz = false; document.body.classList.remove('in-quiz');
+      stopTimer();
+      quizTopbar.classList.remove('show');
+      quizFooter.classList.remove('show');
+
+      let streakMsg = '';
+      if (sessionStreakKey) {
+        recordStreak(sessionStreakKey);
+        const sLabels = {
+          tnthpt: 'Streak Ôn TN THPT 2026',
+          vact: 'Streak Ôn V-ACT',
+          grade: 'Streak Luyện theo lớp 10–12'
+        };
+        streakMsg = `${sLabels[sessionStreakKey]}: <b>🔥 ${streaks[sessionStreakKey].count} ngày liên tiếp</b>`;
+      } else {
+        streakMsg = `Sổ lỗi sai còn lại: <b>${mistakes.length} câu</b>`;
+      }
+
+      const comboMins = getExamComboMinutes();
+      let nextExamCta = '';
+      if (sessionStreakKey === 'tnthpt' && !isDoneToday('vact')) {
+        nextExamCta = `<button class="cta-btn warm" id="btn-next-exam" data-go-exam="vact">⚡ Làm tiếp Ôn V-ACT (5 phút) để đủ 15p/ngày →</button>`;
+      } else if (sessionStreakKey === 'vact' && !isDoneToday('tnthpt')) {
+        nextExamCta = `<button class="cta-btn warm" id="btn-next-exam" data-go-exam="tnthpt">🎓 Làm tiếp Ôn TN THPT (10 phút) để đủ 15p/ngày →</button>`;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="summary-hero">
+          <div style="font-size:12px; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.08em;">${sessionTitle} · Hoàn tất</div>
+          <div class="score-big">${fmtScore(totalScore)} / ${fmtScore(maxTotalScore)} đ</div>
+          <div style="font-size:0.94em; color:var(--muted); margin-bottom:4px;">${streakMsg}</div>
+          ${(sessionStreakKey === 'tnthpt' || sessionStreakKey === 'vact') ? `
+            <div style="font-size:0.86em; color:${comboMins === 15 ? 'var(--success)' : 'var(--accent)'}; font-weight:800;">
+              ${comboMins === 15 ? '🏆 Đã hoàn thành đủ 15/15 phút ôn thi hôm nay!' : `🎯 Tiến độ ôn thi hôm nay: ${comboMins}/15 phút`}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="section-lbl">Chi tiết từng câu${sessionScoringMode === 'tnthpt2026' ? ' · Thang điểm TN THPT 2026' : ''}</div>
+        ${sessionResults.map(r => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
+            <div>
+              <div style="font-weight:700;">${r.topic}</div>
+              <div style="font-size:12px; color:var(--muted);">${r.label}</div>
+            </div>
+            <span style="font-weight:800; white-space:nowrap; color:${r.isPerfect ? 'var(--success)' : 'var(--danger)'}">${fmtScore(r.earned)} / ${fmtScore(r.maxScore)}đ</span>
+          </div>
+        `).join('')}
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          ${nextExamCta}
+          <button class="cta-btn" id="btn-back-home">Về màn hình chính</button>
+          ${mistakes.length > 0 ? `<button class="cta-btn next" id="btn-go-mistakes">📓 Mở Sổ lỗi sai (${mistakes.length})</button>` : ''}
+        </div>
+      `;
+
+      document.getElementById('btn-back-home').addEventListener('click', renderHome);
+      const gm = document.getElementById('btn-go-mistakes');
+      if (gm) gm.addEventListener('click', renderMistakesTab);
+      const ne = document.getElementById('btn-next-exam');
+      if (ne) ne.addEventListener('click', () => startExamSession(ne.dataset.goExam));
+    }
+
+    function renderMistakesTab() {
+      inQuiz = false; document.body.classList.remove('in-quiz'); stopTimer(); setNavActive('mistakes');
+      quizTopbar.classList.remove('show'); quizFooter.classList.remove('show');
+
+      if (mistakes.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="section-lbl">Sổ tay ôn câu sai (localStorage)</div>
+          <div class="empty-state">
+            <div style="font-size:34px; margin-bottom:8px;">✨</div>
+            <b>Sổ lỗi sai đang trống!</b><br/>
+            Các câu bạn làm chưa đúng ở TN THPT, V-ACT hoặc Lớp 10–12 sẽ tự động lưu tại đây.
+          </div>
+        `;
+        return;
+      }
+
+      bodyEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div class="section-lbl">Sổ lỗi sai đã lưu (${mistakes.length} câu)</div>
+          <button class="cta-btn next" id="btn-practice-all">⚡ Luyện lại tất cả ${mistakes.length} câu</button>
+        </div>
+        ${mistakes.map(m => {
+          const q = ALL_Q_MAP[m.id];
+          if (!q) return '';
+          return `
+            <div class="mistake-card">
+              <div class="mistake-top"><span><b>${q.track}</b> · ${q.topic}</span><span>Sai ${esc(m.wrongCount)} lần · ${esc(m.savedAt)}</span></div>
+              <div style="line-height:1.55;">${texify(q.prompt)}</div>
+              <div class="fb-trap">${texify(q.trap)}</div>
+              <button class="mini-btn" data-remove="${q.id}">✓ Đã hiểu · Gỡ khỏi sổ</button>
+            </div>
+          `;
+        }).join('')}
+      `;
+
+      document.getElementById('btn-practice-all').addEventListener('click', startMistakeSession);
+      bodyEl.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => { removeMistake(btn.dataset.remove); renderMistakesTab(); });
+      });
+    }
+
+    function renderCustomizeTab() {
+      inQuiz = false; document.body.classList.remove('in-quiz'); stopTimer(); setNavActive('customize');
+      quizTopbar.classList.remove('show'); quizFooter.classList.remove('show');
+
+      bodyEl.innerHTML = `
+        <div class="section-lbl">Tuỳ chỉnh giao diện & chế độ học (tự động lưu)</div>
+
+        <div class="setting-group">
+          <div class="setting-title">🖥️ Bố cục hiển thị</div>
+          <div class="setting-sub">Chọn Toàn màn hình khi làm trên Laptop / máy chiếu, hoặc Khung điện thoại để xem thử bản mobile.</div>
+          <div class="seg-row">
+            <button class="seg-btn ${prefs.layout === 'auto' ? 'active' : ''}" data-layout="auto">Tự động (Laptop / Mobile)</button>
+            <button class="seg-btn ${prefs.layout === 'mobile' ? 'active' : ''}" data-layout="mobile">Xem khung Điện thoại</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-title">🎨 Chủ đề màu sắc</div>
+          <div class="setting-sub">Chế độ Sáng Giấy Thi rất phù hợp khi học ban ngày hoặc trình chiếu trên lớp.</div>
+          <div class="seg-row">
+            <button class="seg-btn ${prefs.theme === 'dark' ? 'active' : ''}" data-theme-set="dark">🌙 Tối Học Thuật</button>
+            <button class="seg-btn ${prefs.theme === 'light' ? 'active' : ''}" data-theme-set="light">☀️ Sáng Giấy Thi</button>
+            <button class="seg-btn ${prefs.theme === 'emerald' ? 'active' : ''}" data-theme-set="emerald">🌿 Xanh Dịu Mắt</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-title">🔤 Cỡ chữ & Công thức LaTeX</div>
+          <div class="seg-row">
+            <button class="seg-btn ${prefs.fontSize === 14 ? 'active' : ''}" data-fs="14">Nhỏ (14px)</button>
+            <button class="seg-btn ${prefs.fontSize === 16 ? 'active' : ''}" data-fs="16">Vừa (16px)</button>
+            <button class="seg-btn ${prefs.fontSize === 18 ? 'active' : ''}" data-fs="18">Lớn · Trình chiếu (18px)</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-title">⏱️ Thời lượng luyện theo lớp 10–12</div>
+          <div class="setting-sub">Riêng 2 phần Ôn thi luôn giữ đúng chuẩn 10 phút (TN THPT 2026) và 5 phút (V-ACT).</div>
+          <div class="seg-row">
+            <button class="seg-btn ${prefs.durationSec === 180 ? 'active' : ''}" data-dur="180">3 phút</button>
+            <button class="seg-btn ${prefs.durationSec === 300 ? 'active' : ''}" data-dur="300">5 phút (Chuẩn)</button>
+            <button class="seg-btn ${prefs.durationSec === 600 ? 'active' : ''}" data-dur="600">10 phút</button>
+            <button class="seg-btn ${prefs.durationSec === 0 ? 'active' : ''}" data-dur="0">Không giới hạn</button>
+          </div>
+        </div>
+      `;
+
+      bodyEl.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', () => { prefs.layout = b.dataset.layout; applyPrefs(); renderCustomizeTab(); }));
+      bodyEl.querySelectorAll('[data-theme-set]').forEach(b => b.addEventListener('click', () => { prefs.theme = b.dataset.themeSet; applyPrefs(); renderCustomizeTab(); }));
+      bodyEl.querySelectorAll('[data-fs]').forEach(b => b.addEventListener('click', () => { prefs.fontSize = Number(b.dataset.fs); applyPrefs(); renderCustomizeTab(); }));
+      bodyEl.querySelectorAll('[data-dur]').forEach(b => b.addEventListener('click', () => { prefs.durationSec = Number(b.dataset.dur); applyPrefs(); renderCustomizeTab(); }));
+    }
+
+    function renderInstallTab() {
+      inQuiz = false; document.body.classList.remove('in-quiz'); stopTimer(); setNavActive('install');
+      quizTopbar.classList.remove('show'); quizFooter.classList.remove('show');
+
+      bodyEl.innerHTML = `
+        <div class="section-lbl">Cài đặt PWA trên Laptop & Điện thoại</div>
+        <div class="setting-group">
+          <div class="setting-title">📲 Cài đặt 1 chạm không cần kho ứng dụng</div>
+          <div style="font-size:0.9em; line-height:1.6; color:var(--muted);">
+            • <b>Trên Laptop (Chrome/Edge):</b> Khi chạy trên HTTPS (Cloudflare Pages/Vercel), bấm biểu tượng cài đặt ở thanh địa chỉ để mở như phần mềm desktop.<br/>
+            • <b>Trên iPhone (Safari):</b> Bấm <b>Chia sẻ (↑)</b> → <b>Thêm vào MH chính</b>.<br/>
+            • <b>Trên Android (Chrome):</b> Bấm menu <b>⋮</b> → <b>Cài đặt ứng dụng</b>.
+          </div>
+          ${deferredPrompt ? `<button class="cta-btn next" id="btn-native-install">Cài đặt Toán 5 Phút ngay</button>` : ''}
+        </div>
+      `;
+
+      const ni = document.getElementById('btn-native-install');
+      if (ni && deferredPrompt) {
+        ni.addEventListener('click', async () => {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          renderInstallTab();
+        });
+      }
+    }
+
+    // Keyboard shortcuts for Laptop
+    window.addEventListener('keydown', (e) => {
+      if (!inQuiz) return;
+      const q = sessionQueue[qIndex];
+      if (!checked && q.type === 'mcq') {
+        const map = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+        const k = e.key.toLowerCase();
+        if (k in map) selectMcq(map[k]);
+      }
+      if (e.key === 'Enter' && !mainBtn.disabled) {
+        e.preventDefault();
+        mainBtn.click();
+      }
+    });
+
+    mainBtn.addEventListener('click', () => {
+      if (!checked) checkCurrent();
+      else {
+        qIndex++;
+        if (qIndex < sessionQueue.length) renderQuestion();
+        else renderSummary();
+      }
+    });
+
+    function confirmLeave() {
+      return !inQuiz || confirm('Đang làm bài, thoát sẽ mất phiên này. Thoát chứ?');
+    }
+    document.getElementById('btn-exit-quiz').addEventListener('click', () => { if (confirmLeave()) renderHome(); });
+    document.getElementById('brand-desktop').addEventListener('click', () => { if (confirmLeave()) renderHome(); });
+    document.getElementById('brand-mobile').addEventListener('click', () => { if (confirmLeave()) renderHome(); });
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!confirmLeave()) return;
+        const t = btn.dataset.tab;
+        if (t === 'home') renderHome();
+        else if (t === 'mistakes') renderMistakesTab();
+        else if (t === 'customize') renderCustomizeTab();
+        else if (t === 'install') renderInstallTab();
+      });
+    });
+
+    updateBadges();
+    renderHome();
+  </script>
+</body>
+</html>
