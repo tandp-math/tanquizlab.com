@@ -764,6 +764,10 @@
       .quiz-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
       body.in-quiz .bottom-nav { display: none !important; }
     }
+    .identity-card { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; }
+    .identity-card label { font-weight: 800; font-size: 0.92em; }
+    .identity-card input { flex: 1; min-width: 130px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 1rem; }
+    .send-status { font-size: 0.92em; font-weight: 700; margin: 4px 0 10px; }
   </style>
 </head>
 <body>
@@ -1096,6 +1100,9 @@
     // =========================================================
     const LS_PREFS = 'toan5m_v3_prefs';
     const LS_MISTAKES = 'toan5m_v2_mistakes';
+    const LS_IDENTITY = 'toan5m_identity';
+    const LS_PENDING = 'toan5m_pending_results';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyLLza3MEclaS7hEPSrvYyslmnqDjKBo0R6IeYO5-0gvfq8d5er696rz39A4ezUApXy/exec';
     const LS_STREAKS_V4 = 'toan5m_v4_streaks';
     const LS_OLD_STREAK = 'toan5m_v2_streak';
     const LS_OLD_TODAY = 'toan5m_v2_last_day';
@@ -1342,6 +1349,54 @@
       });
     }
 
+    function getIdentity() { return store.get(LS_IDENTITY, { name: '', class: '' }); }
+    function saveIdentity(name, cls) { store.set(LS_IDENTITY, { name: name.trim(), class: cls.trim() }); }
+
+    let sessionStartedAt = 0;
+    let lastResultPayload = null;
+
+    async function flushPending(announce) {
+      if (!GAS_URL.startsWith('https://')) return;
+      let queue = store.get(LS_PENDING, []);
+      if (!queue.length) return;
+      const rest = [];
+      for (const item of queue) {
+        try {
+          const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(item) });
+          const j = await r.json();
+          if (j.status !== 'success') throw new Error('gas');
+        } catch (e) { rest.push(item); }
+      }
+      store.set(LS_PENDING, rest);
+      const el = document.getElementById('send-status');
+      if (el) {
+        el.innerHTML = rest.length
+          ? '⚠ Chưa gửi được kết quả (mất mạng hoặc máy chủ bận). Đã lưu trên máy, hệ thống tự gửi lại. <button type="button" id="btn-resend" class="cta-btn" style="padding:6px 14px;">Gửi lại ngay</button>'
+          : '✓ Đã gửi kết quả về cho thầy.';
+        const rb = document.getElementById('btn-resend');
+        if (rb) rb.addEventListener('click', () => flushPending(true));
+      }
+    }
+    window.addEventListener('online', () => flushPending(false));
+
+    function queueResult() {
+      const idn = getIdentity();
+      lastResultPayload = {
+        submission_id: 't5p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8),
+        name: idn.name, class: idn.class,
+        part: sessionTitle,
+        score: Math.round(totalScore * 100) / 100,
+        maxScore: Math.round(maxTotalScore * 100) / 100,
+        total: sessionResults.length,
+        perfect: sessionResults.filter(r => r.isPerfect).length,
+        durationSec: sessionStartedAt ? Math.round((Date.now() - sessionStartedAt) / 1000) : 0
+      };
+      const queue = store.get(LS_PENDING, []);
+      queue.push(lastResultPayload);
+      store.set(LS_PENDING, queue);
+      flushPending(false);
+    }
+
     function renderHome() {
       inQuiz = false; document.body.classList.remove('in-quiz');
       stopTimer();
@@ -1355,13 +1410,19 @@
       const grDone = isDoneToday('grade');
       const gradeDurLabel = prefs.durationSec === 0 ? 'Tự do' : `${prefs.durationSec / 60} phút/phiên`;
 
+      const idn = getIdentity();
       bodyEl.innerHTML = `
+        <div class="identity-card">
+          <label for="id-name">👤 Họ tên + lớp (gửi kết quả về cho thầy):</label>
+          <input id="id-name" type="text" placeholder="Họ và tên" value="${esc(idn.name)}" autocomplete="name" />
+          <input id="id-class" type="text" placeholder="Lớp (VD: 12A2)" value="${esc(idn.class)}" style="flex:0 1 140px;" />
+        </div>
         <!-- PHẦN 1: LỘ TRÌNH ÔN THI 15 PHÚT/NGÀY (TÁCH RIÊNG) -->
         <div class="combo-card">
           <div class="combo-top">
             <div>
               <div class="hero-title">🔥 Ôn thi mỗi ngày — hai phần riêng, mỗi phần 10 phút</div>
-              <div class="hero-sub">Gồm 2 phần tách biệt với <b>streak riêng</b>: <b>10 phút Tốt nghiệp THPT 2026</b> + <b>5 phút ĐGNL V-ACT</b>. Duy trì đều mỗi ngày để giữ phong độ phòng thi.</div>
+              <div class="hero-sub">Gồm 2 phần tách biệt với <b>streak riêng</b>: <b>10 phút Tốt nghiệp THPT 2026</b> + <b>10 phút ĐGNL V-ACT</b>. Duy trì đều mỗi ngày để giữ phong độ phòng thi.</div>
             </div>
             <div class="goal-chip ${comboDone === 2 ? 'done' : ''}">
               ${comboDone === 2 ? '✅ Xong cả 2 phần hôm nay' : `⏱ Hôm nay: ${comboDone}/2 phần`}
@@ -1420,6 +1481,11 @@
         ` : ''}
       `;
 
+      ['id-name', 'id-class'].forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) el.addEventListener('input', () => saveIdentity(
+          document.getElementById('id-name').value, document.getElementById('id-class').value));
+      });
       bodyEl.querySelectorAll('[data-exam]').forEach(c => c.addEventListener('click', () => startExamSession(c.dataset.exam)));
       bodyEl.querySelectorAll('[data-grade]').forEach(c => c.addEventListener('click', () => startGradeSession(c.dataset.grade)));
       const fb = document.getElementById('home-fix-btn');
@@ -1437,7 +1503,7 @@
       qIndex = 0; totalScore = 0;
       maxTotalScore = sessionQueue.reduce((acc, q) => acc + (q.maxScore ?? 1.0), 0);
       sessionResults = [];
-      inQuiz = true; document.body.classList.add('in-quiz');
+      inQuiz = true; document.body.classList.add('in-quiz'); sessionStartedAt = Date.now();
       startTimer(sessionDurationSec);
       renderQuestion();
     }
@@ -1453,7 +1519,7 @@
       qIndex = 0; totalScore = 0;
       maxTotalScore = sessionQueue.reduce((acc, q) => acc + (q.maxScore ?? 1.0), 0);
       sessionResults = [];
-      inQuiz = true; document.body.classList.add('in-quiz');
+      inQuiz = true; document.body.classList.add('in-quiz'); sessionStartedAt = Date.now();
       startTimer(sessionDurationSec);
       renderQuestion();
     }
@@ -1470,7 +1536,7 @@
       qIndex = 0; totalScore = 0;
       maxTotalScore = sessionQueue.reduce((acc, q) => acc + (q.maxScore ?? 1.0), 0);
       sessionResults = [];
-      inQuiz = true; document.body.classList.add('in-quiz');
+      inQuiz = true; document.body.classList.add('in-quiz'); sessionStartedAt = Date.now();
       startTimer(sessionDurationSec);
       renderQuestion();
     }
@@ -1686,6 +1752,7 @@
           ` : ''}
         </div>
 
+        <div class="send-status" id="send-status"></div>
         <div class="section-lbl">Chi tiết từng câu${sessionScoringMode === 'tnthpt2026' ? ' · Thang điểm TN THPT 2026' : ''}</div>
         ${sessionResults.map(r => `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; background:var(--surface-2); border:1px solid var(--border);">
@@ -1704,6 +1771,25 @@
         </div>
       `;
 
+      const idn2 = getIdentity();
+      const sendEl = document.getElementById('send-status');
+      if (idn2.name && idn2.class) {
+        sendEl.textContent = 'Đang gửi kết quả về cho thầy…';
+        queueResult();
+      } else {
+        sendEl.innerHTML = 'Nhập họ tên + lớp để gửi kết quả về cho thầy: '
+          + '<input id="sum-name" type="text" placeholder="Họ và tên" value="' + esc(idn2.name) + '" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);margin:4px 4px 4px 0;" />'
+          + '<input id="sum-class" type="text" placeholder="Lớp" value="' + esc(idn2.class) + '" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);width:90px;margin:4px 4px 4px 0;" />'
+          + '<button type="button" id="btn-send-result" class="cta-btn" style="padding:8px 16px;">Gửi kết quả</button>';
+        document.getElementById('btn-send-result').addEventListener('click', () => {
+          const nm = document.getElementById('sum-name').value.trim();
+          const cl = document.getElementById('sum-class').value.trim();
+          if (!nm || !cl) { alert('Nhập đủ họ tên và lớp nhé.'); return; }
+          saveIdentity(nm, cl);
+          sendEl.textContent = 'Đang gửi kết quả về cho thầy…';
+          queueResult();
+        });
+      }
       document.getElementById('btn-back-home').addEventListener('click', renderHome);
       const gm = document.getElementById('btn-go-mistakes');
       if (gm) gm.addEventListener('click', renderMistakesTab);
@@ -1789,7 +1875,7 @@
 
         <div class="setting-group">
           <div class="setting-title">⏱️ Thời lượng luyện theo lớp 10–12</div>
-          <div class="setting-sub">Riêng 2 phần Ôn thi luôn giữ đúng chuẩn 10 phút (TN THPT 2026) và 5 phút (V-ACT).</div>
+          <div class="setting-sub">Riêng 2 phần Ôn thi luôn giữ đúng chuẩn 10 phút mỗi phần (TN THPT 2026 và V-ACT).</div>
           <div class="seg-row">
             <button class="seg-btn ${prefs.durationSec === 180 ? 'active' : ''}" data-dur="180">3 phút</button>
             <button class="seg-btn ${prefs.durationSec === 300 ? 'active' : ''}" data-dur="300">5 phút (Chuẩn)</button>
@@ -1888,6 +1974,7 @@
 
     updateBadges();
     renderHome();
+    flushPending(false);
   </script>
 </body>
 </html>
