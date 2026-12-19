@@ -922,9 +922,9 @@
             typeLabel: 'Phần III · Câu 1 · Trả lời ngắn (0,5đ)',
             topic: 'Tối ưu hóa thực tế · Đạo hàm',
             maxScore: 0.5,
-            prompt: 'Một xưởng sản xuất cần làm một chiếc hộp hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (dm) và thể tích bằng $32\\text{ dm}^3$. Diện tích toàn phần nhỏ nhất của chiếc hộp (tính theo $\\text{dm}^2$) bằng bao nhiêu?',
+            prompt: 'Một xưởng sản xuất cần làm một chiếc hộp hình hộp chữ nhật không nắp có đáy là hình vuông cạnh $x$ (dm) và thể tích bằng $32\\text{ dm}^3$. Diện tích vật liệu nhỏ nhất của chiếc hộp (không kể nắp) (tính theo $\\text{dm}^2$) bằng bao nhiêu?',
             answer: '48',
-            explain: 'Chiều cao hộp: $h = \\dfrac{32}{x^2}\\ (x > 0)$. Diện tích toàn phần không nắp: $S(x) = x^2 + 4xh = x^2 + \\dfrac{128}{x}$. Ta có $S\'(x) = 2x - \\dfrac{128}{x^2} = 0 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4\\text{ dm}$. Vậy $S_{\\min} = S(4) = 4^2 + \\dfrac{128}{4} = 48\\text{ dm}^2$.',
+            explain: 'Chiều cao hộp: $h = \\dfrac{32}{x^2}\\ (x > 0)$. Diện tích vật liệu (không kể nắp): $S(x) = x^2 + 4xh = x^2 + \\dfrac{128}{x}$. Ta có $S\'(x) = 2x - \\dfrac{128}{x^2} = 0 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4\\text{ dm}$. Vậy $S_{\\min} = S(4) = 4^2 + \\dfrac{128}{4} = 48\\text{ dm}^2$.',
             trap: 'Thang điểm Phần III TN THPT 2026: Đúng được +0,5 điểm, sai 0 điểm. Bẫy phổ biến: tính nhầm 2 mặt đáy ($2x^2$) dù đề ghi rõ hộp không nắp, hoặc điền nhầm cạnh $x = 4$ thay vì diện tích $48$.'
           }
         ]
@@ -1860,21 +1860,32 @@
       }
     });
 
-    function confirmLeave() {
-      return !inQuiz || confirm('Đang làm bài, thoát sẽ mất phiên này. Thoát chứ?');
+    function askLeave(action) {
+      if (!inQuiz) { action(); return; }
+      const ov = document.createElement('div');
+      ov.style.cssText = 'position:fixed;inset:0;background:rgba(2,6,23,0.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px;';
+      ov.innerHTML = '<div style="background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:22px;max-width:360px;width:100%;text-align:center;">'
+        + '<div style="font-weight:800;font-size:1.05rem;margin-bottom:8px;">Thoát phiên đang làm?</div>'
+        + '<div style="color:var(--muted);margin-bottom:18px;">Đang làm bài, thoát sẽ mất phiên này.</div>'
+        + '<div style="display:flex;gap:10px;"><button id="leave-stay" class="cta-btn" style="flex:1;">Ở lại làm tiếp</button>'
+        + '<button id="leave-go" class="cta-btn next" style="flex:1;">Thoát</button></div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#leave-stay').addEventListener('click', () => ov.remove());
+      ov.querySelector('#leave-go').addEventListener('click', () => { ov.remove(); action(); });
     }
-    document.getElementById('btn-exit-quiz').addEventListener('click', () => { if (confirmLeave()) renderHome(); });
-    document.getElementById('brand-desktop').addEventListener('click', () => { if (confirmLeave()) renderHome(); });
-    document.getElementById('brand-mobile').addEventListener('click', () => { if (confirmLeave()) renderHome(); });
+    document.getElementById('btn-exit-quiz').addEventListener('click', () => askLeave(renderHome));
+    document.getElementById('brand-desktop').addEventListener('click', () => askLeave(renderHome));
+    document.getElementById('brand-mobile').addEventListener('click', () => askLeave(renderHome));
 
     document.querySelectorAll('[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
-        if (!confirmLeave()) return;
         const t = btn.dataset.tab;
-        if (t === 'home') renderHome();
-        else if (t === 'mistakes') renderMistakesTab();
-        else if (t === 'customize') renderCustomizeTab();
-        else if (t === 'install') renderInstallTab();
+        askLeave(() => {
+          if (t === 'home') renderHome();
+          else if (t === 'mistakes') renderMistakesTab();
+          else if (t === 'customize') renderCustomizeTab();
+          else if (t === 'install') renderInstallTab();
+        });
       });
     });
 
