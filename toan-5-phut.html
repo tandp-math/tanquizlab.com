@@ -8,12 +8,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Toán 5 Phút" />
-  <title>Toán 5 Phút — Luyện Toán 10·11·12, Ôn TN THPT &amp; V-ACT 15 phút/ngày | Trí Đức</title>
-  <meta name="description" content="App luyện Toán mỗi ngày: 5 phút theo lớp 10, 11, 12; ôn thi Tốt nghiệp THPT 10 phút (Phần II Đúng/Sai + Phần III trả lời ngắn) và V-ACT 5 phút. Chấm ngay, sổ lỗi sai, streak." />
+  <title>Toán 5 Phút — Luyện Toán 10·11·12, Ôn TN THPT &amp; V-ACT mỗi phần 10 phút | Trí Đức</title>
+  <meta name="description" content="App luyện Toán mỗi ngày: 5 phút theo lớp 10, 11, 12; ôn thi Tốt nghiệp THPT 10 phút (Phần II Đúng/Sai + Phần III trả lời ngắn) và V-ACT 10 phút, hai phần riêng. Chấm ngay, sổ lỗi sai, streak." />
   <link rel="canonical" href="https://tandp-math.github.io/tanquizlab.com/toan-5-phut.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <meta property="og:title" content="Toán 5 Phút — Luyện Toán 10·11·12, Ôn TN THPT & V-ACT 15 phút/ngày | Trí Đức" />
-  <meta property="og:description" content="5 phút luyện theo lớp + 15 phút ôn thi mỗi ngày (TN THPT 10 phút, V-ACT 5 phút). Chấm ngay, sổ lỗi sai, streak." />
+  <meta property="og:title" content="Toán 5 Phút — Luyện Toán 10·11·12, Ôn TN THPT & V-ACT mỗi phần 10 phút | Trí Đức" />
+  <meta property="og:description" content="5 phút luyện theo lớp; ôn TN THPT 10 phút và V-ACT 10 phút, hai phần riêng mỗi ngày. Chấm ngay, sổ lỗi sai, streak." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tandp-math.github.io/tanquizlab.com/toan-5-phut.html" />
   <meta property="og:image" content="https://drive.google.com/thumbnail?id=1dvK3LM5pR7GJFrXN3StQiL4VCwCss0tZ&sz=w1200" />
@@ -777,8 +777,8 @@
 
       <div class="side-stats">
         <div class="side-stats-hdr">
-          <span>🎯 Ôn thi 15p/ngày</span>
-          <span id="side-combo-min">0/15 phút</span>
+          <span>🎯 Ôn thi hôm nay</span>
+          <span id="side-combo-min">0/2 phần</span>
         </div>
         <div class="mini-bar"><div class="mini-bar-fill" id="side-combo-bar"></div></div>
         <div class="streak-row">
@@ -827,7 +827,7 @@
           <div class="brand-icon">5'</div>
           <span>Toán 5 Phút</span>
         </div>
-        <div class="mobile-pill" id="mobile-combo-pill">🎯 0/15p hôm nay</div>
+        <div class="mobile-pill" id="mobile-combo-pill">🎯 Ôn thi: 0/2 phần</div>
       </header>
 
       <!-- ACTIVE QUIZ TOPBAR -->
@@ -933,14 +933,14 @@
         id: 'vact',
         streakKey: 'vact',
         cardClass: 'va',
-        badge: 'V-ACT HCM · 5 PHÚT',
+        badge: 'V-ACT HCM · 10 PHÚT',
         badgeClass: 'b-va',
         name: 'Ôn thi ĐGNL V-ACT',
-        desc: 'Tốc độ 75 giây/câu (4 câu trong 5 phút): Xác suất thực tế, Phần trăm kép, Phân tích số liệu và Tư duy logic.',
-        durationSec: 300,
-        minutes: 5,
+        desc: 'Phiên riêng 10 phút, 4 câu trắc nghiệm: Xác suất thực tế, Phần trăm kép, Phân tích số liệu và Tư duy logic.',
+        durationSec: 600,
+        minutes: 10,
         scoringMode: 'standard',
-        specs: ['⏱ 5 phút/phiên', '4 câu chuẩn V-ACT', 'Nhịp 75 giây/câu'],
+        specs: ['⏱ 10 phút/phiên', '4 câu chuẩn V-ACT', 'Phần riêng, streak riêng'],
         questions: [
           {
             id: 'va_q1', track: 'Ôn V-ACT', type: 'mcq', typeLabel: 'Tư duy toán học · V-ACT', topic: 'Xác suất thực tế', maxScore: 1.0,
@@ -1172,11 +1172,8 @@
       return true;
     }
 
-    function getExamComboMinutes() {
-      let mins = 0;
-      if (isDoneToday('tnthpt')) mins += 10;
-      if (isDoneToday('vact')) mins += 5;
-      return mins;
+    function examDoneCount() {
+      return (isDoneToday('tnthpt') ? 1 : 0) + (isDoneToday('vact') ? 1 : 0);
     }
 
     let mistakes = store.get(LS_MISTAKES, []).filter(m => m && ALL_Q_MAP[m.id]);
@@ -1198,13 +1195,13 @@
     }
 
     function updateBadges() {
-      const mins = getExamComboMinutes();
+      const doneCount = examDoneCount();
       const tnDone = isDoneToday('tnthpt');
       const vaDone = isDoneToday('vact');
       const grDone = isDoneToday('grade');
 
-      document.getElementById('side-combo-min').textContent = `${mins}/15 phút`;
-      document.getElementById('side-combo-bar').style.width = `${(mins / 15) * 100}%`;
+      document.getElementById('side-combo-min').textContent = `${doneCount}/2 phần`;
+      document.getElementById('side-combo-bar').style.width = `${(doneCount / 2) * 100}%`;
 
       const tnEl = document.getElementById('side-streak-tn');
       tnEl.textContent = `${tnDone ? '✅' : '🔥'} ${streakDisplay('tnthpt')} ngày`;
@@ -1219,8 +1216,8 @@
       grEl.classList.toggle('done', grDone);
 
       const mobPill = document.getElementById('mobile-combo-pill');
-      mobPill.textContent = mins === 15 ? '✅ 15/15p ôn thi' : `🎯 ${mins}/15p ôn thi`;
-      mobPill.style.color = mins === 15 ? 'var(--success)' : '#fb923c';
+      mobPill.textContent = doneCount === 2 ? '✅ Xong 2 phần ôn thi' : `🎯 Ôn thi: ${doneCount}/2 phần`;
+      mobPill.style.color = doneCount === 2 ? 'var(--success)' : '#fb923c';
 
       ['side-mistake-badge', 'mobile-mistake-badge'].forEach(id => {
         const el = document.getElementById(id);
@@ -1352,7 +1349,7 @@
       quizTopbar.classList.remove('show');
       quizFooter.classList.remove('show');
 
-      const comboMins = getExamComboMinutes();
+      const comboDone = examDoneCount();
       const tnDone = isDoneToday('tnthpt');
       const vaDone = isDoneToday('vact');
       const grDone = isDoneToday('grade');
@@ -1363,18 +1360,18 @@
         <div class="combo-card">
           <div class="combo-top">
             <div>
-              <div class="hero-title">🔥 Lộ trình Ôn thi 15 phút mỗi ngày</div>
+              <div class="hero-title">🔥 Ôn thi mỗi ngày — hai phần riêng, mỗi phần 10 phút</div>
               <div class="hero-sub">Gồm 2 phần tách biệt với <b>streak riêng</b>: <b>10 phút Tốt nghiệp THPT 2026</b> + <b>5 phút ĐGNL V-ACT</b>. Duy trì đều mỗi ngày để giữ phong độ phòng thi.</div>
             </div>
-            <div class="goal-chip ${comboMins === 15 ? 'done' : ''}">
-              ${comboMins === 15 ? '✅ Đủ 15/15 phút hôm nay' : `⏱ Hôm nay: ${comboMins}/15 phút`}
+            <div class="goal-chip ${comboDone === 2 ? 'done' : ''}">
+              ${comboDone === 2 ? '✅ Xong cả 2 phần hôm nay' : `⏱ Hôm nay: ${comboDone}/2 phần`}
             </div>
           </div>
           <div class="combo-bar-wrap">
-            <div class="combo-bar"><div class="combo-bar-fill" style="width:${(comboMins / 15) * 100}%"></div></div>
+            <div class="combo-bar"><div class="combo-bar-fill" style="width:${(comboDone / 2) * 100}%"></div></div>
             <div class="combo-meta">
               <span>${tnDone ? '✅' : '⬜'} TN THPT 2026 (10 phút)</span>
-              <span>${vaDone ? '✅' : '⬜'} ĐGNL V-ACT (5 phút)</span>
+              <span>${vaDone ? '✅' : '⬜'} ĐGNL V-ACT (10 phút)</span>
             </div>
           </div>
         </div>
@@ -1382,7 +1379,7 @@
         <div class="exam-grid">
           ${Object.values(EXAM_MODES).map(m => {
             const done = isDoneToday(m.streakKey);
-            const sCount = streaks[m.streakKey].count;
+            const sCount = streakDisplay(m.streakKey);
             return `
               <button class="exam-card ${m.cardClass}" data-exam="${m.id}">
                 <div class="card-top-row">
@@ -1669,12 +1666,12 @@
         streakMsg = `Sổ lỗi sai còn lại: <b>${mistakes.length} câu</b>`;
       }
 
-      const comboMins = getExamComboMinutes();
+      const comboDone = examDoneCount();
       let nextExamCta = '';
       if (sessionStreakKey === 'tnthpt' && !isDoneToday('vact')) {
-        nextExamCta = `<button class="cta-btn warm" id="btn-next-exam" data-go-exam="vact">⚡ Làm tiếp Ôn V-ACT (5 phút) để đủ 15p/ngày →</button>`;
+        nextExamCta = `<button class="cta-btn warm" id="btn-next-exam" data-go-exam="vact">⚡ Làm tiếp phần Ôn V-ACT (10 phút) →</button>`;
       } else if (sessionStreakKey === 'vact' && !isDoneToday('tnthpt')) {
-        nextExamCta = `<button class="cta-btn warm" id="btn-next-exam" data-go-exam="tnthpt">🎓 Làm tiếp Ôn TN THPT (10 phút) để đủ 15p/ngày →</button>`;
+        nextExamCta = `<button class="cta-btn warm" id="btn-next-exam" data-go-exam="tnthpt">🎓 Làm tiếp phần Ôn TN THPT (10 phút) →</button>`;
       }
 
       bodyEl.innerHTML = `
@@ -1683,8 +1680,8 @@
           <div class="score-big">${fmtScore(totalScore)} / ${fmtScore(maxTotalScore)} đ</div>
           <div style="font-size:0.94em; color:var(--muted); margin-bottom:4px;">${streakMsg}</div>
           ${(sessionStreakKey === 'tnthpt' || sessionStreakKey === 'vact') ? `
-            <div style="font-size:0.86em; color:${comboMins === 15 ? 'var(--success)' : 'var(--accent)'}; font-weight:800;">
-              ${comboMins === 15 ? '🏆 Đã hoàn thành đủ 15/15 phút ôn thi hôm nay!' : `🎯 Tiến độ ôn thi hôm nay: ${comboMins}/15 phút`}
+            <div style="font-size:0.86em; color:${comboDone === 2 ? 'var(--success)' : 'var(--accent)'}; font-weight:800;">
+              ${comboDone === 2 ? '🏆 Đã hoàn thành cả 2 phần ôn thi hôm nay!' : `🎯 Ôn thi hôm nay: ${comboDone}/2 phần (mỗi phần 10 phút, riêng nhau)`}
             </div>
           ` : ''}
         </div>
