@@ -1300,8 +1300,30 @@
       return { ...q, options: idx.map(i => q.options[i]), answer: idx.indexOf(q.answer) };
     }
 
+    function plainTex(t) { return String(t == null ? '' : t).replace(/\$/g, ''); }
+    function answerStrings(q, studentState) {
+      const letters = ['A', 'B', 'C', 'D'];
+      if (q.type === 'mcq') {
+        const correct = letters[q.answer] + '. ' + plainTex(q.options[q.answer]);
+        const student = studentState == null ? 'Chưa làm' : letters[studentState] + '. ' + plainTex(q.options[studentState]);
+        return { student, correct };
+      }
+      if (q.type === 'tf4') {
+        const fmt = arr => arr.map((v, i) => 'abcd'[i] + ':' + (v == null ? '—' : v ? 'Đúng' : 'Sai')).join(', ');
+        return {
+          student: studentState == null ? 'Chưa làm' : fmt(studentState),
+          correct: fmt(q.items.map(it => it.ans))
+        };
+      }
+      return {
+        student: studentState == null || studentState === '' ? 'Chưa làm' : String(studentState).replace('.', ','),
+        correct: String(q.answer).replace('.', ',')
+      };
+    }
+
     function recordZero(q) {
-      sessionResults.push({ topic: q.topic, label: q.typeLabel, earned: 0, maxScore: q.maxScore ?? 1.0, isPerfect: false });
+      const ans0 = answerStrings(q, null);
+      sessionResults.push({ id: q.id, topic: q.topic, label: q.typeLabel, earned: 0, maxScore: q.maxScore ?? 1.0, isPerfect: false, student: ans0.student, correct: ans0.correct });
       addMistake(q.id);
     }
 
@@ -1389,7 +1411,13 @@
         maxScore: Math.round(maxTotalScore * 100) / 100,
         total: sessionResults.length,
         perfect: sessionResults.filter(r => r.isPerfect).length,
-        durationSec: sessionStartedAt ? Math.round((Date.now() - sessionStartedAt) / 1000) : 0
+        durationSec: sessionStartedAt ? Math.round((Date.now() - sessionStartedAt) / 1000) : 0,
+        details: sessionResults.map(r => ({
+          id: r.id, topic: r.topic, label: r.label,
+          earned: Math.round(r.earned * 100) / 100,
+          maxScore: Math.round(r.maxScore * 100) / 100,
+          student: r.student, correct: r.correct
+        }))
       };
       const queue = store.get(LS_PENDING, []);
       queue.push(lastResultPayload);
@@ -1697,7 +1725,9 @@
       else if (isRemediation) { removeMistake(q.id); titleMsg = '🎉 Tuyệt vời! Đã gỡ khỏi Sổ lỗi sai!'; }
 
       totalScore += earned;
-      sessionResults.push({ topic: q.topic, label: q.typeLabel, earned, maxScore: qMax, isPerfect });
+      const ansState = q.type === 'mcq' ? selectedMcq : q.type === 'tf4' ? [...selectedTf] : shortVal;
+      const ans = answerStrings(q, ansState);
+      sessionResults.push({ id: q.id, topic: q.topic, label: q.typeLabel, earned, maxScore: qMax, isPerfect, student: ans.student, correct: ans.correct });
 
       document.getElementById('feedback-slot').innerHTML = `
         <div class="feedback-box ${isPerfect ? 'ok' : 'bad'}">
