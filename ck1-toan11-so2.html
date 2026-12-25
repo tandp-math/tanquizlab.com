@@ -112,6 +112,17 @@ window.MathJax = {
   </div></div>
 </div>
 
+
+<div class="modal fade" id="submitModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5">Nộp bài</h2></div>
+    <div class="modal-body">Bạn có chắc chắn muốn nộp bài? Sau khi nộp, đáp án và lời giải sẽ hiện ra.</div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Làm tiếp</button>
+      <button type="button" class="btn btn-success fw-bold" id="btnConfirmSubmit">NỘP BÀI</button>
+    </div>
+  </div></div>
+</div>
 <div class="toast-container position-fixed bottom-0 end-0 p-3">
   <div id="toast" class="toast" role="alert" aria-live="polite"><div class="toast-body" id="toastBody"></div></div>
 </div>
@@ -454,7 +465,10 @@ $('btnSubmit').addEventListener('click', ()=>{
     toast('Em cần làm ít nhất 50% số mục mới nộp được (hiện ' + done + '/' + TOTAL_ITEMS + ').');
     return;
   }
-  if(!confirm('Bạn có chắc chắn muốn nộp bài?')) return;
+  new bootstrap.Modal($('submitModal')).show();
+});
+$('btnConfirmSubmit').addEventListener('click', ()=>{
+  bootstrap.Modal.getInstance($('submitModal')).hide();
   const g = grade();
   state.result = {...g, percent: Math.round(done/TOTAL_ITEMS*100)};
   state.submitted = true;
