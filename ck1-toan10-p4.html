@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập cuối kỳ 1 Toán 10 — Đề P4 (trắc nghiệm + đúng sai + trả lời ngắn) | Trí Đức</title>
+<meta name="description" content="Đề ôn tập cuối kỳ 1 Toán 10 (P4): 9 câu trắc nghiệm, 2 câu đúng sai, 6 câu trả lời ngắn. Trộn đề, chấm điểm ngay, lời giải chi tiết, gửi kết quả về cho thầy.">
+<link rel="canonical" href="https://tandp-math.github.io/tanquizlab.com/ck1-toan10-p4.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Ôn tập cuối kỳ 1 Toán 10 — Đề P4 | Trí Đức">
+<meta property="og:description" content="9 câu trắc nghiệm + 2 câu đúng sai + 6 câu trả lời ngắn, chấm điểm ngay kèm lời giải chi tiết.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tandp-math.github.io/tanquizlab.com/ck1-toan10-p4.html">
+<meta property="og:image" content="https://drive.google.com/thumbnail?id=1dvK3LM5pR7GJFrXN3StQiL4VCwCss0tZ&sz=w1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://drive.google.com/thumbnail?id=1dvK3LM5pR7GJFrXN3StQiL4VCwCss0tZ&sz=w1200">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3YVYWCMRN2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3YVYWCMRN2');</script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    macros: {
+      heva: ['\\left\\{\\begin{aligned}#1\\end{aligned}\\right.', 1],
+      hoac: ['\\left[\\begin{aligned}#1\\end{aligned}\\right.', 1]
+    }
+  },
+  options: { enableMenu: false }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+  onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js';s.async=true;s.onerror=function(){var w=document.getElementById('mathjax-warn');if(w)w.classList.remove('d-none');};document.head.appendChild(s);"></script>
+<style>
+  body { background:#f4f7fb; }
+  .toolbar { position:sticky; top:0; z-index:1030; background:#0d47a1; color:#fff;
+             box-shadow:0 2px 8px rgba(0,0,0,.2); }
+  .qcard { border:1px solid #d7e1ee; border-left:5px solid #90a4c4; border-radius:.6rem;
+           background:#fff; padding:1rem 1.1rem; margin-bottom:1rem; }
+  .qcard.ok { border-left-color:#198754; }
+  .qcard.part { border-left-color:#e0a800; }
+  .qcard.bad { border-left-color:#dc3545; }
+  .opt { display:block; border:1px solid #d7e1ee; border-radius:.5rem; padding:.55rem .8rem;
+         margin:.35rem 0; cursor:pointer; background:#fff; }
+  .opt { -webkit-tap-highlight-color: transparent; }
+  .opt.correct { background:#e6f4ea; border-color:#198754; }
+  .opt.wrong { background:#fdecec; border-color:#dc3545; text-decoration:line-through; }
+  .stmt { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center;
+          border:1px solid #d7e1ee; border-radius:.5rem; padding:.55rem .8rem; margin:.35rem 0; }
+  .stmt .txt { flex:1 1 60%; }
+  .solution { display:none; background:#f1f8f2; border:1px dashed #7dbb8d; border-radius:.5rem;
+              padding:.7rem .9rem; margin-top:.7rem; }
+  body.submitted .solution { display:block; }
+  .svg-container svg { max-width:100%; height:auto; }
+  @media print {
+    .toolbar, .no-print, .toast-container { display:none !important; }
+    body { background:#fff; }
+    .qcard { break-inside:avoid; border-color:#999; }
+    .svg-container { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar py-2">
+  <div class="container d-flex flex-wrap align-items-center gap-2">
+    <a href="index.html" class="btn btn-sm btn-light no-print">← Trang chủ Trí Đức</a>
+    <span class="fw-semibold">Đã làm: <span id="doneCount">0</span> / <span id="totalCount">0</span></span>
+    <span class="ms-auto d-flex gap-2">
+      <button id="btnRedo" class="btn btn-sm btn-warning d-none" type="button">LÀM LẠI BÀI</button>
+      <button id="btnPrint" class="btn btn-sm btn-light d-none" type="button">IN KẾT QUẢ PDF</button>
+      <button id="btnSubmit" class="btn btn-sm btn-success fw-bold" type="button">NỘP BÀI</button>
+    </span>
+  </div>
+</div>
+
+<div class="container py-3" style="max-width:920px">
+  <h1 class="h3 text-center text-primary fw-bold mt-2">ĐỀ ÔN TẬP – CUỐI KỲ 1 TOÁN 10 (P4)</h1>
+  <p class="text-center text-muted mb-3">Phần I: 9 câu trắc nghiệm · Phần II: 2 câu đúng/sai · Phần III: 6 câu trả lời ngắn · Tổng điểm tối đa 7,25 · Không giới hạn thời gian</p>
+  <div id="mathjax-warn" class="alert alert-warning d-none">Chưa tải được MathJax, công thức có thể hiển thị dưới dạng mã. Kiểm tra mạng rồi tải lại trang.</div>
+  <div id="restoreMsg" class="alert alert-info d-none">Đã khôi phục bài làm trước đó.</div>
+
+  <div class="card mb-3"><div class="card-body">
+    <div class="row g-2">
+      <div class="col-md-5"><label class="form-label fw-semibold" for="inpName">Họ và tên</label>
+        <input id="inpName" class="form-control" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"></div>
+      <div class="col-md-4"><label class="form-label fw-semibold" for="inpClass">Lớp</label>
+        <input id="inpClass" class="form-control" type="text" placeholder="Ví dụ: 11A1"></div>
+      <div class="col-md-3"><label class="form-label fw-semibold" for="inpCode">Mã đề</label>
+        <input id="inpCode" class="form-control" type="text" readonly></div>
+    </div>
+  </div></div>
+
+  <div id="resultBox" class="card border-success mb-3 d-none"><div class="card-body">
+    <h2 class="h5 fw-bold text-success">Kết quả bài làm</h2>
+    <div id="resultDetail"></div>
+    <div id="sendStatus" class="mt-2"></div>
+  </div></div>
+
+  <div id="exam"></div>
+  <p class="text-center text-muted small no-print">Trí Đức — Học Toán Vững, Thi Tự Tin</p>
+</div>
+
+<div class="modal fade" id="reopenModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5">Bài đã nộp trước đó</h2></div>
+    <div class="modal-body">Em đã nộp bài đề này rồi. Em muốn xem lại bài đã nộp hay làm đề mới (trộn lại)?</div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-primary" id="btnReview">XEM LẠI BÀI ĐÃ NỘP</button>
+      <button type="button" class="btn btn-primary" id="btnNewExam">LÀM ĐỀ MỚI</button>
+    </div>
+  </div></div>
+</div>
+
+
+<div class="modal fade" id="submitModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5">Nộp bài</h2></div>
+    <div class="modal-body">Bạn có chắc chắn muốn nộp bài? Sau khi nộp, đáp án và lời giải sẽ hiện ra.</div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Làm tiếp</button>
+      <button type="button" class="btn btn-success fw-bold" id="btnConfirmSubmit">NỘP BÀI</button>
+    </div>
+  </div></div>
+</div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toast" class="toast" role="alert" aria-live="polite"><div class="toast-body" id="toastBody"></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+'use strict';
+/* ===== Cấu hình ===== */
+const GAS_URL = "https://script.google.com/macros/s/AKfycbxq8wIMEa_lv9yFrkDkj_5H7SkUURtJSr01zaRnU6Hp29AMh9ngz7JN0Tex40XG8ruD/exec"; // ĐỔI LINK TẠI ĐÂY
+const SHEET_NAME = "CK1-Toan10-P4";
+const STORE_KEY = "exam_ck1-toan10-p4_autosave";
+const PROFILE_KEY = "exam_ck1-toan10-p4_profile";
+const PENDING_KEY = "exam_ck1-toan10-p4_pending";
+const MIN_PERCENT_TO_SUBMIT = 0.5;
+
+const DATA = {"title": "Đề ôn tập cuối kỳ 1 Toán 10 (P4)", "part1": [{"text": "Phủ định của mệnh đề $P$: “$\\forall x\\in\\mathbb{R},\\ x^2-4x+5>0$” là", "options": [{"text": "“$\\forall x\\in\\mathbb{R},\\ x^2-4x+5\\le 0$”", "correct": 0}, {"text": "“$\\exists x\\in\\mathbb{R},\\ x^2-4x+5\\le 0$”", "correct": 1}, {"text": "“$\\exists x\\in\\mathbb{R},\\ x^2-4x+5<0$”", "correct": 0}, {"text": "“$\\exists x\\in\\mathbb{R},\\ x^2-4x+5>0$”", "correct": 0}], "solution": "Phủ định của $\\forall$ là $\\exists$, phủ định của $>$ là $\\le$."}, {"text": "Cho hai tập hợp $A=[-3;5)$ và $B=(1;8]$. Tập hợp $A\\cap B$ là", "options": [{"text": "$[-3;8]$", "correct": 0}, {"text": "$[1;5]$", "correct": 0}, {"text": "$[-3;1]$", "correct": 0}, {"text": "$(1;5)$", "correct": 1}], "solution": "$x\\in A\\cap B\\Leftrightarrow -3\\le x<5$ và $1<x\\le 8$, tức là $1<x<5$."}, {"text": "Lớp 10A có $45$ học sinh, trong đó có $25$ em giỏi Toán, $23$ em giỏi Văn và $8$ em không giỏi môn nào trong hai môn này. Số học sinh giỏi cả Toán và Văn là", "options": [{"text": "$11$", "correct": 1}, {"text": "$3$", "correct": 0}, {"text": "$37$", "correct": 0}, {"text": "$14$", "correct": 0}], "solution": "Số học sinh giỏi ít nhất một môn là $45-8=37$. Số học sinh giỏi cả hai môn là $25+23-37=11$."}, {"text": "Cặp số nào sau đây là nghiệm của hệ bất phương trình $\\heva{&x+2y>4\\\\&x-y\\le 1}$?", "options": [{"text": "$(0;0)$", "correct": 0}, {"text": "$(4;1)$", "correct": 0}, {"text": "$(1;3)$", "correct": 1}, {"text": "$(2;0)$", "correct": 0}], "solution": "Với $(1;3)$: $1+2\\cdot3=7>4$ và $1-3=-2\\le1$ đều đúng. Các cặp còn lại vi phạm ít nhất một bất phương trình."}, {"text": "Miền nghiệm (phần tô màu, kể cả đường thẳng biên) trong hình vẽ là miền nghiệm của bất phương trình nào sau đây?", "options": [{"text": "$2x+3y\\le 6$", "correct": 0}, {"text": "$2x+3y\\ge 6$", "correct": 1}, {"text": "$3x+2y\\ge 6$", "correct": 0}, {"text": "$3x+2y\\le 6$", "correct": 0}], "solution": "Đường biên qua $(3;0)$ và $(0;2)$ nên có phương trình $\\dfrac{x}{3}+\\dfrac{y}{2}=1$, hay $2x+3y=6$. Gốc tọa độ không thuộc miền tô màu và $2\\cdot0+3\\cdot0=0<6$, miền kể cả biên nên bất phương trình là $2x+3y\\ge6$.", "fig": "<svg viewBox=\"0 0 360 300\" width=\"360\" role=\"img\" aria-label=\"Miền nghiệm tô màu phía trên đường thẳng qua (3;0) và (0;2)\">\n<polygon points=\"30,80 330,280 330,30 30,30\" fill=\"#c9d6e8\"/>\n<line x1=\"0\" y1=\"240\" x2=\"352\" y2=\"240\" stroke=\"#333\" stroke-width=\"1.5\"/>\n<polygon points=\"352,235 362,240 352,245\" fill=\"#333\"/>\n<line x1=\"90\" y1=\"300\" x2=\"90\" y2=\"8\" stroke=\"#333\" stroke-width=\"1.5\"/>\n<polygon points=\"85,8 90,-2 95,8\" fill=\"#333\"/>\n<line x1=\"30\" y1=\"80\" x2=\"330\" y2=\"280\" stroke=\"#0d47a1\" stroke-width=\"2.5\"/>\n<circle cx=\"270\" cy=\"240\" r=\"3.5\" fill=\"#333\"/>\n<circle cx=\"90\" cy=\"120\" r=\"3.5\" fill=\"#333\"/>\n<text x=\"262\" y=\"262\" font-size=\"16\" font-style=\"italic\">3</text>\n<text x=\"68\" y=\"126\" font-size=\"16\" font-style=\"italic\">2</text>\n<text x=\"72\" y=\"262\" font-size=\"16\" font-style=\"italic\">O</text>\n<text x=\"340\" y=\"262\" font-size=\"16\" font-style=\"italic\">x</text>\n<text x=\"98\" y=\"22\" font-size=\"16\" font-style=\"italic\">y</text>\n</svg>"}, {"text": "Cho tam giác $ABC$ có $AB=7$, $AC=8$, $\\widehat{A}=120^\\circ$. Độ dài cạnh $BC$ bằng", "options": [{"text": "$13$", "correct": 1}, {"text": "$\\sqrt{57}$", "correct": 0}, {"text": "$\\sqrt{113}$", "correct": 0}, {"text": "$15$", "correct": 0}], "solution": "$BC^2=7^2+8^2-2\\cdot7\\cdot8\\cos120^\\circ=49+64+56=169$ nên $BC=13$."}, {"text": "Diện tích tam giác có độ dài ba cạnh $9$, $10$, $17$ bằng", "options": [{"text": "$72$", "correct": 0}, {"text": "$18$", "correct": 0}, {"text": "$45$", "correct": 0}, {"text": "$36$", "correct": 1}], "solution": "Nửa chu vi $p=\\dfrac{9+10+17}{2}=18$. Theo công thức Heron: $S=\\sqrt{18\\cdot9\\cdot8\\cdot1}=36$."}, {"text": "Cho hình bình hành $ABCD$ tâm $O$. Khẳng định nào sau đây đúng?", "options": [{"text": "$\\overrightarrow{OA}=\\overrightarrow{OC}$", "correct": 0}, {"text": "$\\overrightarrow{AB}-\\overrightarrow{AD}=\\overrightarrow{BD}$", "correct": 0}, {"text": "$\\overrightarrow{AB}+\\overrightarrow{AD}=2\\overrightarrow{AO}$", "correct": 1}, {"text": "$\\overrightarrow{OA}+\\overrightarrow{OB}=\\overrightarrow{AB}$", "correct": 0}], "solution": "Theo quy tắc hình bình hành: $\\overrightarrow{AB}+\\overrightarrow{AD}=\\overrightarrow{AC}=2\\overrightarrow{AO}$."}, {"text": "Một mẫu số liệu có phương sai bằng $6{,}25$. Độ lệch chuẩn của mẫu số liệu đó là", "options": [{"text": "$39{,}0625$", "correct": 0}, {"text": "$2{,}5$", "correct": 1}, {"text": "$3{,}125$", "correct": 0}, {"text": "$6{,}25$", "correct": 0}], "solution": "$s=\\sqrt{s^2}=\\sqrt{6{,}25}=2{,}5$."}], "part2": [{"text": "Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(-1;2)$, $B(3;4)$, $C(2;-1)$. Xét tính đúng, sai của các mệnh đề sau:", "statements": [{"text": "Tọa độ của vectơ $\\overrightarrow{AB}$ là $(4;2)$", "correct": true, "sol": "$\\overrightarrow{AB}=(3+1;4-2)=(4;2)$."}, {"text": "Trung điểm của đoạn thẳng $BC$ có tọa độ là $\\left(\\dfrac52;\\dfrac52\\right)$", "correct": false, "sol": "Trung điểm của $BC$ là $\\left(\\dfrac{3+2}{2};\\dfrac{4-1}{2}\\right)=\\left(\\dfrac52;\\dfrac32\\right)$."}, {"text": "Điểm $M$ thỏa mãn $\\overrightarrow{MA}+\\overrightarrow{MB}+2\\overrightarrow{MC}=\\overrightarrow{0}$ có tọa độ là $\\left(\\dfrac32;2\\right)$", "correct": false, "sol": "$x_M=\\dfrac{-1+3+2\\cdot2}{4}=\\dfrac32$, $y_M=\\dfrac{2+4+2\\cdot(-1)}{4}=1$ nên $M\\left(\\dfrac32;1\\right)$."}, {"text": "Điểm $N$ thuộc trục tung sao cho tam giác $NAB$ cân tại $N$ có tọa độ là $(0;5)$", "correct": true, "sol": "Gọi $N(0;y)$: $NA^2=NB^2\\Leftrightarrow1+(y-2)^2=9+(y-4)^2\\Leftrightarrow y=5$."}]}, {"text": "Thống kê thời gian tự học mỗi ngày của $40$ học sinh lớp 10A, người ta thu được bảng tần số sau:<div class=\"table-responsive\"><table class=\"table table-bordered text-center align-middle mb-2\">\n<thead><tr><th>Thời gian (giờ)</th><th>$1$</th><th>$2$</th><th>$3$</th><th>$4$</th><th>$5$</th><th>$6$</th></tr></thead>\n<tbody><tr><th>Tần số</th><td>$4$</td><td>$7$</td><td>$12$</td><td>$9$</td><td>$5$</td><td>$3$</td></tr></tbody></table></div>", "statements": [{"text": "Thời gian tự học trung bình mỗi ngày của một học sinh là $3{,}325$ giờ", "correct": true, "sol": "$\\overline{x}=\\dfrac{1\\cdot4+2\\cdot7+3\\cdot12+4\\cdot9+5\\cdot5+6\\cdot3}{40}=\\dfrac{133}{40}=3{,}325$."}, {"text": "Trung vị của mẫu số liệu trên là $3{,}5$ giờ", "correct": false, "sol": "Giá trị thứ $20$ và $21$ đều bằng $3$ nên trung vị là $3$."}, {"text": "Mốt của mẫu số liệu trên là $3$", "correct": true, "sol": "Giá trị $3$ có tần số lớn nhất là $12$."}, {"text": "Nhà trường khen thưởng $25\\%$ số học sinh có thời gian tự học nhiều nhất. Khi đó, để được khen thưởng, một học sinh cần tự học ít nhất $5$ giờ mỗi ngày", "correct": false, "sol": "Tứ phân vị thứ ba là trung bình của giá trị thứ $30$ và $31$, đều bằng $4$ nên $Q_3=4$; mốc khen thưởng là $4$ giờ."}]}], "part3": [{"text": "Trong mặt phẳng tọa độ $Oxy$ (đơn vị trên các trục là mét), một vật chuyển động thẳng từ điểm $A(1;2)$ đến điểm $B(7;10)$ dưới tác dụng của lực $\\overrightarrow{F}=(5;3)$ (đơn vị: Newton). Tính công (đơn vị: Jun) do lực $\\overrightarrow{F}$ sinh ra.", "answer": 54, "show": "54", "solution": "$\\overrightarrow{AB}=(6;8)$. Công của lực là $\\overrightarrow{F}\\cdot\\overrightarrow{AB}=5\\cdot6+3\\cdot8=54$ (J)."}, {"text": "Một chiếc đèn trang trí được treo vào trần nhà bằng hai sợi dây. Một sợi dây dài $5{,}4$ m và tạo với trần nhà một góc $55^\\circ$. Sợi dây còn lại dài $7{,}1$ m. Hỏi sợi dây dài hơn tạo với trần nhà một góc bao nhiêu độ? (làm tròn kết quả đến hàng phần mười, đơn vị độ).", "answer": 38.5, "show": "38,5", "tol": 0.05, "solution": "Gọi $A$, $B$ là hai điểm treo trên trần, $C$ là vị trí đèn, $AC=5{,}4$ m, $BC=7{,}1$ m, $\\widehat{A}=55^\\circ$. Theo định lí sin: $\\dfrac{BC}{\\sin A}=\\dfrac{AC}{\\sin B}$ nên $\\sin B=\\dfrac{5{,}4\\sin55^\\circ}{7{,}1}\\approx0{,}6228$. Vì $BC>AC$ nên $B<A$, do đó $B\\approx38{,}5^\\circ$."}, {"text": "Để gây quỹ ủng hộ học sinh vùng khó khăn, đoàn trường tổ chức bán hai loại combo gồm nước và bánh. Combo 1 có giá $15$ nghìn đồng, gồm $1$ chai nước và $2$ hộp bánh. Combo 2 có giá $18$ nghìn đồng, gồm $2$ chai nước và $1$ hộp bánh. Biết rằng đoàn trường chỉ có không quá $140$ chai nước và $100$ hộp bánh. Số tiền lớn nhất mà đoàn trường có thể thu được sau khi bán hết các combo bằng bao nhiêu nghìn đồng?", "answer": 1380, "show": "1380", "solution": "Gọi $x$, $y$ lần lượt là số combo 1, combo 2 bán được ($x,y\\in\\mathbb{N}$). Nước: $x+2y\\le140$; bánh: $2x+y\\le100$; $x\\ge0$, $y\\ge0$. Số tiền thu được là $F(x;y)=15x+18y$ (nghìn đồng). Miền nghiệm là tứ giác với các đỉnh $(0;0)$, $(50;0)$, $(20;60)$, $(0;70)$; giá trị của $F$ tại các đỉnh lần lượt là $0$, $750$, $1380$, $1260$. Vậy số tiền lớn nhất là $1380$ nghìn đồng, khi bán $20$ combo 1 và $60$ combo 2."}, {"text": "Một xưởng sản xuất hai loại sản phẩm I và II. Mỗi sản phẩm loại I cần $2$ kg nguyên liệu và $3$ giờ làm việc, lãi $40$ nghìn đồng. Mỗi sản phẩm loại II cần $4$ kg nguyên liệu và $2$ giờ làm việc, lãi $50$ nghìn đồng. Xưởng có không quá $200$ kg nguyên liệu và $180$ giờ làm việc. Hỏi xưởng có thể thu được tiền lãi lớn nhất bằng bao nhiêu nghìn đồng?", "answer": 3100, "show": "3100", "solution": "Gọi $x$, $y$ lần lượt là số sản phẩm loại I, loại II ($x,y\\in\\mathbb{N}$). Ta có $\\heva{&2x+4y\\le200\\\\&3x+2y\\le180\\\\&x\\ge0,\\ y\\ge0}$ và tiền lãi là $F(x;y)=40x+50y$ (nghìn đồng). Miền nghiệm là tứ giác với các đỉnh $(0;0)$, $(60;0)$, $(40;30)$, $(0;50)$; giá trị của $F$ lần lượt là $0$, $2400$, $3100$, $2500$. Vậy tiền lãi lớn nhất là $3100$ nghìn đồng, khi sản xuất $40$ sản phẩm loại I và $30$ sản phẩm loại II."}, {"text": "Cho $\\tan x=-7$. Tính giá trị của biểu thức $P=\\dfrac{2\\sin x+3\\cos x}{\\sin x-4\\cos x}+9\\cot x$ (nhập kết quả dạng số thập phân, làm tròn đến hàng phần trăm).", "answer": -0.29, "show": "-0,29 (đúng bằng -2/7)", "tol": 0.005, "solution": "$\\cot x=\\dfrac{1}{\\tan x}=-\\dfrac17$. Chia tử và mẫu của phân thức cho $\\cos x$ ($\\cos x\\ne0$ vì $\\tan x$ xác định): $\\dfrac{2\\sin x+3\\cos x}{\\sin x-4\\cos x}=\\dfrac{2\\tan x+3}{\\tan x-4}=\\dfrac{2\\cdot(-7)+3}{-7-4}=1$. Vậy $P=1+9\\cdot\\left(-\\dfrac17\\right)=-\\dfrac27\\approx-0{,}29$."}, {"text": "Hai tàu $A$ và $B$ cùng xuất phát từ cảng $O$, đi thẳng theo hai hướng tạo với nhau một góc $60^\\circ$. Tàu $A$ rời cảng lúc $6$ giờ với vận tốc $50$ km/h, tàu $B$ rời cảng lúc $7$ giờ với vận tốc $40$ km/h. Tính khoảng cách giữa hai tàu lúc $10$ giờ cùng ngày (làm tròn kết quả đến hàng phần mười của km).", "answer": 174.4, "show": "174,4", "tol": 0.05, "solution": "Lúc $10$ giờ, tàu $A$ đã đi $4$ giờ nên $OA=50\\cdot4=200$ km; tàu $B$ đã đi $3$ giờ nên $OB=40\\cdot3=120$ km. Theo định lí côsin: $AB^2=OA^2+OB^2-2\\cdot OA\\cdot OB\\cos60^\\circ=200^2+120^2-2\\cdot200\\cdot120\\cdot\\dfrac12=30400$ nên $AB=\\sqrt{30400}\\approx174{,}4$ km."}]};
+
+/* ===== Tiện ích ===== */
+const $ = id => document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const store = {
+  get(k){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);
+  t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){const a=[...arr];for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function parseNum(s){
+  if(s==null) return null;
+  const t=String(s).trim().replace('−','-').replace(',','.');
+  return /^[+-]?\d+(\.\d+)?$/.test(t)?Number(t):null;
+}
+function fmt(n){ return n.toFixed(2).replace('.',','); }
+let toastObj=null;
+function toast(msg){
+  $('toastBody').textContent=msg;
+  if(!toastObj && window.bootstrap) toastObj=new bootstrap.Toast($('toast'),{delay:4000});
+  if(toastObj) toastObj.show();
+}
+function typeset(){
+  if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(()=>{});
+}
+
+/* ===== Trạng thái ===== */
+const TOTAL_ITEMS = DATA.part1.length + DATA.part2.length*4 + DATA.part3.length;
+const MAX_SCORE = DATA.part1.length*0.25 + DATA.part2.length*1.0 + DATA.part3.length*0.5;
+let state = null;      // {code,name,class,ans1,ans2,ans3,elapsedSec,submitted,result,submitTime}
+let layout = null;     // thứ tự hiển thị suy từ mã đề
+
+function buildLayout(code){
+  const rnd = mulberry32(Number(code));
+  const p1 = shuffle(DATA.part1.map((q,i)=>i), rnd).map(qi=>{
+    const q = DATA.part1[qi];
+    const noShuffle = q.options.some(o=>/cả|tất cả|không có đáp án/i.test(o.text));
+    const opts = noShuffle ? q.options.map((o,i)=>i) : shuffle(q.options.map((o,i)=>i), rnd);
+    return {qi, opts};
+  });
+  const p2 = shuffle(DATA.part2.map((q,i)=>i), rnd);
+  const p3 = shuffle(DATA.part3.map((q,i)=>i), rnd);
+  return {p1,p2,p3};
+}
+function newCode(){ return String(Math.floor(100000 + Math.random()*900000)); }
+function freshState(code){
+  const prof = store.get(PROFILE_KEY) || {};
+  return {code, name:prof.name||'', class:prof.class||'', ans1:{}, ans2:{}, ans3:{},
+          elapsedSec:0, submitted:false, result:null, submitTime:null};
+}
+function save(){
+  if(!state) return;
+  state.name = $('inpName').value; state.class = $('inpClass').value;
+  store.set(STORE_KEY, state);
+  store.set(PROFILE_KEY, {name:state.name, class:state.class});
+}
+function answeredCount(){
+  let n = Object.keys(state.ans1).length + Object.keys(state.ans3).filter(k=>String(state.ans3[k]).trim()!=='').length;
+  Object.values(state.ans2).forEach(o=>{ n += Object.keys(o).length; });
+  return n;
+}
+function updateProgress(){ $('doneCount').textContent = answeredCount(); }
+
+/* ===== Dựng đề ===== */
+function solHtml(sol, ansLetter){
+  if(!sol) return '';
+  const txt = ansLetter ? sol.split('{{ANS}}').join(ansLetter) : sol;
+  return '<div class="solution"><b>Lời giải.</b> ' + txt + '</div>';
+}
+function render(){
+  layout = buildLayout(state.code);
+  $('inpCode').value = state.code;
+  $('inpName').value = state.name || '';
+  $('inpClass').value = state.class || '';
+  $('totalCount').textContent = TOTAL_ITEMS;
+  const letters = ['A','B','C','D'];
+  let h = '';
+
+  h += '<h2 class="h5 fw-bold text-primary mt-4">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn</h2>';
+  layout.p1.forEach((item, idx)=>{
+    const q = DATA.part1[item.qi];
+    const chosen = state.ans1[item.qi];
+    h += '<div class="qcard" id="card-p1-' + item.qi + '">';
+    h += '<p class="mb-2"><b>Câu ' + (idx+1) + '.</b> ' + q.text + '</p>';
+    if(q.fig) h += '<div class="svg-container text-center">' + q.fig + '</div>';
+    h += '<div class="row g-1">';
+    item.opts.forEach((oi, pos)=>{
+      const id = 'p1-' + item.qi + '-' + oi;
+      h += '<div class="col-md-6"><label class="opt" for="' + id + '" id="opt-' + id + '">'
+         + '<input class="form-check-input me-2" type="radio" name="p1-' + item.qi + '" id="' + id
+         + '" value="' + oi + '"' + (chosen===oi?' checked':'') + '>'
+         + '<b>' + letters[pos] + '.</b> ' + q.options[oi].text
+         + ' <span class="mark"></span></label></div>';
+    });
+    h += '</div>' + solHtml(q.solution) + '</div>';
+  });
+
+  h += '<h2 class="h5 fw-bold text-primary mt-4">PHẦN II. Trắc nghiệm đúng sai</h2>';
+  layout.p2.forEach((qi, idx)=>{
+    const q = DATA.part2[qi];
+    h += '<div class="qcard" id="card-p2-' + qi + '">';
+    h += '<p class="mb-2"><b>Câu ' + (idx+1) + '.</b> ' + q.text + '</p>';
+    if(q.fig) h += '<div class="svg-container text-center">' + q.fig + '</div>';
+    q.statements.forEach((st, si)=>{
+      const val = (state.ans2[qi]||{})[si];
+      const nm = 'p2-' + qi + '-' + si;
+      h += '<div class="stmt" id="stmt-' + nm + '"><span class="txt"><b>' + 'abcd'[si] + ')</b> ' + st.text
+         + ' <span class="mark"></span></span>'
+         + '<span class="btn-group" role="group">'
+         + '<input type="radio" class="btn-check" name="' + nm + '" id="' + nm + '-t" value="1"'
+         + (val===true?' checked':'') + ' aria-label="Câu ' + (idx+1) + ', ý ' + 'abcd'[si] + ', Đúng">'
+         + '<label class="btn btn-outline-success btn-sm" for="' + nm + '-t">ĐÚNG</label>'
+         + '<input type="radio" class="btn-check" name="' + nm + '" id="' + nm + '-f" value="0"'
+         + (val===false?' checked':'') + ' aria-label="Câu ' + (idx+1) + ', ý ' + 'abcd'[si] + ', Sai">'
+         + '<label class="btn btn-outline-danger btn-sm" for="' + nm + '-f">SAI</label>'
+         + '</span></div>';
+      if(st.sol) h += '<div class="solution"><b>Ý ' + 'abcd'[si] + ' (' + (st.correct?'Đúng':'Sai') + ').</b> ' + st.sol + '</div>';
+    });
+    h += '</div>';
+  });
+
+  h += '<h2 class="h5 fw-bold text-primary mt-4">PHẦN III. Trắc nghiệm trả lời ngắn</h2>';
+  layout.p3.forEach((qi, idx)=>{
+    const q = DATA.part3[qi];
+    const val = state.ans3[qi] || '';
+    h += '<div class="qcard" id="card-p3-' + qi + '">';
+    h += '<p class="mb-2"><b>Câu ' + (idx+1) + '.</b> ' + q.text + '</p>';
+    if(q.fig) h += '<div class="svg-container text-center">' + q.fig + '</div>';
+    h += '<div class="d-flex align-items-center gap-2 flex-wrap">'
+       + '<label class="fw-semibold" for="p3-' + qi + '">Đáp án:</label>'
+       + '<input id="p3-' + qi + '" class="form-control" style="max-width:220px" type="text" inputmode="decimal" '
+       + 'aria-label="Câu ' + (idx+1) + ' phần III, đáp án" value="' + esc(val) + '">'
+       + '<button type="button" class="btn btn-outline-secondary btn-sm no-print" data-ins="-" data-for="p3-' + qi + '">−</button>'
+       + '<button type="button" class="btn btn-outline-secondary btn-sm no-print" data-ins="," data-for="p3-' + qi + '">,</button>'
+       + '<span class="mark"></span></div>'
+       + '<div class="correct-ans text-success fw-semibold mt-1 d-none"></div>'
+       + solHtml(q.solution) + '</div>';
+  });
+
+  $('exam').innerHTML = h;
+  bindInputs();
+  updateProgress();
+  typeset();
+}
+
+function bindInputs(){
+  document.querySelectorAll('input[name^="p1-"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      const qi = r.name.slice(3);
+      state.ans1[qi] = Number(r.value);
+      save(); updateProgress();
+    });
+  });
+  document.querySelectorAll('input[name^="p2-"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      const parts = r.name.split('-');
+      const qi = parts[1], si = parts[2];
+      if(!state.ans2[qi]) state.ans2[qi] = {};
+      state.ans2[qi][si] = (r.value === '1');
+      save(); updateProgress();
+    });
+  });
+  document.querySelectorAll('input[id^="p3-"]').forEach(inp=>{
+    inp.addEventListener('input', ()=>{
+      state.ans3[inp.id.slice(3)] = inp.value;
+      save(); updateProgress();
+    });
+  });
+  document.querySelectorAll('[data-ins]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const inp = $(btn.dataset.for);
+      if(inp.disabled) return;
+      inp.value += btn.dataset.ins;
+      inp.dispatchEvent(new Event('input'));
+      inp.focus();
+    });
+  });
+  ['inpName','inpClass'].forEach(id=>$(id).addEventListener('input', save));
+}
+
+/* ===== Chấm điểm ===== */
+function grade(){
+  let s1=0, s2=0, s3=0;
+  DATA.part1.forEach((q,qi)=>{
+    if(state.ans1[qi] !== undefined && q.options[state.ans1[qi]] && q.options[state.ans1[qi]].correct) s1 += 0.25;
+  });
+  const tfScore = [0, 0.1, 0.25, 0.5, 1.0];
+  DATA.part2.forEach((q,qi)=>{
+    let ok = 0;
+    q.statements.forEach((st,si)=>{
+      if((state.ans2[qi]||{})[si] === st.correct) ok++;
+    });
+    s2 += tfScore[ok];
+  });
+  DATA.part3.forEach((q,qi)=>{
+    const v = parseNum(state.ans3[qi]);
+    const tol = (q.tol != null ? q.tol : 0.001);
+    if(v !== null && Math.abs(v - q.answer) < tol) s3 += 0.5;
+  });
+  return {s1, s2, s3, total: s1+s2+s3};
+}
+
+function showResults(){
+  const r = state.result;
+  document.body.classList.add('submitted');
+  const letters = ['A','B','C','D'];
+  // Phần I
+  layout.p1.forEach(item=>{
+    const q = DATA.part1[item.qi];
+    const chosen = state.ans1[item.qi];
+    const correctOi = q.options.findIndex(o=>o.correct);
+    const card = $('card-p1-' + item.qi);
+    card.classList.add(chosen===correctOi ? 'ok' : 'bad');
+    item.opts.forEach(oi=>{
+      const lab = $('opt-p1-' + item.qi + '-' + oi);
+      if(oi===correctOi){ lab.classList.add('correct'); lab.querySelector('.mark').textContent = '✓'; }
+      else if(oi===chosen){ lab.classList.add('wrong'); lab.querySelector('.mark').textContent = '✗'; }
+    });
+  });
+  // Phần II
+  layout.p2.forEach(qi=>{
+    const q = DATA.part2[qi];
+    let ok = 0;
+    q.statements.forEach((st,si)=>{
+      const val = (state.ans2[qi]||{})[si];
+      const row = $('stmt-p2-' + qi + '-' + si);
+      const mark = row.querySelector('.mark');
+      if(val === st.correct){ ok++; mark.textContent = '✓ Đúng'; mark.className = 'mark text-success fw-bold'; }
+      else { mark.textContent = '✗ (Đáp án: ' + (st.correct?'Đúng':'Sai') + ')'; mark.className = 'mark text-danger fw-bold'; }
+    });
+    $('card-p2-' + qi).classList.add(ok===4 ? 'ok' : ok===0 ? 'bad' : 'part');
+  });
+  // Phần III
+  layout.p3.forEach(qi=>{
+    const q = DATA.part3[qi];
+    const inp = $('p3-' + qi);
+    const v = parseNum(state.ans3[qi]);
+    const tol = (q.tol != null ? q.tol : 0.001);
+    const ok = v !== null && Math.abs(v - q.answer) < tol;
+    inp.classList.add(ok ? 'is-valid' : 'is-invalid');
+    $('card-p3-' + qi).classList.add(ok ? 'ok' : 'bad');
+    const mark = inp.closest('.d-flex').querySelector('.mark');
+    mark.textContent = ok ? '✓' : '✗';
+    mark.className = 'mark fw-bold ' + (ok ? 'text-success' : 'text-danger');
+    if(!ok){
+      const ca = $('card-p3-' + qi).querySelector('.correct-ans');
+      ca.textContent = 'Đáp án đúng: ' + q.show;
+      ca.classList.remove('d-none');
+    }
+  });
+  // Khóa nhập liệu
+  document.querySelectorAll('#exam input, #inpName, #inpClass').forEach(el=>{ el.disabled = true; });
+  $('btnSubmit').classList.add('d-none');
+  $('btnRedo').classList.remove('d-none');
+  $('btnPrint').classList.remove('d-none');
+  // Bảng kết quả
+  const mins = Math.round(state.elapsedSec/60);
+  $('resultDetail').innerHTML =
+    '<p class="mb-1">Họ tên: <b>' + esc(state.name) + '</b> · Lớp: <b>' + esc(state.class) + '</b> · Mã đề: <b>' + esc(state.code) + '</b></p>'
+    + '<p class="mb-1">Điểm Phần I: <b>' + fmt(r.s1) + '</b> · Phần II: <b>' + fmt(r.s2) + '</b> · Phần III: <b>' + fmt(r.s3) + '</b></p>'
+    + '<p class="mb-1 fs-5">Tổng điểm: <b class="text-primary">' + fmt(r.total) + ' / ' + fmt(MAX_SCORE) + '</b></p>'
+    + '<p class="mb-0">Hoàn thành: <b>' + r.percent + '%</b> · Thời gian làm bài: <b>' + mins + ' phút</b></p>';
+  $('resultBox').classList.remove('d-none');
+  typeset();
+}
+
+/* ===== Gửi điểm về Google Sheet ===== */
+let pendingTries = 0;
+function setSendStatus(html){ $('sendStatus').innerHTML = html; }
+async function trySend(payload){
+  if(!GAS_URL || GAS_URL.indexOf('DAN_LINK') === 0) return true;
+  try{
+    const res = await fetch(GAS_URL, {method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)});
+    const data = await res.json();
+    return data && data.status === 'success';
+  }catch(e){ return false; }
+}
+async function flushPending(){
+  const p = store.get(PENDING_KEY);
+  if(!p) return;
+  const ok = await trySend(p);
+  if(ok){
+    store.del(PENDING_KEY);
+    if(state && state.submitted) setSendStatus('<span class="text-success">✓ Đã lưu điểm vào hệ thống.</span>');
+  } else if(pendingTries < 10){
+    pendingTries++;
+    setTimeout(flushPending, 30000);
+  }
+}
+async function sendResult(){
+  const r = state.result;
+  const payload = {
+    student_name: state.name, class_name: state.class, exam_code: state.code,
+    part1_score: r.s1, part2_score: r.s2, part3_score: r.s3, total_score: r.total,
+    submit_time: state.submitTime, duration_minutes: Math.round(state.elapsedSec/60),
+    percent: r.percent, sheetName: SHEET_NAME,
+    submission_id: state.code + '-' + state.submitTime
+  };
+  setSendStatus('<span class="text-muted">Đang gửi điểm…</span>');
+  const ok = await trySend(payload);
+  if(ok){
+    store.del(PENDING_KEY);
+    setSendStatus('<span class="text-success">✓ Đã lưu điểm vào hệ thống.</span>');
+  } else {
+    store.set(PENDING_KEY, payload);
+    setSendStatus('<span class="text-danger">Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng.</span> '
+      + '<button type="button" class="btn btn-sm btn-outline-primary" onclick="flushPending()">Gửi lại ngay</button>');
+    toast('Chưa gửi được điểm, đề sẽ tự gửi lại khi có mạng');
+    pendingTries = 0;
+    setTimeout(flushPending, 30000);
+  }
+}
+
+/* ===== Nộp bài / làm lại ===== */
+$('btnSubmit').addEventListener('click', ()=>{
+  save();
+  if(!state.name.trim()){ toast('Em nhập Họ và tên trước khi nộp nhé.'); $('inpName').focus(); return; }
+  const done = answeredCount();
+  if(done / TOTAL_ITEMS < MIN_PERCENT_TO_SUBMIT){
+    toast('Em cần làm ít nhất 50% số mục mới nộp được (hiện ' + done + '/' + TOTAL_ITEMS + ').');
+    return;
+  }
+  new bootstrap.Modal($('submitModal')).show();
+});
+$('btnConfirmSubmit').addEventListener('click', ()=>{
+  bootstrap.Modal.getInstance($('submitModal')).hide();
+  const g = grade();
+  state.result = {...g, percent: Math.round(answeredCount()/TOTAL_ITEMS*100)};
+  state.submitted = true;
+  state.submitTime = new Date().toISOString();
+  save();
+  showResults();
+  sendResult();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+function startNewExam(){
+  document.body.classList.remove('submitted');
+  $('resultBox').classList.add('d-none');
+  $('btnSubmit').classList.remove('d-none');
+  $('btnRedo').classList.add('d-none');
+  $('btnPrint').classList.add('d-none');
+  $('inpName').disabled = false; $('inpClass').disabled = false;
+  state = freshState(newCode());
+  save();
+  render();
+  window.scrollTo({top:0});
+}
+$('btnRedo').addEventListener('click', ()=>{
+  if(confirm('Làm lại bài mới? Bài đã nộp sẽ bị xóa khỏi máy này.')) startNewExam();
+});
+$('btnPrint').addEventListener('click', ()=>window.print());
+
+/* ===== Thời gian + tự lưu ===== */
+setInterval(()=>{
+  if(!state || state.submitted) return;
+  if(document.visibilityState === 'visible'){ state.elapsedSec += 10; save(); }
+}, 10000);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') save(); });
+window.addEventListener('pagehide', save);
+window.addEventListener('online', flushPending);
+
+/* ===== Khởi tạo ===== */
+(function init(){
+  const saved = store.get(STORE_KEY);
+  if(saved && saved.code){
+    state = saved;
+    render();
+    if(state.submitted){
+      showResults();
+      const modal = new bootstrap.Modal($('reopenModal'));
+      modal.show();
+      $('btnReview').addEventListener('click', ()=>modal.hide());
+      $('btnNewExam').addEventListener('click', ()=>{ modal.hide(); startNewExam(); });
+    } else if(answeredCount() > 0){
+      $('restoreMsg').classList.remove('d-none');
+    }
+  } else {
+    state = freshState(newCode());
+    save();
+    render();
+  }
+  flushPending();
+})();
+</script>
+</body>
+</html>
