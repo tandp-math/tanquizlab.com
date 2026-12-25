@@ -470,7 +470,7 @@ $('btnSubmit').addEventListener('click', ()=>{
 $('btnConfirmSubmit').addEventListener('click', ()=>{
   bootstrap.Modal.getInstance($('submitModal')).hide();
   const g = grade();
-  state.result = {...g, percent: Math.round(done/TOTAL_ITEMS*100)};
+  state.result = {...g, percent: Math.round(answeredCount()/TOTAL_ITEMS*100)};
   state.submitted = true;
   state.submitTime = new Date().toISOString();
   save();
