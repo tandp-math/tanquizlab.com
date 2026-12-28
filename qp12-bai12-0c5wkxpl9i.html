@@ -34,11 +34,11 @@ input.form-control{font-size:17px}
 <span class="ms-auto d-flex gap-2">
 <button id="btnRedo" class="btn btn-sm btn-warning d-none" type="button">LÀM LẠI BÀI</button>
 <button id="btnPrint" class="btn btn-sm btn-light d-none" type="button">IN KẾT QUẢ PDF</button>
-<button id="btnSubmit" class="btn btn-sm btn-success fw-bold" type="button">NỘP BÀI</button>
+<button id="btnSubmit" class="btn btn-sm btn-success fw-bold" type="button">XEM ĐIỂM</button>
 </span></div></div>
 <div class="container py-3" style="max-width:920px">
 <h1 class="h3 text-center fw-bold mt-2" style="color:#1b5e20">ÔN TẬP KIẾN THỨC CHUNG KHỐI 12 (BÀI 1, 2)</h1>
-<p class="text-center text-muted mb-3">Giáo dục quốc phòng và an ninh · 101 câu trắc nghiệm · Thang điểm 10 · Không giới hạn thời gian</p>
+<p class="text-center text-muted mb-3">Giáo dục quốc phòng và an ninh · 101 câu trắc nghiệm · Thang điểm 10 · Bấm vào phương án là hiện đáp án ngay · Không giới hạn thời gian</p>
 <div id="restoreMsg" class="alert alert-info d-none">Đã khôi phục bài làm trước đó.</div>
 <div class="card mb-3"><div class="card-body"><div class="row g-2">
 <div class="col-md-5"><label class="form-label fw-semibold" for="inpName">Họ và tên</label><input id="inpName" class="form-control" type="text" autocomplete="name"></div>
@@ -93,9 +93,20 @@ h+='<div class="col-md-6"><label class="opt" for="'+id+'" id="opt-'+id+'"><input
 h+='</div></div>'});
 $('exam').innerHTML=h;
 document.querySelectorAll('input[name^="q"]').forEach(r=>r.addEventListener('change',()=>{
-state.ans[r.name.slice(1)]=Number(r.value);save();updateProgress()}));
+const qi=Number(r.name.slice(1));state.ans[qi]=Number(r.value);save();updateProgress();revealOne(qi)}));
 ['inpName','inpClass'].forEach(id=>$(id).addEventListener('input',save));
-updateProgress()}
+Object.keys(state.ans).forEach(qi=>revealOne(Number(qi)));updateProgress()}
+function revealOne(qi){const q=DATA[qi];const chosen=state.ans[qi];if(chosen==null)return;
+const card=$('card-'+qi);card.classList.remove('ok','bad');card.classList.add(chosen===q.answer?'ok':'bad');
+[0,1,2,3].forEach(oi=>{const lab=$('opt-q'+qi+'-'+oi);if(!lab)return;
+lab.classList.remove('correct','wrong');const mk=lab.querySelector('.mark');if(mk)mk.textContent='';
+if(oi===q.answer){lab.classList.add('correct');if(mk)mk.textContent=' ✓ Đáp án đúng'}
+else if(oi===chosen){lab.classList.add('wrong');if(mk)mk.textContent=' ✗'}});
+updateScore()}
+function updateScore(){const done=Object.keys(state.ans).length;if(!done)return;
+const r=grade();$('resultDetail').innerHTML='<p class="mb-1">Đã làm: <b>'+done+' / '+DATA.length+'</b> câu · Đúng: <b>'+r.ok+'</b> câu</p>'
++'<p class="mb-0 fs-5">Điểm hiện tại: <b class="text-primary">'+fmt(r.score)+' / 10,00</b> <span class="fs-6 text-muted">(tính trên toàn bộ 101 câu)</span></p>';
+$('resultBox').classList.remove('d-none');$('btnRedo').classList.remove('d-none');$('btnPrint').classList.remove('d-none')}
 function updateProgress(){$('doneCount').textContent=Object.keys(state.ans).length}
 function grade(){let ok=0;DATA.forEach((q,qi)=>{if(state.ans[qi]===q.answer)ok++});
 return{ok,score:Math.round(ok/DATA.length*1000)/100}}
@@ -114,9 +125,8 @@ $('resultDetail').innerHTML='<p class="mb-1">Họ tên: <b>'+esc(state.name)+'</
 +'<p class="mb-0">Thời gian làm bài: <b>'+Math.round(state.elapsedSec/60)+' phút</b></p>';
 $('resultBox').classList.remove('d-none')}
 $('btnSubmit').addEventListener('click',()=>{save();
-if(!state.name.trim()){toast('Em nhập Họ và tên trước khi nộp nhé.');$('inpName').focus();return}
-if(Object.keys(state.ans).length/DATA.length<0.5){toast('Em cần làm ít nhất 50% số câu mới nộp được.');return}
-new bootstrap.Modal($('submitModal')).show()});
+if(!Object.keys(state.ans).length){toast('Em bấm chọn một phương án bất kỳ, đáp án sẽ hiện ngay.');return}
+updateScore();window.scrollTo({top:0,behavior:'smooth'})});
 $('btnConfirmSubmit').addEventListener('click',()=>{
 bootstrap.Modal.getInstance($('submitModal')).hide();
 state.result=grade();state.submitted=true;save();showResults();
@@ -124,7 +134,7 @@ window.scrollTo({top:0,behavior:'smooth'})});
 function startNewExam(){$('resultBox').classList.add('d-none');
 $('btnSubmit').classList.remove('d-none');$('btnRedo').classList.add('d-none');$('btnPrint').classList.add('d-none');
 $('inpName').disabled=false;$('inpClass').disabled=false;
-state=freshState(newCode());save();render();window.scrollTo({top:0})}
+state=freshState(newCode());save();render();document.querySelectorAll('#exam input,#inpName,#inpClass').forEach(el=>el.disabled=false);window.scrollTo({top:0})}
 $('btnRedo').addEventListener('click',()=>{if(confirm('Làm lại bài mới? Bài đã nộp sẽ bị xóa khỏi máy này.'))startNewExam()});
 $('btnPrint').addEventListener('click',()=>window.print());
 setInterval(()=>{if(!state||state.submitted)return;
